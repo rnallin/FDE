@@ -56,4 +56,4 @@ Copy this checklist into your own notes and check off each quest as you finish:
 - [ ] 06 — Complete the FDE Worksheet (250 XP)
 - [ ] Run `make test` end-to-end
 
-When you hit **1,250 XP**, you are an FDE Graduate.
+When you hit **1,250 XP**, you are an FDE Graduate. After that, try the [extra challenges](08_extra_challenges.md) for up to **500 more XP** and the 🎖️ FDE Master badge.

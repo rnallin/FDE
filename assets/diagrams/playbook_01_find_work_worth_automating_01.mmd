@@ -1,0 +1,10 @@
+flowchart TD
+    A[All recurring tasks] --> B{Repetitive?}
+    B -->|yes| C{Rule-shaped?}
+    B -->|no| X[Leave with human]
+    C -->|yes| D{High-volume?}
+    C -->|no| X
+    D -->|yes| E{Low blast radius?}
+    D -->|no| F[Candidate for later]
+    E -->|yes| G[Automate first]
+    E -->|no| H[Add human approval]

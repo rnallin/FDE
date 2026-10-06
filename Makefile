@@ -1,4 +1,4 @@
-.PHONY: setup test lint clean
+.PHONY: setup test lint diagrams clean
 
 PYTHON_DIR := experiments/python/supply_chain_automation
 TS_DIR := experiments/typescript/customer_triage_agent
@@ -17,6 +17,9 @@ test:
 lint:
 	. $(PYTHON_DIR)/.venv/bin/activate && ruff check $(PYTHON_DIR)/src $(PYTHON_DIR)/tests
 	cd $(TS_DIR) && npm run typecheck
+
+diagrams:
+	python3 scripts/export_mermaid.py
 
 clean:
 	rm -rf $(PYTHON_DIR)/.venv $(TS_DIR)/node_modules

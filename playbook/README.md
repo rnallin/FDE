@@ -22,6 +22,7 @@ A self-paced, gamified playbook for learning the Forward Deployed Engineer minds
 | 05 | [How to Start Putting This Into Practice](05_putting_it_into_practice.md) | 200 | 🚀 Pilot Commander |
 | 06 | [Business Cases](06_business_cases.md) | 250 | 🏆 Case Solver |
 | 07 | [Gamification Track](07_gamification.md) | — | 🎓 FDE Graduate |
+| 08 | [Extra Challenges](08_extra_challenges.md) | 500 | 🎖️ FDE Master |
 
 ## How the playbook connects to the experiments
 

@@ -6,10 +6,12 @@ A hands-on, polyglot learning kit for anyone who wants to think and build like a
 
 ## What's inside
 
-- `playbook/` — eight modules that cover the role, automation discovery, agent placement, open vs. closed-source agents, Muse/GrokBot/Dots, practical pilots, and a gamification track.
+- `playbook/` — nine modules that cover the role, automation discovery, agent placement, open vs. closed-source agents, Muse/GrokBot/Dots, practical pilots, gamification, and extra challenges.
 - `shared/cases/` — realistic, synthetic business data and case write-ups used by both experiments.
 - `experiments/python/supply_chain_automation/` — a deterministic + LLM-augmented Python pipeline that routes supply-chain orders by urgency.
 - `experiments/typescript/customer_triage_agent/` — a Cloudflare Workers agent that classifies and routes support tickets with a human-in-the-loop approval step.
+- `dashboard/` — a static HTML/JS progress dashboard to track XP, badges, and levels.
+- `assets/diagrams/` — Mermaid diagrams exported as SVG and PNG for presentations.
 - `Makefile` — one command to run all tests and checks.
 
 Each playbook module includes:
@@ -25,13 +27,15 @@ Each playbook module includes:
 2. Complete the quest at the end of each module to earn XP and badges.
 3. Use the worked examples with data before running the matching experiment.
 4. Extend the experiments: swap the mock LLM for a real model, change the business case CSV, or add a new approval rule.
-5. Track your progress in `playbook/07_gamification.md`.
+5. Track your progress in `playbook/07_gamification.md` or open `dashboard/index.html` in a browser.
+6. Try the extra challenges in `playbook/08_extra_challenges.md` for up to 500 more XP.
 
 ## Quick start
 
 ```bash
-make setup   # install Python and Node dependencies
-make test    # run the full verification suite
+make setup     # install Python and Node dependencies
+make test      # run the full verification suite
+make diagrams  # export Mermaid diagrams to SVG and PNG in assets/diagrams/
 ```
 
 Each experiment also has its own README with local-only instructions.

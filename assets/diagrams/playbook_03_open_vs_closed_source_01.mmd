@@ -1,0 +1,10 @@
+flowchart TD
+    A[Start: choose AI tool] --> B{Data can leave environment?}
+    B -->|no| C[Open source / self-hosted]
+    B -->|yes| D{Need frontier reasoning?}
+    D -->|yes| E[Closed-source API]
+    D -->|no| F{Need long-term control?}
+    F -->|yes| C
+    F -->|no| E
+    C --> G[You own ops, cost, privacy]
+    E --> H[Provider owns model, scaling, safety]

@@ -1,0 +1,9 @@
+flowchart LR
+    A[Read orders.csv] --> B{Clear rule match?}
+    B -->|yes| C[Rule urgency]
+    B -->|no| D[MockLLM assesses notes]
+    C --> E[Route: standard / review / expedite]
+    D --> E
+    E --> F{High value or disruption?}
+    F -->|yes| G[Requires approval]
+    F -->|no| H[Auto-routed]

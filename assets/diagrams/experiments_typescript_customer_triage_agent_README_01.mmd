@@ -1,0 +1,9 @@
+flowchart LR
+    A[POST /classify with ticket] --> B{Valid payload?}
+    B -->|no| C[Return 400]
+    B -->|yes| D[Keyword classifier]
+    D --> E[Priority + route]
+    E --> F{High-priority billing or technical?}
+    F -->|yes| G[Route: senior_approval]
+    F -->|no| H[Route: urgent / standard / general queue]
+    H --> I[Optionally persist to D1]

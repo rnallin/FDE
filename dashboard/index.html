@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDE Learning Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>FDE Learning Dashboard</h1>
+    <div class="summary">
+      <div class="level-card">
+        <div class="label">Level</div>
+        <div id="level" class="value">Observer</div>
+      </div>
+      <div class="level-card">
+        <div class="label">XP</div>
+        <div id="xp" class="value">0</div>
+      </div>
+      <div class="level-card wide">
+        <div class="label">Progress</div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div class="progress-text"><span id="xp-current">0</span> / <span id="xp-next">100</span> XP</div>
+      </div>
+    </div>
+    <div id="badges" class="badges"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Modules</h2>
+      <ul id="module-list" class="checklist"></ul>
+    </section>
+
+    <section>
+      <h2>Extra Challenges</h2>
+      <ul id="challenge-list" class="checklist"></ul>
+    </section>
+
+    <button id="reset" class="reset">Reset Progress</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

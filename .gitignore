@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# TypeScript / Node
+node_modules/
+*.log
+npm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Cloudflare Workers
+.wrangler/
+.dev.vars
+
+# IDEs / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.local
+
+# Worktrees
+.worktrees/
+worktrees/

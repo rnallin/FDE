@@ -85,6 +85,8 @@ Then deploy gradually: **sandbox first, smallest useful action, grant more auton
 
 Do the first one for free if you have to. The experience pays for the next one at five or six figures.
 
+Write it up as you go with `../reports/template_audit.md` — the document is the deliverable an FDE hands a client, and it's your best portfolio piece later.
+
 ## The 80/20 rule for FDE pilots
 
 - 80% of the value usually comes from 20% of the workflow. Find that 20% first.

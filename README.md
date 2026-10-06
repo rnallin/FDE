@@ -9,6 +9,7 @@ A hands-on, polyglot learning kit for anyone who wants to think and build like a
 - `playbook/` — ten modules covering the role, the "human API" discovery method, 4-bucket step sorting, agent placement, open vs. closed-source agents, baseline-first pilots, evals, gamification, extra challenges, and market research on becoming an FDE.
 - `shared/cases/` — realistic, synthetic business data used by the playbook and experiments, including a process-mined `quote_process.csv`.
 - `shared/skill_files/` — example agent skill files (`.SKILL.md`) — the cheapest path to agentic workflows at an SMB.
+- `reports/` — `template_audit.md`, the audit-report structure an FDE delivers to a client (and your best portfolio piece).
 - `experiments/python/supply_chain_automation/` — a deterministic + LLM-augmented Python pipeline that routes supply-chain orders by urgency.
 - `experiments/python/process_mining/` — a process-mining tool that turns `quote_process.csv` into audit numbers: real steps, loop edges, 4-bucket distribution, straight-through rate.
 - `experiments/typescript/customer_triage_agent/` — a Cloudflare Workers agent that classifies tickets with a confidence score, rolls back to a human when it has no signal, asks for approval via a simulated Slack flow, and scores itself with an eval harness.

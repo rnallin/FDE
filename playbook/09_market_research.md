@@ -73,7 +73,7 @@ The lesson for your career: the best FDEs automate *their own* work. Keep a pers
 
 1. **Finish the core path** (Modules 00–06) — that gives you the vocabulary employers test for.
 2. **Build the portfolio**: the three experiments + one project you found yourself (your own "first FDE week").
-3. **Publish your audit**: write up a real process you mapped — steps, loops, buckets, baselines — like a case study. A written audit is rarer than a GitHub repo and closer to the real job.
+3. **Publish your audit**: write up a real process you mapped — steps, loops, buckets, baselines — like a case study. A written audit is rarer than a GitHub repo and closer to the real job. Use `../reports/template_audit.md` as the structure.
 4. **Show the evals**: "my classifier scores 100% category / 90% priority on labeled data, with these failure modes" is an FDE answer, not a SWE answer.
 5. **Practice the pitch**: explain your quote-process findings to a non-technical friend in 3 minutes with dollar signs in it. That's the interview.
 
@@ -82,7 +82,7 @@ The lesson for your career: the best FDEs automate *their own* work. Keep a pers
 - [ ] Pick a company hiring FDEs (Palantir, OpenAI, Anthropic, Scale, Sierra, Cohere).
 - [ ] Read 3 of their postings. Map each requirement to a module or experiment in this kit.
 - [ ] Write your "case study" for one experiment: problem, baseline, what you built, eval results, business impact.
-- [ ] **Deliverable:** a one-page README-style case study you could attach to an application.
+- [ ] **Deliverable:** a one-page README-style case study — or a filled-in `../reports/template_audit.md` — you could attach to an application.
 
 **XP**: 150 | **Badge**: 🧭 Market Navigator
 

@@ -1,6 +1,36 @@
 # 03 — Open Source vs. Closed Source
 
+> **Learning objective:** Choose between open-source and closed-source AI tools for a real customer constraint.  
+> **XP reward:** 150 XP · **Badge:** ⚖️ Architect
+
 Choosing between open-source and closed-source AI tools is one of the most consequential deployment decisions an FDE makes. It is not a religious question — it is a trade-off question.
+
+## 🧠 Infographic — The Source Decision Tree
+
+```mermaid
+flowchart TD
+    A[Start: choose AI tool] --> B{Data can leave environment?}
+    B -->|no| C[Open source / self-hosted]
+    B -->|yes| D{Need frontier reasoning?}
+    D -->|yes| E[Closed-source API]
+    D -->|no| F{Need long-term control?}
+    F -->|yes| C
+    F -->|no| E
+    C --> G[You own ops, cost, privacy]
+    E --> H[Provider owns model, scaling, safety]
+```
+
+## 🎨 Design System / Workflow
+
+The source selection workflow has three inputs and one clear output:
+
+| Input | Why it matters | Typical constraint |
+|-------|----------------|--------------------|
+| **Data residency** | Customer data may not leave a region | Healthcare, defense, banking |
+| **Capability need** | Frontier reasoning vs. domain-specific | General Q&A vs. invoice parsing |
+| **Ownership need** | Fine-tuning, auditing, long-term pricing | Scale-up after pilot |
+
+**Output:** A documented recommendation with a migration path.
 
 ## Closed source (API-first) tools
 
@@ -51,6 +81,31 @@ Examples: Llama 3, Mistral, Qwen, BERT-style classifiers, local embedding models
 
 Start with a closed-source API to prove the idea. If the pilot works and the customer cares about data residency or cost, plan a migration to an open-source or self-hosted model. The fastest way to learn is to test the concept; the hardest part is usually not the model choice, it is the workflow.
 
-## Exercise
+## 📊 Worked example with data
 
-For each of the four business cases in `06_business_cases.md`, write one sentence on whether you would start with a closed-source API or an open-source model, and why.
+A hospital wants to triage patient messages. The legal team says **PHI cannot leave the private cloud**. The team also has 50,000 labeled messages from the past two years.
+
+| Option | Verdict | Reason |
+|--------|---------|--------|
+| Closed-source API | ❌ | Violates data residency |
+| Open-source fine-tuned model | ✅ | Runs on-premises, fine-tuned on domain data |
+
+The same workflow started with a closed-source API at a SaaS company with no data-residency constraint, then migrated to a fine-tuned open-source model when token costs grew 10x at scale.
+
+## 🏆 Quest 03 — Write a Source Decision Memo
+
+**Reward:** 150 XP · **Badge:** ⚖️ Architect
+
+For each of the four cases in `06_business_cases.md`, write a one-row memo:
+
+| Case | Closed or open source? | One-sentence reason | Migration risk |
+|------|------------------------|---------------------|----------------|
+| Supply-chain routing | | | |
+| Customer-support triage | | | |
+| Invoice approval | | | |
+| Compliance document review | | | |
+
+**Acceptance criteria:**
+- [ ] All four cases answered.
+- [ ] Each answer references at least one constraint: data, cost, capability, or control.
+- [ ] At least one case includes a migration path.

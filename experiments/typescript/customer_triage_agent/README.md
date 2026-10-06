@@ -9,6 +9,20 @@ A Cloudflare Workers agent that classifies incoming support tickets, routes them
 - Optional persistence to Cloudflare D1.
 - Production-shaped defaults: validation, typed inputs, and tests without API keys.
 
+## Workflow
+
+```mermaid
+flowchart LR
+    A[POST /classify with ticket] --> B{Valid payload?}
+    B -->|no| C[Return 400]
+    B -->|yes| D[Keyword classifier]
+    D --> E[Priority + route]
+    E --> F{High-priority billing or technical?}
+    F -->|yes| G[Route: senior_approval]
+    F -->|no| H[Route: urgent / standard / general queue]
+    H --> I[Optionally persist to D1]
+```
+
 ## Setup
 
 ```bash

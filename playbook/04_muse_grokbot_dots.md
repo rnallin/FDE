@@ -1,6 +1,39 @@
 # 04 — Where Muse, GrokBot, and Dots Fit
 
+> **Learning objective:** Match a consumer AI agent to a real task and its risks.  
+> **XP reward:** 150 XP · **Badge:** 🧭 Agent Scout
+
 The consumer and enterprise agent landscape is moving fast. Three of the most visible always-on agents are Meta's Muse, xAI's Grok Bot, and OpenAI's Dots. As an FDE, you care less about the hype and more about when each one is the right tool for a customer workflow.
+
+## 🧠 Infographic — The Personal Agent Landscape
+
+```mermaid
+mindmap
+  root((Always-on agents))
+    Meta Muse
+      Free tier
+      Consumer tasks
+      Meta ecosystem
+    xAI Grok Bot
+      AI teammate
+      Browser + terminal
+      Beta
+    OpenAI Dots
+      Cloud computers
+      App connectors
+      Pro pricing
+```
+
+## 🎨 Design System / Workflow
+
+Treat agent selection as a **fit-score workflow**:
+
+| Input dimension | Muse | Grok Bot | Dots |
+|-----------------|------|----------|------|
+| User ecosystem | Meta apps | Any browser | ChatGPT ecosystem |
+| Task style | Personal errands | Research + coding | Recurring background work |
+| Data sensitivity | Consumer | Evaluate carefully | Check tenancy + region |
+| Budget | Free tier helps | Varies | Higher |
 
 ## Meta Muse
 
@@ -64,6 +97,32 @@ The consumer and enterprise agent landscape is moving fast. Three of the most vi
 
 Most customer workflows will not be solved by dropping a Muse, Grok Bot, or Dots into the environment. Instead, you will use these consumer agents as inspiration for what is possible, then build a narrower, safer, customer-owned agent that fits the customer's data, approval rules, and infrastructure.
 
-## Exercise
+## 📊 Worked example with data
 
-Pick one of the support tickets in `../shared/cases/tickets.csv`. Which of the three agents could handle it best? What would each agent need access to? What could go wrong?
+Take `TIC-106` from `../shared/cases/tickets.csv`: "Refund for duplicate charge. I was charged twice for my subscription this month. I need a refund for the duplicate."
+
+| Agent | Could handle it? | What it would need | Risk |
+|-------|------------------|--------------------|------|
+| Muse | Maybe | Access to billing system, refund policy | Consumer-grade, no audit trail |
+| Grok Bot | Yes | Browser into billing portal, user credentials | Beta, shared computer boundary |
+| Dots | Yes | Connector to billing tool, background approval | High cost, needs region check |
+
+For an enterprise, the FDE answer is usually: **build a customer-owned refund agent** with the same connector logic, an approval gate, and an audit log.
+
+## 🏆 Quest 04 — Agent Fit Scorecard
+
+**Reward:** 150 XP · **Badge:** 🧭 Agent Scout
+
+Pick one ticket from `../shared/cases/tickets.csv` and score Muse, Grok Bot, and Dots from 1–5 on:
+
+1. **Fit for the task**
+2. **Data safety**
+3. **Cost reasonableness**
+4. **Auditability**
+
+Then write one sentence: which agent would you recommend as a *prototype*, and what customer-owned safeguard would you add before production?
+
+**Acceptance criteria:**
+- [ ] One ticket selected and analyzed.
+- [ ] Three agents scored on all four dimensions.
+- [ ] Production safeguard identified.

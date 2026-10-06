@@ -1,0 +1,59 @@
+# 07 — Gamification Track
+
+> **Learning objective:** Track progress, earn badges, and complete quests as you become a Forward Deployed Engineer.
+
+## How the track works
+
+This playbook is organized as a progression. Each module gives you:
+
+- **XP** for completing the quest.
+- **Badges** for hitting milestones.
+- **Leaderboard ideas** you can use with a study group or mentor.
+
+## XP and badges
+
+| Module | Quest | XP | Badge |
+|--------|-------|----|-------|
+| 00 | The FDE Paragraph | 100 | 🎯 Customer Ambassador |
+| 01 | Audit Three Tasks | 150 | 🔍 Glue Hunter |
+| 02 | Design an Approval Policy | 150 | 🛡️ Gatekeeper |
+| 03 | Write a Source Decision Memo | 150 | ⚖️ Architect |
+| 04 | Agent Fit Scorecard | 150 | 🧭 Agent Scout |
+| 05 | The One-Page Pilot Brief | 200 | 🚀 Pilot Commander |
+| 06 | Complete the FDE Worksheet | 250 | 🏆 Case Solver |
+| **Total** | | **1,250 XP** | 🎓 FDE Graduate |
+
+## Level system
+
+| Level | XP required | Title |
+|-------|-------------|-------|
+| 1 | 0 | Observer |
+| 2 | 100 | Customer Translator |
+| 3 | 400 | Automation Spotter |
+| 4 | 750 | Agent Designer |
+| 5 | 1,000 | Pilot Lead |
+| 6 | 1,250 | FDE Graduate |
+
+## Optional challenge badges
+
+Earn these by going beyond the quests:
+
+- 🧪 **Experimenter** — Run `make test` and extend one experiment.
+- 📊 **Data Detective** — Add 5 new rows to `../shared/cases/orders.csv` or `../shared/cases/tickets.csv` and make the tests still pass.
+- 🎤 **Storyteller** — Present one case to a friend or colleague and get feedback.
+- 🔒 **Safety First** — Identify a hidden blast radius in one case and add an approval gate.
+
+## Tracking your progress
+
+Copy this checklist into your own notes and check off each quest as you finish:
+
+- [ ] 00 — The FDE Paragraph (100 XP)
+- [ ] 01 — Audit Three Tasks (150 XP)
+- [ ] 02 — Design an Approval Policy (150 XP)
+- [ ] 03 — Write a Source Decision Memo (150 XP)
+- [ ] 04 — Agent Fit Scorecard (150 XP)
+- [ ] 05 — The One-Page Pilot Brief (200 XP)
+- [ ] 06 — Complete the FDE Worksheet (250 XP)
+- [ ] Run `make test` end-to-end
+
+When you hit **1,250 XP**, you are an FDE Graduate.

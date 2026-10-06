@@ -1,6 +1,38 @@
 # 02 — Where Agents Belong
 
+> **Learning objective:** Decide where an agent should live and where a human must stay in charge.  
+> **XP reward:** 150 XP · **Badge:** 🛡️ Gatekeeper
+
 Once you know what work to automate, the next question is: where should the agent live, and where must a human stay in charge?
+
+## 🧠 Infographic — The Agent Placement Matrix
+
+```mermaid
+quadrantChart
+    title Agent Autonomy vs. Blast Radius
+    x-axis Low Blast Radius --> High Blast Radius
+    y-axis Low Autonomy --> High Autonomy
+    quadrant-1 Autonomous actor
+    quadrant-2 Recommend only
+    quadrant-3 Fully autonomous
+    quadrant-4 Act with approval
+    "Suggest a label": [0.1, 0.2]
+    "Route a ticket": [0.2, 0.5]
+    "Send a customer email": [0.6, 0.5]
+    "Approve a refund": [0.8, 0.3]
+    "Move $50,000": [0.95, 0.9]
+```
+
+## 🎨 Design System / Workflow
+
+The agent placement workflow has four decision gates:
+
+| Gate | Question | If "yes" | If "no" |
+|------|----------|----------|---------|
+| **Scope** | Can the agent touch only the data it needs? | Move to autonomy gate | Narrow scope |
+| **Autonomy** | Is the action reversible and low-cost? | Auto-act with audit | Require approval |
+| **Duration** | Should the agent keep running in the background? | Use always-on agent | Use session agent |
+| **Blast radius** | Could a wrong action cause serious harm? | Add human approval | Let it run |
 
 ## The agent placement matrix
 
@@ -37,6 +69,27 @@ When in doubt, ask: "If this agent hallucinates, what is the worst thing it coul
 
 Start with the smallest possible scope. Expand only after you have evidence that the agent is reliable.
 
-## Exercise
+## 📊 Worked example with data
 
-Look at the support tickets in `../shared/cases/tickets.csv`. Design an approval policy: which tickets can the agent route automatically, and which need a human before any action is taken?
+Look at `../shared/cases/tickets.csv`:
+
+| Ticket | Category | Priority | Blast radius | Suggested pattern |
+|--------|----------|----------|--------------|-------------------|
+| TIC-101 Cannot log in | account_access | high | Medium (user locked out) | **Act with approval** for password reset |
+| TIC-105 Service is down | technical_issue | high | High (revenue impact) | **Recommend only** until root cause confirmed |
+| TIC-110 Feedback on new design | general_inquiry | low | Low | **Fully autonomous** route to feedback bucket |
+
+This means the same agent can run different patterns for different tickets. The pattern is data-driven, not one-size-fits-all.
+
+## 🏆 Quest 02 — Design an Approval Policy
+
+**Reward:** 150 XP · **Badge:** 🛡️ Gatekeeper
+
+1. Open `../shared/cases/tickets.csv`.
+2. For each ticket, choose one pattern: **Recommend only**, **Act with approval**, **Act with audit**, or **Fully autonomous**.
+3. Write your policy as a decision tree with at most 5 rules.
+
+**Acceptance criteria:**
+- [ ] All 10 tickets are classified with a pattern.
+- [ ] Policy is written as a decision tree.
+- [ ] At least one ticket requires human approval and one can run autonomously.

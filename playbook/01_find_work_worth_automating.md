@@ -1,6 +1,34 @@
 # 01 — How to Find the Work Worth Automating
 
+> **Learning objective:** Identify automatable work using a task audit and three filters.  
+> **XP reward:** 150 XP · **Badge:** 🔍 Glue Hunter
+
 The biggest mistake in AI automation is starting with the tool. The right place to start is the work.
+
+## 🧠 Infographic — The Automation Funnel
+
+```mermaid
+flowchart TD
+    A[All recurring tasks] --> B{Repetitive?}
+    B -->|yes| C{Rule-shaped?}
+    B -->|no| X[Leave with human]
+    C -->|yes| D{High-volume?}
+    C -->|no| X
+    D -->|yes| E{Low blast radius?}
+    D -->|no| F[Candidate for later]
+    E -->|yes| G[Automate first]
+    E -->|no| H[Add human approval]
+```
+
+## 🎨 Design System / Workflow
+
+The "Find the Work" system has three reusable components:
+
+| Component | Input | Output | Quality gate |
+|-----------|-------|--------|--------------|
+| **Task Log** | One week of activity per person | List of recurring tasks with frequency and pain | Includes time spent and annoyance score |
+| **Automation Filter** | Recurring tasks | Shortlist of quick-win candidates | Passes 3/4 tests (repetitive, rule-shaped, high-volume, low blast radius) |
+| **Tool Matcher** | Candidate task | Decision: deterministic tool or AI agent | Least-intelligent-tool rule |
 
 ## Follow the human glue
 
@@ -48,6 +76,27 @@ Not every automation needs AI.
 
 A good rule of thumb: use the least intelligent tool that can do the job. Add AI only when the cheaper deterministic approach breaks down.
 
-## Exercise
+## 📊 Worked example with data
 
-Open `../shared/cases/orders.csv` and `../shared/cases/tickets.csv`. For each row, ask: is this decision deterministic or judgment-shaped? Which columns would a rule need? Which columns need a model to read?
+Open `../shared/cases/orders.csv`. Here is how the three tests look for the first three rows:
+
+| Order | Repetitive? | Rule-shaped? | High-volume? | Low blast radius? | Verdict |
+|-------|-------------|--------------|--------------|-------------------|---------|
+| ORD-001 Standard restock | yes | yes (value + lead time) | yes (daily restocks) | yes | **Automate** |
+| ORD-002 Cold-chain failure | yes | partially (needs LLM to read note) | yes | no (perishable, high cost) | **Automate with approval** |
+| ORD-003 Hospital replacement | yes | yes (Medical Devices + value) | medium | no | **Automate with approval** |
+
+ORD-002 is a good example of **deterministic + AI-shaped** work: the disruption flag and category can be rule-checked, but the note "Cold-chain supplier reported equipment failure" may need an LLM to confirm urgency if the rule is not confident.
+
+## 🏆 Quest 01 — Audit Three Tasks
+
+**Reward:** 150 XP · **Badge:** 🔍 Glue Hunter
+
+1. List three recurring tasks you or a teammate do every week.
+2. Score each task from 1–5 on **repetitiveness**, **rule-shape**, **volume**, and **blast radius** (1 = bad for automation, 5 = great).
+3. Pick the single highest-scoring task and write one sentence explaining why a deterministic tool or an LLM is the right fit.
+
+**Acceptance criteria:**
+- [ ] Three tasks listed with scores.
+- [ ] One task selected.
+- [ ] Tool choice justified with the least-intelligent-tool rule.

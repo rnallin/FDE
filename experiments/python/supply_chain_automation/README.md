@@ -9,6 +9,20 @@ A minimal but production-shaped automation that reads supply-chain orders, class
 - Human-in-the-loop approval for high-value or disrupted orders.
 - Unit tests that work without any API keys.
 
+## Workflow
+
+```mermaid
+flowchart LR
+    A[Read orders.csv] --> B{Clear rule match?}
+    B -->|yes| C[Rule urgency]
+    B -->|no| D[MockLLM assesses notes]
+    C --> E[Route: standard / review / expedite]
+    D --> E
+    E --> F{High value or disruption?}
+    F -->|yes| G[Requires approval]
+    F -->|no| H[Auto-routed]
+```
+
 ## Setup
 
 ```bash

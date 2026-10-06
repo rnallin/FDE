@@ -1,6 +1,32 @@
 # 05 — How to Start Putting This Into Practice
 
+> **Learning objective:** Design a one-week FDE pilot with a measurable outcome.  
+> **XP reward:** 200 XP · **Badge:** 🚀 Pilot Commander
+
 The FDE workflow is a loop, not a checklist. Each cycle teaches you something about the customer, the data, and what the automation can safely own.
+
+## 🧠 Infographic — The Pilot Loop
+
+```mermaid
+flowchart LR
+    A[Pick one painful, repeatable flow] --> B[Automate with cheapest tool]
+    B --> C[Measure the number it should move]
+    C --> D[Govern from day one]
+    D --> E[Iterate]
+    E --> A
+```
+
+## 🎨 Design System / Workflow
+
+The pilot workflow is intentionally small and safe:
+
+| Step | Input | Output | Time box |
+|------|-------|--------|----------|
+| **Pick** | Task audit + blast-radius map | One focused flow + one metric | 1 day |
+| **Automate** | MVP spec + sample data | Working automation + fallback | 2–3 days |
+| **Measure** | Baseline + live runs | Before/after comparison | 2 days |
+| **Govern** | Automation + stakeholders | Approval gates, logs, kill switch | 1 day |
+| **Iterate** | Metrics + feedback | Expanded scope or next flow | Ongoing |
 
 ## The pilot loop
 
@@ -40,6 +66,33 @@ A useful week-one deliverable is often not a full agent. It is a dashboard, a da
 - **Ignoring the exception path.** Every automation has a fallback. Define it early.
 - **Forgetting the user.** If the person doing the work does not trust the output, the automation will be ignored.
 
-## Exercise
+## 📊 Worked example with data
 
-For the supply-chain orders in `../shared/cases/orders.csv`, design a one-week pilot. What is the single number it should improve? Which orders can be routed automatically, and which need a human? Write a one-page pilot brief.
+Using `../shared/cases/orders.csv`, a one-week pilot could target overnight order triage. The current baseline: the planner reviews **all 10 orders** each morning in ~30 minutes. After the pilot:
+
+| Metric | Baseline | Pilot target |
+|--------|----------|--------------|
+| Orders reviewed manually | 10 | 3 (high-value or disrupted only) |
+| Time to first expedite flag | 30 min | 5 min |
+| Orders auto-routed to standard | 0 | 5 |
+| Wrong routes caught in review | — | 0 |
+
+The single number to move: **time from order receipt to expedite decision**.
+
+## 🏆 Quest 05 — The One-Page Pilot Brief
+
+**Reward:** 200 XP · **Badge:** 🚀 Pilot Commander
+
+Write a one-page pilot brief for `../shared/cases/orders.csv`:
+
+1. **The single metric** it should move.
+2. **Which orders** can be fully automated (with rule names).
+3. **Which orders** need human approval.
+4. **The fallback** when the classifier is unsure.
+5. **The week-one deliverable** (dashboard, report, or preview).
+
+**Acceptance criteria:**
+- [ ] One metric defined with a baseline.
+- [ ] At least 3 orders assigned to automation.
+- [ ] At least 2 orders assigned to human approval.
+- [ ] Fallback rule is explicit.

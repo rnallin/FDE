@@ -1,6 +1,31 @@
 # 00 — What is a Forward Deployed Engineer?
 
+> **Learning objective:** Define the FDE role and map a real process to the FDE lens.  
+> **XP reward:** 100 XP · **Badge:** 🎯 Customer Ambassador
+
 A Forward Deployed Engineer (FDE) is an engineer who works directly inside a customer's world until the customer's problem becomes their own. The term was popularized by Palantir, but the mindset is becoming common across AI, data, and automation consultancies.
+
+## 🧠 Infographic — The FDE Flywheel
+
+```mermaid
+flowchart LR
+    A[Embed with customer] --> B[Discover real pain]
+    B --> C[Build custom solution]
+    C --> D[Ship & measure outcome]
+    D --> E[Learn & iterate]
+    E --> A
+```
+
+## 🎨 Design System / Workflow
+
+Think of an FDE engagement as a reusable workflow made of four components:
+
+| Stage | Input | Output | Safety guard |
+|-------|-------|--------|--------------|
+| **Discovery** | Stakeholder interviews, raw data, shadowing | Problem statement and success metric | Truth-seeking: ask "what is the real cost?" |
+| **Prototype** | Problem statement, sample data | Working MVP or classifier | YAGNI: build only what proves value |
+| **Deploy** | MVP, customer sign-off | Production pipeline/agent | Approval gates, logging, kill switch |
+| **Iterate** | Live metrics, user feedback | Refined solution and expanded scope | Measure real outcome, not model accuracy |
 
 ## The core idea
 
@@ -26,17 +51,36 @@ Instead of building a product in a headquarters and hoping it fits a customer, a
 4. **Stakeholder translation.** You can explain a model threshold to an executive and an API rate limit to an analyst.
 5. **Ownership.** You treat the customer's problem as yours until it is solved.
 
+## 📊 Worked example with data
+
+Imagine a logistics company that processes **2,000 supply-chain orders per day**. A planner named João spends **3 hours every morning** copying order status from one spreadsheet into a TMS (Transportation Management System). The copied data is only used to create a daily exception report. An FDE shadows João for one morning, confirms the pattern, and ships a small Python pipeline that pulls the CSV, enriches it with disruption flags, and writes the exception report automatically.
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Manual copying time | 3 h/day | 15 min review |
+| Orders missed overnight | ~5% | 0% |
+| Time to first exception report | 3 h | 5 min |
+
+The automation did not replace João; it moved him into exception handling and supplier negotiation.
+
 ## Why this matters now
 
 AI agents and automation are making it cheaper than ever to build custom solutions. The bottleneck is no longer "can we build it?" — it is "should we build it, and will it actually change the business?" That is exactly the question an FDE is trained to answer.
 
-## Exercise
+## 🏆 Quest 00 — The FDE Paragraph
 
-Pick a process in your own life or work. Write down:
+**Reward:** 100 XP · **Badge:** 🎯 Customer Ambassador
 
-- Who does the work?
-- What data do they touch?
-- What decision does the process produce?
-- What happens if the decision is wrong?
+Pick one process from your own life or work. Fill in the four fields below and deliver a single paragraph (max 5 lines) that another person could read without asking follow-up questions.
 
-That single paragraph is the starting point for almost every FDE engagement.
+| Field | Your answer |
+|-------|-------------|
+| Who does the work? | |
+| What data do they touch? | |
+| What decision does the process produce? | |
+| What happens if the decision is wrong? | |
+
+**Acceptance criteria:**
+- [ ] Four fields are answered.
+- [ ] Paragraph is 5 lines or fewer.
+- [ ] A teammate can understand the problem from the paragraph alone.

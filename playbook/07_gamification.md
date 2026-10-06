@@ -45,6 +45,9 @@ Earn these by going beyond the quests:
 - 🕵️ **Process Miner** — Use `../shared/cases/quote_process.csv` to find all 7 loops and mark every step with a 4-bucket label.
 - 🧱 **Baseline Builder** — Write a baseline KPI table (steps, cycle time, loops, straight-through rate, cost per unit) for one real workflow you know.
 - 🤝 **Human API Builder** — Interview one person with the five questions and write down what you learned that surprised you.
+- 📜 **Skill Author** — Write a `.SKILL.md` for a workflow you know (see `../shared/skill_files/`).
+- 📈 **Eval Engineer** — Run `npm run eval` in the triage agent and push accuracy past the baseline.
+- 🧭 **Market Navigator** — Complete the Module 09 case-study quest (150 XP).
 
 ## Tracking your progress
 
@@ -59,4 +62,4 @@ Copy this checklist into your own notes and check off each quest as you finish:
 - [ ] 06 — Complete the FDE Worksheet (250 XP)
 - [ ] Run `make test` end-to-end
 
-When you hit **1,250 XP**, you are an FDE Graduate. After that, try the [extra challenges](08_extra_challenges.md) for up to **500 more XP** and the 🎖️ FDE Master badge.
+When you hit **1,250 XP**, you are an FDE Graduate. After that, try [Module 09](09_market_research.md) for 150 bonus XP and the [extra challenges](08_extra_challenges.md) for up to **900 more XP** — 2,300 XP earns the 🎖️ FDE Master badge.

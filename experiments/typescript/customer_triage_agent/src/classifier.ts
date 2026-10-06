@@ -11,6 +11,8 @@ export type Classification = {
   priority: "low" | "medium" | "high";
   route: string;
   requires_approval: boolean;
+  confidence: number;
+  rolled_back: boolean;
 };
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
@@ -21,14 +23,21 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
   general_inquiry: ["how do", "difference between", "guide", "feedback", "nice work"],
 };
 
-function detectCategory(text: string): string {
+export const CONFIDENCE_ROLLBACK_THRESHOLD = 0.4;
+
+function detectCategory(text: string): { category: string; confidence: number } {
   const lower = text.toLowerCase();
+  let best: { category: string; matched: number } = { category: "general_inquiry", matched: 0 };
   for (const [category, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
-    if (keywords.some((keyword) => lower.includes(keyword))) {
-      return category;
+    const matched = keywords.filter((keyword) => lower.includes(keyword)).length;
+    if (matched > best.matched) {
+      best = { category, matched };
     }
   }
-  return "general_inquiry";
+  // Confidence grows with evidence: one keyword match is a weak-but-usable signal,
+  // two or more is confident, zero means we saw nothing and a human should read it.
+  const confidence = best.matched === 0 ? 0 : Math.min(1, 0.4 + 0.3 * best.matched);
+  return { category: best.category, confidence };
 }
 
 function priorityFor(category: string, text: string): "low" | "medium" | "high" {
@@ -50,12 +59,16 @@ function priorityFor(category: string, text: string): "low" | "medium" | "high" 
 
 export function classify(ticket: Ticket): Classification {
   const text = `${ticket.subject} ${ticket.body}`;
-  const category = detectCategory(text);
+  const { category, confidence } = detectCategory(text);
+  const rolled_back = confidence < CONFIDENCE_ROLLBACK_THRESHOLD;
   const priority = priorityFor(category, text);
 
-  const requires_approval = priority === "high" && (category === "billing" || category === "technical_issue");
+  const requires_approval =
+    priority === "high" && (category === "billing" || category === "technical_issue");
   let route = "general_queue";
-  if (requires_approval) {
+  if (rolled_back) {
+    route = "manual_review";
+  } else if (requires_approval) {
     route = "senior_approval";
   } else if (priority === "high") {
     route = "urgent_queue";
@@ -69,5 +82,7 @@ export function classify(ticket: Ticket): Classification {
     priority,
     route,
     requires_approval,
+    confidence,
+    rolled_back,
   };
 }

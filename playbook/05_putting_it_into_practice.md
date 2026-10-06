@@ -65,6 +65,16 @@ Then match the value bucket to the buyer: **CFOs** buy cost savings and close ti
 
 **Engagement timeline:** Audit & proof of concept (4 weeks) → build the agents (4 weeks) → show the before/after at 3 and 6 months. Most AI pilots fail because a team slaps AI on the business — a license rolled out to everyone, or an agent that misreads the workflow.
 
+## Evals before you trust it
+
+If a customer is spending real money on an AI deployment, they need proof it works — not a demo. The full loop is **Audit → Build → Evals → Deploy → Observe → Improve**, and evals get built alongside the agent, not after:
+
+1. **Collect evaluation cases** — the ~50 inputs that represent the real distribution, including the ugly ones.
+2. **Run them and report a pass rate** — e.g., "41/50 runs passed (82%)" — plus **failure categories** ("9 missing data, 5 wrong record pulled").
+3. **Fix the categories, re-run.** That loop is the eval suite.
+
+Then deploy gradually: **sandbox first, smallest useful action, grant more autonomy only after the system proves reliable.** The `customer_triage_agent` experiment has this shape — `src/eval.ts` scores the classifier against labeled tickets (`npm run eval`), and tickets with no signal roll back to `manual_review` instead of guessing.
+
 ## Your first FDE week
 
 - **Monday:** List every app that holds your stuff. Which one wins when they disagree? How do you route between them?

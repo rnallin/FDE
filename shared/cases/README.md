@@ -70,7 +70,7 @@ A process-mined snapshot of a quote-to-cash workflow — the kind of output a pr
 ### Example query for learning
 
 > Which steps loop back, and to where?  
-> Answer: Steps 4, 6, 10, 11, and 12 loop — matching the "20 steps, 7 loops" quote-process example.
+> Answer: Steps 4, 6, 10, 11, 12, 14, and 18 loop — 7 loops, matching the "20 steps, 7 loops" quote-process example.
 
 > How many steps are marked for deletion rather than optimization?  
 > Answer: Step 20 (post-mortem status meeting).

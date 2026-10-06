@@ -6,5 +6,7 @@ CREATE TABLE IF NOT EXISTS tickets (
   category TEXT,
   priority TEXT,
   requires_approval INTEGER,
+  confidence REAL,
+  approval_status TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );

@@ -1,0 +1,6 @@
+flowchart LR
+    A[Load mined process CSV] --> B[Find loop edges]
+    B --> C[Summarize by 4-bucket label]
+    C --> D[Compute straight-through rate]
+    D --> E[Rank human time sinks]
+    E --> F[Report to CRO / CFO]

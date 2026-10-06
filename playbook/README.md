@@ -22,7 +22,8 @@ A self-paced, gamified playbook for learning the Forward Deployed Engineer minds
 | 05 | [How to Start Putting This Into Practice](05_putting_it_into_practice.md) | 200 | 🚀 Pilot Commander |
 | 06 | [Business Cases](06_business_cases.md) | 250 | 🏆 Case Solver |
 | 07 | [Gamification Track](07_gamification.md) | — | 🎓 FDE Graduate |
-| 08 | [Extra Challenges](08_extra_challenges.md) | 500 | 🎖️ FDE Master |
+| 08 | [Extra Challenges](08_extra_challenges.md) | 900 | 🎖️ FDE Master |
+| 09 | [Market Research: Becoming an FDE](09_market_research.md) | 150 | 🧭 Market Navigator |
 
 ## How the playbook connects to the experiments
 
@@ -33,6 +34,8 @@ A self-paced, gamified playbook for learning the Forward Deployed Engineer minds
 | 03 | `06_business_cases.md` | — |
 | 04 | `../shared/cases/tickets.csv` | — |
 | 05 | `../shared/cases/orders.csv` | — |
-| 06 | All cases incl. `../shared/cases/quote_process.csv` | `../experiments/python/supply_chain_automation/` and `../experiments/typescript/customer_triage_agent/` |
+| 06 | All cases incl. `../shared/cases/quote_process.csv` | `../experiments/python/supply_chain_automation/`, `../experiments/python/process_mining/`, and `../experiments/typescript/customer_triage_agent/` |
+| 08 | `../shared/skill_files/` | Challenges 5–7 use `process_mining`, skill files, and the eval harness |
+| 09 | `../playbook/09_market_research.md` | Career benchmarks + portfolio path |
 
 Each module contains an infographic, a design-system workflow, a worked example with data, and a gamified quest. The experiments make the abstract ideas concrete.

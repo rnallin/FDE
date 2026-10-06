@@ -1,26 +1,31 @@
-# TypeScript Customer-Triage Agent
+# TypeScript Customer Triage Agent
 
-A Cloudflare Workers agent that classifies incoming support tickets, routes them to the right queue, and records decisions in a D1 database when configured.
+A Cloudflare Workers agent that classifies inbound support tickets, routes them, rolls back to a human when it has no signal, and asks for approval on high-risk cases — the exact safe-by-default shape real FDE agent deployments use.
 
 ## What it demonstrates
 
-- Deterministic keyword classification with confidence-based routing.
-- Human-in-the-loop approval for high-priority billing and technical issues.
-- Optional persistence to Cloudflare D1.
-- Production-shaped defaults: validation, typed inputs, and tests without API keys.
+- A Workers-style HTTP agent (deployable to Cloudflare for free).
+- Keyword classifier with a **confidence score** — no signal means `manual_review`, not a guess (the "rollback" pattern).
+- **Eval harness** (`src/eval.ts` + `tests/eval.test.ts`): scores the classifier against labeled tickets in `shared/cases/tickets.csv`. This is the "Evals" step in Audit → Build → **Evals** → Deploy.
+- **Slack approval flow** (`src/slack.ts`): pending approvals post to Slack (console client locally, webhook in prod); `POST /approve` records the human's decision.
+- Optional Cloudflare D1 persistence — deploy-ready, not just local.
 
 ## Workflow
 
 ```mermaid
 flowchart LR
-    A[POST /classify with ticket] --> B{Valid payload?}
-    B -->|no| C[Return 400]
-    B -->|yes| D[Keyword classifier]
-    D --> E[Priority + route]
-    E --> F{High-priority billing or technical?}
-    F -->|yes| G[Route: senior_approval]
-    F -->|no| H[Route: urgent / standard / general queue]
-    H --> I[Optionally persist to D1]
+    A[POST /classify] --> B[Keyword classifier]
+    B --> C{Confidence?}
+    C -- "none" --> D[manual_review]
+    C -- "ok" --> E{High risk?}
+    E -- "yes" --> F[Slack approval request]
+    F --> G[POST /approve]
+    E -- "no" --> H[route to queue]
+    D --> F
+    subgraph Evals
+      I[tickets.csv ground truth] --> J[runEval]
+      J --> K[accuracy report]
+    end
 ```
 
 ## Setup
@@ -30,44 +35,32 @@ cd experiments/typescript/customer_triage_agent
 npm install
 ```
 
-## Run locally
-
-```bash
-npm run dev
-```
-
-The worker listens on `http://localhost:8787` by default. Send a test request:
-
-```bash
-curl -X POST http://localhost:8787/classify \
-  -H "Content-Type: application/json" \
-  -d '{"ticket_id":"T5","channel":"email","subject":"Cannot log in","body":"I reset my password and now I cannot log in."}'
-```
-
 ## Test
 
 ```bash
-npm test
-npm run typecheck
+npm test          # all tests (classifier + worker + approval + eval)
+npm run eval      # just the eval harness report
+npm run typecheck # tsc --noEmit
 ```
 
-## D1 setup (optional)
+## Deploy (optional)
 
-The worker will classify and route tickets without D1. To persist decisions:
+Requires a Cloudflare account:
 
-1. Create a D1 database:
-   ```bash
-   npx wrangler d1 create customer_triage
-   ```
-2. Copy the `database_id` into `wrangler.jsonc`.
-3. Apply the schema:
-   ```bash
-   npx wrangler d1 execute customer_triage --local --file=src/db/schema.sql
-   ```
-4. Run `npm run dev` again.
+```bash
+wrangler login
+wrangler d1 create fde_tickets
+wrangler d1 execute fde_tickets --file src/db/schema.sql
+wrangler deploy
+```
+
+## API
+
+- `POST /classify` — `{ticket_id, channel, subject, body}` → classification + `confidence`, `rolled_back`, `approval_status`.
+- `POST /approve` — `{ticket_id, decision: "approve"|"reject"}` → resolves a pending approval.
 
 ## Extend
 
-- Add new keywords to `src/classifier.ts`.
-- Swap the keyword classifier for Workers AI or an external LLM.
-- Add an approval API endpoint that a human can call to confirm or reject a route.
+- Swap the keyword classifier for an LLM call — then use `runEval` to compare the two implementations on the same ground truth.
+- Add a real D1 update to `/approve` so decisions persist.
+- Try `SLACK_WEBHOOK_URL` against a real incoming webhook.

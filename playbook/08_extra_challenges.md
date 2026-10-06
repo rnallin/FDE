@@ -1,7 +1,7 @@
 # 08 — Extra Challenges
 
 > **Learning objective:** Go deeper by extending the playbook and the experiments with real constraints.
-> **Total XP available:** 500 XP
+> **Total XP available:** 900 XP
 
 These challenges are harder than the module quests. They are designed to be completed after you finish the main playbook and run the experiments.
 
@@ -104,6 +104,42 @@ These challenges are harder than the module quests. They are designed to be comp
 
 ---
 
+## 🏅 Challenge 6 — Write Your Own Skill File
+
+**Context:** SMBs often start with skill files, not custom platforms. A skill file is the cheapest way to get agentic behavior from an existing agent.
+
+**Data:** A workflow you actually know (a job you had, a chore, a club process) — or invent a realistic one.
+
+**Tasks:**
+1. Copy the format from `../shared/skill_files/ap_invoice_triage.SKILL.md`: name, description (when to trigger), steps, guardrails, output shape.
+2. Write your `.SKILL.md` in `../shared/skill_files/`.
+3. Include at least two guardrails a human would apply.
+4. Bonus: run an LLM against your skill file with 5 test inputs and grade the outputs.
+
+**Deliverable:** A `*.SKILL.md` file committed to `shared/skill_files/` with a PR-style description.
+
+**XP:** 100 · **Badge:** 📜 Skill Author
+
+---
+
+## 🏅 Challenge 7 — Beat the Eval Baseline
+
+**Context:** The triage agent scores ~90% priority accuracy against `../shared/cases/tickets.csv` — "Update billing address" gets `medium` but the ground truth says `low`. A real FDE fixes the failure category, not the test.
+
+**Data:** `../experiments/typescript/customer_triage_agent/src/eval.ts` + `tickets.csv`.
+
+**Tasks:**
+1. Run `npm run eval` in the TypeScript experiment. Note the failure report.
+2. Fix the classifier so priority accuracy reaches 100% — hint: "update billing address" is a routine request, add a routine-change signal.
+3. Add 3 new labeled tickets to `tickets.csv` (harder edge cases) and keep accuracy ≥ 90%.
+4. Write a 3-line "eval report" in `reports/challenge-07-eval.md`: baseline, fix, new numbers.
+
+**Deliverable:** `reports/challenge-07-eval.md` plus the code and data changes.
+
+**XP:** 150 · **Badge:** 📈 Eval Engineer
+
+---
+
 ## How to submit a challenge
 
 1. Create a new branch from `feat/fde-learning-kit`.
@@ -115,8 +151,8 @@ These challenges are harder than the module quests. They are designed to be comp
 
 If you are studying with others, track completed challenges in a shared sheet:
 
-| Name | Challenge 1 | Challenge 2 | Challenge 3 | Challenge 4 | Challenge 5 | Total XP |
-|------|-------------|-------------|-------------|-------------|-------------|----------|
-| You  | 150 | 150 | 100 | 100 | 150 | 650 |
+| Name | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Total XP |
+|------|----|----|----|----|----|----|----|----------|
+| You  | 150 | 150 | 100 | 100 | 150 | 100 | 150 | 900 |
 
-When you complete all four challenges, you earn the 🎖️ FDE Master badge.
+When you complete all seven challenges, you earn the 🎖️ FDE Master badge.

@@ -6,10 +6,12 @@ A hands-on, polyglot learning kit for anyone who wants to think and build like a
 
 ## What's inside
 
-- `playbook/` — nine modules that cover the role, the "human API" discovery method, automation discovery, 4-bucket step sorting, agent placement, open vs. closed-source agents, Muse/GrokBot/Dots, baseline-first pilots, gamification, and extra challenges.
-- `shared/cases/` — realistic, synthetic business data and case write-ups used by both experiments, including a process-mined `quote_process.csv`.
+- `playbook/` — ten modules covering the role, the "human API" discovery method, 4-bucket step sorting, agent placement, open vs. closed-source agents, baseline-first pilots, evals, gamification, extra challenges, and market research on becoming an FDE.
+- `shared/cases/` — realistic, synthetic business data used by the playbook and experiments, including a process-mined `quote_process.csv`.
+- `shared/skill_files/` — example agent skill files (`.SKILL.md`) — the cheapest path to agentic workflows at an SMB.
 - `experiments/python/supply_chain_automation/` — a deterministic + LLM-augmented Python pipeline that routes supply-chain orders by urgency.
-- `experiments/typescript/customer_triage_agent/` — a Cloudflare Workers agent that classifies and routes support tickets with a human-in-the-loop approval step.
+- `experiments/python/process_mining/` — a process-mining tool that turns `quote_process.csv` into audit numbers: real steps, loop edges, 4-bucket distribution, straight-through rate.
+- `experiments/typescript/customer_triage_agent/` — a Cloudflare Workers agent that classifies tickets with a confidence score, rolls back to a human when it has no signal, asks for approval via a simulated Slack flow, and scores itself with an eval harness.
 - `dashboard/` — a static HTML/JS progress dashboard to track XP, badges, and levels.
 - `assets/diagrams/` — Mermaid diagrams exported as SVG and PNG for presentations.
 - `Makefile` — one command to run all tests and checks.
@@ -28,7 +30,8 @@ Each playbook module includes:
 3. Use the worked examples with data before running the matching experiment.
 4. Extend the experiments: swap the mock LLM for a real model, change the business case CSV, or add a new approval rule.
 5. Track your progress in `playbook/07_gamification.md` or open `dashboard/index.html` in a browser.
-6. Try the extra challenges in `playbook/08_extra_challenges.md` for up to 500 more XP.
+6. Try the extra challenges in `playbook/08_extra_challenges.md` for up to 900 more XP.
+7. When you want the career map — pay benchmarks, what employers screen for, and how to turn this kit into a portfolio — read `playbook/09_market_research.md`.
 
 ## Quick start
 

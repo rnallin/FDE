@@ -12,10 +12,10 @@ step_id,step_name,system,owner,typical_time_minutes,loops_back_to,bucket
 11,Revise quote,Salesforce,Sales rep,20,1,plain_code
 12,Re-approve discount,Salesforce,Sales manager,60,5,human
 13,Generate contract,Contract system,System,0,,plain_code
-14,Sign,DocuSign,Customer,1440,,human
+14,Sign,DocuSign,Customer,1440,10,human
 15,Book order,Salesforce,System,0,,plain_code
 16,Assign delivery resources,Provisioning,Ops,30,,agent
 17,Generate invoice,ERP,Finance,10,,plain_code
-18,Reconcile payment,ERP,Finance,15,,plain_code
+18,Reconcile payment,ERP,Finance,15,17,plain_code
 19,Update forecast,Salesforce,Sales rep,5,,plain_code
 20,Post-mortem status meeting,Slack,Sales manager,15,,delete

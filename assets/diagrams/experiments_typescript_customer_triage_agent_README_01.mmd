@@ -1,9 +1,13 @@
 flowchart LR
-    A[POST /classify with ticket] --> B{Valid payload?}
-    B -->|no| C[Return 400]
-    B -->|yes| D[Keyword classifier]
-    D --> E[Priority + route]
-    E --> F{High-priority billing or technical?}
-    F -->|yes| G[Route: senior_approval]
-    F -->|no| H[Route: urgent / standard / general queue]
-    H --> I[Optionally persist to D1]
+    A[POST /classify] --> B[Keyword classifier]
+    B --> C{Confidence?}
+    C -- "none" --> D[manual_review]
+    C -- "ok" --> E{High risk?}
+    E -- "yes" --> F[Slack approval request]
+    F --> G[POST /approve]
+    E -- "no" --> H[route to queue]
+    D --> F
+    subgraph Evals
+      I[tickets.csv ground truth] --> J[runEval]
+      J --> K[accuracy report]
+    end

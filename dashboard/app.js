@@ -6,6 +6,7 @@ const MODULES = [
   { id: "m04", name: "04 — Muse, GrokBot, Dots", xp: 150, badge: "🧭 Agent Scout" },
   { id: "m05", name: "05 — Putting It Into Practice", xp: 200, badge: "🚀 Pilot Commander" },
   { id: "m06", name: "06 — Business Cases", xp: 250, badge: "🏆 Case Solver" },
+  { id: "m09", name: "09 — Market Research: Becoming an FDE", xp: 150, badge: "🧭 Market Navigator" },
 ];
 
 const CHALLENGES = [
@@ -14,6 +15,8 @@ const CHALLENGES = [
   { id: "c03", name: "Challenge 3 — Agent Comparison Report", xp: 100, badge: "📋 Advisor" },
   { id: "c04", name: "Challenge 4 — Pilot Dashboard", xp: 100, badge: "📊 Dashboard Builder" },
   { id: "c05", name: "Challenge 5 — Mine the Quote Process", xp: 150, badge: "🕵️ Process Miner" },
+  { id: "c06", name: "Challenge 6 — Write Your Own Skill File", xp: 100, badge: "📜 Skill Author" },
+  { id: "c07", name: "Challenge 7 — Beat the Eval Baseline", xp: 150, badge: "📈 Eval Engineer" },
 ];
 
 const LEVELS = [
@@ -23,7 +26,7 @@ const LEVELS = [
   { xp: 750, title: "Agent Designer" },
   { xp: 1000, title: "Pilot Lead" },
   { xp: 1250, title: "FDE Graduate" },
-  { xp: 1750, title: "FDE Master" },
+  { xp: 2300, title: "FDE Master" },
 ];
 
 function loadState() {

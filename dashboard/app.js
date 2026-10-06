@@ -13,6 +13,7 @@ const CHALLENGES = [
   { id: "c02", name: "Challenge 2 — Rejection Path in Triage Agent", xp: 150, badge: "🚦 Safety Engineer" },
   { id: "c03", name: "Challenge 3 — Agent Comparison Report", xp: 100, badge: "📋 Advisor" },
   { id: "c04", name: "Challenge 4 — Pilot Dashboard", xp: 100, badge: "📊 Dashboard Builder" },
+  { id: "c05", name: "Challenge 5 — Mine the Quote Process", xp: 150, badge: "🕵️ Process Miner" },
 ];
 
 const LEVELS = [

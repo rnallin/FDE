@@ -33,6 +33,6 @@ A self-paced, gamified playbook for learning the Forward Deployed Engineer minds
 | 03 | `06_business_cases.md` | — |
 | 04 | `../shared/cases/tickets.csv` | — |
 | 05 | `../shared/cases/orders.csv` | — |
-| 06 | All cases | `../experiments/python/supply_chain_automation/` and `../experiments/typescript/customer_triage_agent/` |
+| 06 | All cases incl. `../shared/cases/quote_process.csv` | `../experiments/python/supply_chain_automation/` and `../experiments/typescript/customer_triage_agent/` |
 
 Each module contains an infographic, a design-system workflow, a worked example with data, and a gamified quest. The experiments make the abstract ideas concrete.

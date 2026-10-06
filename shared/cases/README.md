@@ -53,6 +53,28 @@ A snapshot of customer-support tickets. Columns:
 
 > **Note:** The `category` and `priority` columns are "answer keys" used by tests. A real production system would not have these and would instead rely on human labels or model predictions evaluated separately.
 
+## `quote_process.csv`
+
+A process-mined snapshot of a quote-to-cash workflow — the kind of output a process-mining agent produces from CRM history. Columns:
+
+| Column | Meaning |
+|--------|---------|
+| `step_id` | Order of the step in the real process |
+| `step_name` | What the step does |
+| `system` | Where the step lives (Salesforce, Email, ERP...) |
+| `owner` | Who or what performs the step |
+| `typical_time_minutes` | How long the step takes on average |
+| `loops_back_to` | `step_id` it sends work back to, if it loops |
+| `bucket` | Suggested 4-bucket label: `delete`, `plain_code`, `agent`, `human` |
+
+### Example query for learning
+
+> Which steps loop back, and to where?  
+> Answer: Steps 4, 6, 10, 11, and 12 loop — matching the "20 steps, 7 loops" quote-process example.
+
+> How many steps are marked for deletion rather than optimization?  
+> Answer: Step 20 (post-mortem status meeting).
+
 ## How to extend these cases
 
 1. Open the CSV in a spreadsheet or with Python/pandas.

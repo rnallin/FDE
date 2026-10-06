@@ -81,6 +81,20 @@ Examples: Llama 3, Mistral, Qwen, BERT-style classifiers, local embedding models
 
 Start with a closed-source API to prove the idea. If the pilot works and the customer cares about data residency or cost, plan a migration to an open-source or self-hosted model. The fastest way to learn is to test the concept; the hardest part is usually not the model choice, it is the workflow.
 
+## Pick the model per workflow
+
+Benchmark every workflow against multiple models before committing. Most enterprise teams start on Microsoft Copilot, with Claude Code and Codex close behind; for SMBs, starting with skill files is often enough.
+
+| Model | When it wins | Watch out |
+|-------|--------------|-----------|
+| Claude Opus / Sonnet | Default for complex, multi-step ops work | Cost at scale |
+| GPT (lower thinking settings) | Fast, cheap, good enough for many steps | Needs evals before trust |
+| Open source (Llama, Mistral, Qwen, GLM, Kimi) | Data residency, offline, fine-tuning | You own ops, safety, evals |
+| Grok | Browser/terminal "AI teammate" workflows | Beta, shared-computer boundaries |
+| Frontier models (Fable, Astra-class) | Rarely needed for ops workflows | Cost, hype, silent upgrades |
+
+**Note:** Many enterprises have a strict aversion to Chinese models — check before you pitch GLM, Kimi, or Qwen.
+
 ## 📊 Worked example with data
 
 A hospital wants to triage patient messages. The legal team says **PHI cannot leave the private cloud**. The team also has 50,000 labeled messages from the past two years.

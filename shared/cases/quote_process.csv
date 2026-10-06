@@ -1,0 +1,21 @@
+step_id,step_name,system,owner,typical_time_minutes,loops_back_to,bucket
+1,Build quote,Salesforce,Sales rep,15,,plain_code
+2,Submit quote,Salesforce,Sales rep,2,,plain_code
+3,Route to deal desk,Salesforce,System,0,,plain_code
+4,Pricing exception check,Pricing tool,Deal desk,10,1,agent
+5,Discount approval,Salesforce,Sales manager,120,,human
+6,Legal clause check,Contract system,Legal,240,5,agent
+7,Legal redline,Contract system,Legal,480,,human
+8,Send quote to customer,Salesforce,Sales rep,3,,plain_code
+9,Track customer response,Email,Sales rep,5,,plain_code
+10,Negotiate terms,Email,Customer,2880,5,human
+11,Revise quote,Salesforce,Sales rep,20,1,plain_code
+12,Re-approve discount,Salesforce,Sales manager,60,5,human
+13,Generate contract,Contract system,System,0,,plain_code
+14,Sign,DocuSign,Customer,1440,,human
+15,Book order,Salesforce,System,0,,plain_code
+16,Assign delivery resources,Provisioning,Ops,30,,agent
+17,Generate invoice,ERP,Finance,10,,plain_code
+18,Reconcile payment,ERP,Finance,15,,plain_code
+19,Update forecast,Salesforce,Sales rep,5,,plain_code
+20,Post-mortem status meeting,Slack,Sales manager,15,,delete

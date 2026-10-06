@@ -59,6 +59,21 @@ Use these dimensions to decide whether an agent should be a helper, a copilot, o
 
 Always-on agents are more powerful and more dangerous. They need tighter scoping, clearer approval gates, and better logging.
 
+## Build inside their systems of record
+
+Put the agent in the tools the customer already uses. If the action lives in Salesforce, mine Salesforce and act in Salesforce. If a human must approve, deliver the approval as a Slack message. Staff keep working where they already work — zero retraining.
+
+**Anti-pattern:** pitching a customer on migrating to a new AI-native CRM or ERP. Many of them spent years and $10M+ on their last migration; the pitch is over before it starts. The exception is an SMB that has yet to adopt a CRM at all — put them on one.
+
+**Scale tactic (private-equity style):** group customers by system of record — one delivery track for NetSuite shops, one for Dynamics shops. Learn what each tool offers and where the gaps are, then connect it to the rest of the stack (Ramp, Brex, Blackline, Concur, Expensify). You solve the same problem several times and sell to the same buyer (the CFO) every time.
+
+## Sidekick vs. background agents
+
+- **Sidekick agents** — you chat with them, they get stuff done. Dots, GrokBot, Muse, and Instinct sit here. They give roughly **10–20% faster output**.
+- **Background agents** — they know the job, run all the time, and ping you when they need you. They give roughly **70–80% faster output with higher accuracy**.
+
+For FDE work, background agents usually carry the ROI — they take work off the plate entirely instead of making the human faster at it.
+
 ## Blast radius as a design tool
 
 When in doubt, ask: "If this agent hallucinates, what is the worst thing it could do?"

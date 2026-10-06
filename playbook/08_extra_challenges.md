@@ -86,6 +86,24 @@ These challenges are harder than the module quests. They are designed to be comp
 
 ---
 
+## 🏅 Challenge 5 — Mine the Quote Process
+
+**Context:** The $5B software company's quote process is in `../shared/cases/quote_process.csv`. Management believes it is 7 steps; the data says 20 steps with 7 loops.
+
+**Data:** `../shared/cases/quote_process.csv`
+
+**Tasks:**
+1. Load the CSV and list every step that `loops_back_to` another step. How many total loops are there?
+2. For each step, confirm or correct the `bucket` label. Which steps would you mark `delete`?
+3. Calculate the total `typical_time_minutes` spent in `human` steps vs `agent` steps.
+4. Write a one-paragraph summary for a CRO: what the real process looks like, the 3 biggest wastes, and the first 3 changes you would deploy.
+
+**Deliverable:** A report saved as `reports/challenge-05-quote-process.md` with your bucket labels and calculations.
+
+**XP:** 150 · **Badge:** 🕵️ Process Miner
+
+---
+
 ## How to submit a challenge
 
 1. Create a new branch from `feat/fde-learning-kit`.
@@ -97,8 +115,8 @@ These challenges are harder than the module quests. They are designed to be comp
 
 If you are studying with others, track completed challenges in a shared sheet:
 
-| Name | Challenge 1 | Challenge 2 | Challenge 3 | Challenge 4 | Total XP |
-|------|-------------|-------------|-------------|-------------|----------|
-| You  | 150 | 150 | 100 | 100 | 500 |
+| Name | Challenge 1 | Challenge 2 | Challenge 3 | Challenge 4 | Challenge 5 | Total XP |
+|------|-------------|-------------|-------------|-------------|-------------|----------|
+| You  | 150 | 150 | 100 | 100 | 150 | 650 |
 
 When you complete all four challenges, you earn the 🎖️ FDE Master badge.

@@ -42,6 +42,9 @@ Earn these by going beyond the quests:
 - 📊 **Data Detective** — Add 5 new rows to `../shared/cases/orders.csv` or `../shared/cases/tickets.csv` and make the tests still pass.
 - 🎤 **Storyteller** — Present one case to a friend or colleague and get feedback.
 - 🔒 **Safety First** — Identify a hidden blast radius in one case and add an approval gate.
+- 🕵️ **Process Miner** — Use `../shared/cases/quote_process.csv` to find all 7 loops and mark every step with a 4-bucket label.
+- 🧱 **Baseline Builder** — Write a baseline KPI table (steps, cycle time, loops, straight-through rate, cost per unit) for one real workflow you know.
+- 🤝 **Human API Builder** — Interview one person with the five questions and write down what you learned that surprised you.
 
 ## Tracking your progress
 

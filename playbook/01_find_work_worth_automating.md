@@ -40,6 +40,21 @@ The best automation targets are the tasks that keep people busy but do not keep 
 
 These are the places where automation pays off fastest, because the work is already defined by the existing process.
 
+## Build the "human API" first
+
+Before you write a single agent, map the real process. The process people *think* they run is rarely the process that actually happens.
+
+1. **Interview the humans.** Pick one department. In finance, talk to the heads of AP, AR, reconciliations, billing, banking, and FP&A. The knowledge lives in their heads — often with one person who has handled it for 20 years. Ask five questions:
+   - Why do you do it this way?
+   - Who decides?
+   - Which step is theater?
+   - What happens on an exception?
+   - How often?
+2. **Mine the systems of record.** Get 3–4 weeks of real-time access to Salesforce, NetSuite, Dynamics, or Workday. Track what data enters, how often people correct it, and use AI to find the pattern behind each action.
+3. **Read what lives outside the systems.** SharePoint, Drive, Notion, Slack, Teams, Gmail, and spreadsheets.
+
+**Proof point:** A $5B-revenue software company believed its quote process was 7 steps (Build quote → Submit → Deal desk → Approve → Send → Negotiate → Sign). Process mining on the CRM found **20 steps and 7 loops** — 61% of requests looped back early, and 30% of new quotes went through approval again.
+
 ## The task audit
 
 For one normal week, have each person list:
@@ -75,6 +90,17 @@ Not every automation needs AI.
 - **Judgment-shaped work** — the output depends on context, language, or fuzzy signals. This is where LLMs and agents can help. Examples: classifying the urgency of an email, summarizing a contract, or drafting a first response to a support ticket.
 
 A good rule of thumb: use the least intelligent tool that can do the job. Add AI only when the cheaper deterministic approach breaks down.
+
+## The 4-bucket sort
+
+Once a step is a candidate for automation, label it — every step gets exactly one label:
+
+- **Delete** — the step should disappear in a post-AI world (status-update meetings, copy-paste rituals).
+- **Plain code** — zero judgment; if X then Y. Variance just means a switch case.
+- **Agent** — the step needs judgment *and* you have historical data to learn from. An invoice line that says "monitors" is usually office supplies — except from certain vendors.
+- **Human in the loop** — the step is too risky to get wrong: approvals, negotiation, signing, payment. An agent that pays invoices end-to-end is a phishing scam waiting to happen.
+
+In the quote example above, five of the 20 mined steps became agent steps; most of the loops and theater steps were delete or plain-code candidates. Michael Hammer's classic 1990 example shows why this matters: an insurance application took **22 days** to move through a company but contained only **17 minutes of actual work**. Making every step twice as fast saves ~8 minutes — the days pile up in the queues and handoffs between steps, so deleting steps and loops beats optimizing them.
 
 ## 📊 Worked example with data
 

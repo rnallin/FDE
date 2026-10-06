@@ -49,6 +49,32 @@ Set approval gates, logging, and kill switches before you expand scope. The firs
 ### 5. Iterate
 Run the loop again. Expand scope only after the current automation is reliable and measurable.
 
+## Baseline before you build
+
+Every engagement starts by measuring the current state in the customer's numbers — not your estimates. Baseline five numbers before you write any code:
+
+| Metric | What it means | Example (accounts payable) |
+|--------|---------------|----------------------------|
+| Process steps | Real steps, not the imagined process | 17 → 7 |
+| Cycle time | Days from start to finish | 24 days → 6 |
+| Exception loops | Times work loops back for rework | 6 → 1 |
+| Straight-through rate | % of items needing zero human touch | 18% → 87% |
+| Cost per unit | Dollars per invoice/order/ticket | $31 → $6 (80% reduction) |
+
+Then match the value bucket to the buyer: **CFOs** buy cost savings and close time (month-end close: 22 days–6 weeks → 4–8 days); **CHROs** buy hiring speed and faster onboarding; and any C-suite reacts when you show the monthly cost of the agent next to the process it replaced.
+
+**Engagement timeline:** Audit & proof of concept (4 weeks) → build the agents (4 weeks) → show the before/after at 3 and 6 months. Most AI pilots fail because a team slaps AI on the business — a license rolled out to everyone, or an agent that misreads the workflow.
+
+## Your first FDE week
+
+- **Monday:** List every app that holds your stuff. Which one wins when they disagree? How do you route between them?
+- **Tuesday:** Write down 20 things you did last week — paid a bill, canceled a subscription.
+- **Wednesday:** Map one process step by step, with every exception — how you pay a bill, or how you submit an invoice.
+- **Thursday:** Sort every step into the 4 buckets: delete, plain code, agent, human.
+- **Friday:** Reach out to one SMB (or one internal team) and offer to fix one workflow end-to-end — skill files, the agents, and a timeline.
+
+Do the first one for free if you have to. The experience pays for the next one at five or six figures.
+
 ## The 80/20 rule for FDE pilots
 
 - 80% of the value usually comes from 20% of the workflow. Find that 20% first.

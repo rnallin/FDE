@@ -6,8 +6,8 @@ A hands-on, polyglot learning kit for anyone who wants to think and build like a
 
 ## What's inside
 
-- `playbook/` — nine modules that cover the role, automation discovery, agent placement, open vs. closed-source agents, Muse/GrokBot/Dots, practical pilots, gamification, and extra challenges.
-- `shared/cases/` — realistic, synthetic business data and case write-ups used by both experiments.
+- `playbook/` — nine modules that cover the role, the "human API" discovery method, automation discovery, 4-bucket step sorting, agent placement, open vs. closed-source agents, Muse/GrokBot/Dots, baseline-first pilots, gamification, and extra challenges.
+- `shared/cases/` — realistic, synthetic business data and case write-ups used by both experiments, including a process-mined `quote_process.csv`.
 - `experiments/python/supply_chain_automation/` — a deterministic + LLM-augmented Python pipeline that routes supply-chain orders by urgency.
 - `experiments/typescript/customer_triage_agent/` — a Cloudflare Workers agent that classifies and routes support tickets with a human-in-the-loop approval step.
 - `dashboard/` — a static HTML/JS progress dashboard to track XP, badges, and levels.

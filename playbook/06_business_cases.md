@@ -26,6 +26,14 @@ mindmap
       Clause detection
       Risk phrases
       Human finalizes
+    Quote-to-cash
+      Process mining
+      Loops and handoffs
+      4-bucket sorting
+    SMB accounting
+      Client book intake
+      Collections re-asks
+      Partner rework
 ```
 
 ## 🎨 Design System / Workflow
@@ -90,6 +98,18 @@ Every case uses the same FDE worksheet:
 
 **Sample rule from data:** `IF supplier IN whitelist AND amount <= threshold AND no unusual line items THEN auto-approve`.
 
+**Baseline → target (real AP example):**
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Process steps | 17 | 7 |
+| Cycle time | 24 days | 6 days |
+| Exception loops | 6 | 1 |
+| Straight-through rate | 18% | 87% |
+| Cost per invoice | $31 | $6 |
+
+Much of that jump came from fixing the process itself — not from the model. FDEs usually reallocate the best finance people to higher-value work like FP&A.
+
 ## Case 4 — Compliance document review
 
 **Context:** A legal team reviews contracts and policy documents to check for required clauses and risky language.
@@ -105,6 +125,39 @@ Every case uses the same FDE worksheet:
 
 **Sample rule from data:** `IF clause 'limitation of liability' is missing THEN flag for attorney review`.
 
+## Case 5 — Quote-to-cash process mining
+
+**Context:** A $5B-revenue software company with 150+ products believed its quote process was 7 steps: Build quote → Submit → Deal desk → Approve → Send → Negotiate → Sign.
+
+**Current pain:** Sales complained about slow approvals, but nobody agreed on where the delays actually were.
+
+**Automation target:** Mine the CRM history with process-mining agents, expose the real step count and loops, then re-sort every step into the 4 buckets.
+
+**Matching data:** `../shared/cases/quote_process.csv`
+
+**Key findings:**
+- Process mining found **20 steps and 7 loops** — not 7 steps.
+- 61% of requests looped back early; Legal sent 12% back; 30% of new quotes needed approval again.
+- Five of the 20 steps became agent steps; loops and theater steps became delete/plain-code candidates.
+
+**Key decisions:**
+- Which steps are loops worth deleting rather than optimizing?
+- Which approvals genuinely need a human versus a plain-code check?
+- How do you prove the real process to the CRO with data, not opinions?
+
+## Case 6 — SMB accounting firm
+
+**Context:** A 60-person accounting firm had $12M in revenue, 400 clients, and four systems. Every client sent books in a different format — including a photo of a notebook.
+
+**Current pain:** The firm believed it had 6 steps; it actually had 14. Collections needed a re-ask 70% of the time, and a partner sent work back 35% of the time.
+
+**Automation target:** Normalize client intake formats with an agent, auto-flag missing collections items, and reduce partner rework loops.
+
+**Key decisions:**
+- Which intake variations can an agent normalize, and which need a human call?
+- How do you price every loop in money and in time so the partner sees the ROI?
+- What is the smallest workflow you can fix end-to-end in one week?
+
 ## 🏆 Quest 06 — Complete the FDE Worksheet
 
 **Reward:** 250 XP · **Badge:** 🏆 Case Solver
@@ -117,8 +170,11 @@ For each of the four cases above, fill out the worksheet:
 | Support triage | | | | | |
 | Invoice approval | | | | | |
 | Compliance review | | | | | |
+| Quote-to-cash | | | | | |
+| SMB accounting | | | | | |
 
 **Acceptance criteria:**
-- [ ] All four cases completed.
+- [ ] All six cases completed.
 - [ ] Each row has a concrete rule and a measurable metric.
 - [ ] At least one judgment task uses an LLM and one uses a deterministic rule.
+- [ ] For quote-to-cash, at least two steps are marked for deletion rather than optimization.

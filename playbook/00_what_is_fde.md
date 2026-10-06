@@ -51,6 +51,16 @@ Instead of building a product in a headquarters and hoping it fits a customer, a
 4. **Stakeholder translation.** You can explain a model threshold to an executive and an API rate limit to an analyst.
 5. **Ownership.** You treat the customer's problem as yours until it is solved.
 
+## Three people in one (plus communication)
+
+The "$1M/yr FDE" playbook describes top FDEs as three jobs in one:
+
+1. **How the work gets done.** Study the customer's systems of record (Salesforce, Dynamics, NetSuite) and the domain itself — how accounting, supply chain, or legal work actually functions.
+2. **Production code.** Ship agents that call into those systems with auditability, governance, and security. A CS degree helps but is optional with today's AI engineering tools.
+3. **The AI layer.** Pick the right model per workflow, decide what you can trust it with, test with evals, tune the setup, and roll back when an agent takes a wrong action.
+
+Then sell all of it to senior leadership in numbers, not slides. When an FDE drives $10M of value, a 10% share is a $1M paycheck — which is why private equity firms now embed FDEs inside portfolio companies and pay them a share of the carry they create.
+
 ## 📊 Worked example with data
 
 Imagine a logistics company that processes **2,000 supply-chain orders per day**. A planner named João spends **3 hours every morning** copying order status from one spreadsheet into a TMS (Transportation Management System). The copied data is only used to create a daily exception report. An FDE shadows João for one morning, confirms the pattern, and ships a small Python pipeline that pulls the CSV, enriches it with disruption flags, and writes the exception report automatically.

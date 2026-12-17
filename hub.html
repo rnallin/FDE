@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE Kit — Hub de Materiais</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #1f2430; }
+  header { padding: 16px 24px; background: #1f2430; color: #fff; }
+  header h1 { font-size: 18px; font-weight: 600; }
+  header p { font-size: 13px; color: #aab0bd; margin-top: 4px; }
+  nav { display: flex; gap: 4px; padding: 10px 24px 0; background: #fff; border-bottom: 1px solid #dfe1e6; flex-wrap: wrap; }
+  .tab { padding: 8px 16px; border: 1px solid #dfe1e6; border-bottom: none; border-radius: 6px 6px 0 0;
+         background: #f4f5f7; cursor: pointer; font-size: 13px; }
+  .tab.active { background: #fff; font-weight: 600; position: relative; top: 1px; }
+  .pane { display: none; background: #fff; min-height: calc(100vh - 110px); padding-bottom: 40px; }
+  .pane.active { display: block; }
+  .inner { padding: 20px 24px; }
+  h2 { font-size: 15px; margin: 22px 0 10px; color: #454c5a; text-transform: uppercase; letter-spacing: .04em; }
+  h2:first-child { margin-top: 0; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { border: 1px solid #dfe1e6; border-radius: 8px; padding: 14px 16px; background: #fff; }
+  .card h3 { font-size: 14px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #555d6d; line-height: 1.45; }
+  .card .meta { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .chip { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eef0f4; color: #454c5a; }
+  .chip.xp { background: #fff4d6; color: #8a6100; }
+  .chip.badge { background: #e8f3ff; color: #1b5dab; }
+  .card a { font-size: 12px; color: #1b5dab; text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+  .quest { font-size: 12px; color: #454c5a; margin-top: 8px; }
+  .quest b { color: #1f2430; }
+
+  /* tables */
+  .meta-line { padding: 0 0 8px; font-size: 12px; color: #6b7280; }
+  .toolbar { padding: 10px 0; }
+  .toolbar input { width: 280px; padding: 6px 10px; border: 1px solid #c8ccd4; border-radius: 4px; font-size: 13px; }
+  .table-wrap { overflow: auto; max-height: 60vh; border: 1px solid #dfe1e6; border-radius: 6px; }
+  table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+  th, td { border: 1px solid #dfe1e6; padding: 6px 10px; text-align: left; white-space: nowrap; }
+  td.wrap { white-space: normal; min-width: 260px; }
+  th { background: #f0f1f4; position: sticky; top: 0; cursor: pointer; user-select: none; }
+  th:hover { background: #e2e4ea; }
+  th .arrow { color: #6b7280; font-size: 10px; margin-left: 4px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.rownum { background: #f0f1f4; color: #9aa0ab; text-align: right; width: 36px; }
+  tbody tr:hover td { background: #f6f8ff; }
+
+  /* infographics */
+  .infogrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .info-card { border: 1px solid #dfe1e6; border-radius: 8px; overflow: hidden; background: #fff; }
+  .info-card .cap { padding: 8px 12px; font-size: 12px; color: #454c5a; border-bottom: 1px solid #eef0f4; background: #fafbfc; }
+  .info-card img { width: 100%; display: block; background: #fff; cursor: zoom-in; }
+
+  /* overview */
+  .hero { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { border: 1px solid #dfe1e6; border-radius: 8px; padding: 14px; text-align: center; background: #fafbfc; }
+  .stat .n { font-size: 26px; font-weight: 700; }
+  .stat .l { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  ul.links { list-style: none; }
+  ul.links li { padding: 6px 0; border-bottom: 1px solid #eef0f4; font-size: 13px; }
+  ul.links a { color: #1b5dab; text-decoration: none; }
+  ul.links a:hover { text-decoration: underline; }
+  ul.links .desc { color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FDE Learning Kit — Hub de Materiais</h1>
+  <p>Planilhas, exercícios, business cases, infográficos e experimentos em um só lugar.</p>
+</header>
+<nav id="tabs"></nav>
+<main id="panes"></main>
+
+<script>
+/* ============ DATA ============ */
+
+const MODULES = [
+  { f:"playbook/00_what_is_fde.md", n:"00", t:"What is a Forward Deployed Engineer?", obj:"Define the FDE role and map a real process to the FDE lens.", xp:100, badge:"🎯 Customer Ambassador", quest:"The FDE Paragraph" },
+  { f:"playbook/01_find_work_worth_automating.md", n:"01", t:"How to Find the Work Worth Automating", obj:"Identify automatable work using a task audit and three filters.", xp:150, badge:"🔍 Glue Hunter", quest:"Audit Three Tasks" },
+  { f:"playbook/02_where_agents_belong.md", n:"02", t:"Where Agents Belong", obj:"Decide where an agent should live and where a human must stay in charge.", xp:150, badge:"🛡️ Gatekeeper", quest:"Design an Approval Policy" },
+  { f:"playbook/03_open_vs_closed_source.md", n:"03", t:"Open Source vs. Closed Source", obj:"Choose between open-source and closed-source AI tools for a real customer constraint.", xp:150, badge:"⚖️ Architect", quest:"Write a Source Decision Memo" },
+  { f:"playbook/04_muse_grokbot_dots.md", n:"04", t:"Where Muse, GrokBot, and Dots Fit", obj:"Match a consumer AI agent to a real task and its risks.", xp:150, badge:"🧭 Agent Scout", quest:"Agent Fit Scorecard" },
+  { f:"playbook/05_putting_it_into_practice.md", n:"05", t:"How to Start Putting This Into Practice", obj:"Design a one-week FDE pilot with a measurable outcome.", xp:200, badge:"🚀 Pilot Commander", quest:"The One-Page Pilot Brief" },
+  { f:"playbook/06_business_cases.md", n:"06", t:"Business Cases", obj:"Apply the FDE lens to six realistic workflows.", xp:250, badge:"🏆 Case Solver", quest:"Complete the FDE Worksheet" },
+  { f:"playbook/07_gamification.md", n:"07", t:"Gamification Track", obj:"Track progress, earn badges, and complete quests as you become an FDE.", xp:null, badge:null, quest:null },
+  { f:"playbook/08_extra_challenges.md", n:"08", t:"Extra Challenges", obj:"Go deeper by extending the playbook and the experiments with real constraints.", xp:null, badge:null, quest:"13 challenges" },
+  { f:"playbook/09_market_research.md", n:"09", t:"Market Research: Becoming an FDE", obj:"Career map: compensation benchmarks, what employers screen for, and kit-to-portfolio path.", xp:150, badge:"🧭 Market Navigator", quest:"The FDE case study" },
+  { f:"playbook/10_evals_discipline.md", n:"10", t:"The Evals Discipline", obj:"Learn the skill that decides whose system ships — evaluation.", xp:150, badge:"📈 Eval Engineer", quest:"Your First Error Analysis" },
+  { f:"playbook/11_enterprise_tier.md", n:"11", t:"The Enterprise Tier: Deploying Inside Legacy Networks", obj:"Map the fifteen enterprise builds to the kit and rank them by deal blocker.", xp:200, badge:"🏛️ Enterprise Architect", quest:"The Enterprise Gap Memo" },
+];
+
+const CHALLENGES = [
+  { t:"Improve the Supply-Chain Classifier", xp:150, badge:"⚙️ Pipeline Tinkerer" },
+  { t:"Add a Rejection Path to the Triage Agent", xp:150, badge:"🚦 Safety Engineer" },
+  { t:"Build a Mini-Agent Comparison Report", xp:100, badge:"📋 Advisor" },
+  { t:"Design a Pilot Dashboard", xp:100, badge:"📊 Dashboard Builder" },
+  { t:"Mine the Quote Process", xp:150, badge:"🕵️ Process Miner" },
+  { t:"Write Your Own Skill File", xp:100, badge:"📜 Skill Author" },
+  { t:"Beat the Eval Baseline", xp:150, badge:"📈 Eval Engineer" },
+  { t:"Permission-Scoped Triage", xp:150, badge:"🔐 Access Engineer" },
+  { t:"PII Redaction & Unmasking Proxy", xp:150, badge:"🕶️ Privacy Engineer" },
+  { t:"Durable Approval Gate", xp:150, badge:"⏳ Workflow Engineer" },
+  { t:"Chaos & Failover Harness", xp:100, badge:"🌪️ Resilience Engineer" },
+  { t:"Cost & ROI Attribution", xp:100, badge:"💰 FinOps Analyst" },
+  { t:"Discovery → SOW Brief", xp:100, badge:"📄 Engagement Lead" },
+];
+
+const EXPERIMENTS = [
+  { f:"experiments/python/supply_chain_automation/README.md", t:"Python — Supply-Chain Automation",
+    d:"Deterministic + LLM-augmented pipeline that reads orders.csv, classifies urgency, and routes orders to the right queue. Ships with a MockLLM — no API keys needed." },
+  { f:"experiments/python/process_mining/README.md", t:"Python — Process Mining",
+    d:"Turns quote_process.csv into audit numbers: real step count, loop edges, 4-bucket distribution, straight-through rate, and where human time goes." },
+  { f:"experiments/typescript/customer_triage_agent/README.md", t:"TypeScript — Customer Triage Agent",
+    d:"Cloudflare Workers agent that classifies tickets from tickets.csv, rolls back to a human with no signal, asks approval via simulated Slack, and scores itself with an eval harness." },
+];
+
+const SKILLS = [
+  { f:"shared/skill_files/ap_invoice_triage.SKILL.md", t:"ap-invoice-triage", d:"Skill de triagem de faturas de contas a pagar (AP invoice triage)." },
+  { f:"shared/skill_files/collections_follow_up.SKILL.md", t:"collections-follow-up", d:"Skill de follow-up de cobranças em aberto." },
+  { f:"shared/skill_files/supply_chain_router.SKILL.md", t:"supply-chain-router", d:"Skill de roteamento de pedidos da cadeia de suprimentos." },
+];
+
+const INFOGRAPHICS = [
+  { src:"assets/diagrams/playbook_00_what_is_fde_01.svg", cap:"00 — The FDE Flywheel" },
+  { src:"assets/diagrams/playbook_01_find_work_worth_automating_01.svg", cap:"01 — The Automation Funnel" },
+  { src:"assets/diagrams/playbook_02_where_agents_belong_01.svg", cap:"02 — The Agent Placement Matrix" },
+  { src:"assets/diagrams/playbook_03_open_vs_closed_source_01.svg", cap:"03 — The Source Decision Tree" },
+  { src:"assets/diagrams/playbook_04_muse_grokbot_dots_01.svg", cap:"04 — The Personal Agent Landscape" },
+  { src:"assets/diagrams/playbook_05_putting_it_into_practice_01.svg", cap:"05 — The Pilot Loop" },
+  { src:"assets/diagrams/playbook_06_business_cases_01.svg", cap:"06 — The FDE Case Map" },
+  { src:"assets/diagrams/playbook_09_market_research_01.svg", cap:"09 — Market Research" },
+  { src:"assets/diagrams/experiments_python_process_mining_README_01.svg", cap:"Experimento — Process Mining" },
+  { src:"assets/diagrams/experiments_python_supply_chain_automation_README_01.svg", cap:"Experimento — Supply-Chain Automation" },
+  { src:"assets/diagrams/experiments_typescript_customer_triage_agent_README_01.svg", cap:"Experimento — Customer Triage Agent" },
+];
+
+const FILES = {
+  "quote_process.csv": `step_id,step_name,system,owner,typical_time_minutes,loops_back_to,bucket
+1,Build quote,Salesforce,Sales rep,15,,plain_code
+2,Submit quote,Salesforce,Sales rep,2,,plain_code
+3,Route to deal desk,Salesforce,System,0,,plain_code
+4,Pricing exception check,Pricing tool,Deal desk,10,1,agent
+5,Discount approval,Salesforce,Sales manager,120,,human
+6,Legal clause check,Contract system,Legal,240,5,agent
+7,Legal redline,Contract system,Legal,480,,human
+8,Send quote to customer,Salesforce,Sales rep,3,,plain_code
+9,Track customer response,Email,Sales rep,5,,plain_code
+10,Negotiate terms,Email,Customer,2880,5,human
+11,Revise quote,Salesforce,Sales rep,20,1,plain_code
+12,Re-approve discount,Salesforce,Sales manager,60,5,human
+13,Generate contract,Contract system,System,0,,plain_code
+14,Sign,DocuSign,Customer,1440,10,human
+15,Book order,Salesforce,System,0,,plain_code
+16,Assign delivery resources,Provisioning,Ops,30,,agent
+17,Generate invoice,ERP,Finance,10,,plain_code
+18,Reconcile payment,ERP,Finance,15,17,plain_code
+19,Update forecast,Salesforce,Sales rep,5,,plain_code
+20,Post-mortem status meeting,Slack,Sales manager,15,,delete`,
+  "orders.csv": `order_id,customer,region,product_category,quantity,value_usd,order_date,delivery_date,disruption_flag,notes
+ORD-001,Acme Retail,North America,Electronics,500,25000,2026-10-01,2026-10-08,no,Standard restock order
+ORD-002,Global Food Co,EMEA,Perishables,1200,18000,2026-10-02,2026-10-04,yes,Cold-chain supplier reported equipment failure
+ORD-003,MedSupply Inc,North America,Medical Devices,50,45000,2026-10-01,2026-10-09,no,Hospital system waiting on replacement parts
+ORD-004,BuildRight LLC,APAC,Construction Materials,800,12000,2026-09-28,2026-10-12,no,Seasonal inventory build
+ORD-005,TechForward EU,EMEA,Electronics,300,32000,2026-10-03,2026-10-05,yes,Component shortage announced by vendor
+ORD-006,FreshFarm,APAC,Perishables,2000,22000,2026-10-02,2026-10-03,no,Holiday produce rush
+ORD-007,SafeHome Distributors,North America,Medical Devices,10,8000,2026-10-04,2026-10-15,no,Retail replenishment
+ORD-008,SkyHigh Builders,EMEA,Construction Materials,1500,45000,2026-10-01,2026-10-03,yes,Port strike delaying raw materials
+ORD-009,QuickMart,North America,Electronics,100,15000,2026-10-05,2026-10-18,no,Promotional display units
+ORD-010,OceanCatch,APAC,Perishables,3000,35000,2026-10-03,2026-10-04,yes,Weather warning on shipping lane`,
+  "tickets.csv": `ticket_id,channel,subject,body,category,priority
+TIC-101,email,Cannot log in after password reset,"I reset my password yesterday and now I cannot log in. I am getting an invalid credentials error on both the web app and mobile app.",account_access,high
+TIC-102,chat,Invoice looks wrong,"The invoice I received this morning has an extra line item for $499. I did not purchase this. Can someone please remove it before I pay?",billing,high
+TIC-103,web,How do I add a new team member?,"I just hired someone and want to add them to our account. Is there a guide for this?",general_inquiry,low
+TIC-104,email,Feature request: export to CSV,"It would be great if I could export my dashboard to CSV. This would save me a lot of manual copying.",feature_request,low
+TIC-105,chat,Service is down,"Our dashboard is completely blank. The status page says everything is fine but nothing loads for us.",technical_issue,high
+TIC-106,email,Refund for duplicate charge,"I was charged twice for my subscription this month. I need a refund for the duplicate.",billing,high
+TIC-107,web,What is the difference between Pro and Enterprise?,"I am comparing plans and not sure which one is right for a 50-person team.",general_inquiry,low
+TIC-108,chat,API returning 500 errors,"Our integration has been getting 500s for the last hour. Order IDs: A100, A101, A102.",technical_issue,high
+TIC-109,email,Update billing address,"Please update our billing address to 100 Main St, Suite 200, Springfield, IL.",billing,low
+TIC-110,web,Feedback on new design,"The new layout is much cleaner. Nice work!",general_inquiry,low`
+};
+
+const CSV_DESCS = {
+  "quote_process.csv": "Processo quote-to-cash minerado — 20 etapas, 7 loops, buckets delete/plain_code/agent/human.",
+  "orders.csv": "Pedidos da GlobalFlow Logistics — usado no experimento de supply-chain.",
+  "tickets.csv": "Tickets da SaaS Support Co. — usado no agente de triagem (category/priority são gabarito).",
+};
+
+/* ============ HELPERS ============ */
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') inQuotes = false;
+      else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ""; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const isNum = v => v !== "" && !isNaN(Number(v));
+
+function buildTable(container, name, text) {
+  const rows = parseCSV(text);
+  const headers = rows[0];
+  const data = rows.slice(1);
+  const wrapCols = headers.map((h, i) => data.some(r => String(r[i]).length > 60) ? i : -1).filter(i => i >= 0);
+
+  container.innerHTML = `
+    <h2>${name}</h2>
+    <div class="meta-line">${data.length} linhas × ${headers.length} colunas — ${CSV_DESCS[name] || ""} <a href="shared/cases/${name}" style="color:#1b5dab">abrir CSV</a></div>
+    <div class="toolbar"><input type="search" placeholder="Filtrar linhas…"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><td class="rownum" style="border:1px solid #dfe1e6"></td>${headers.map(h => `<th>${h}<span class="arrow"></span></th>`).join("")}</tr></thead>
+      <tbody></tbody>
+    </table></div>`;
+
+  const tbody = container.querySelector("tbody");
+  const render = arr => {
+    tbody.innerHTML = arr.map((r, i) =>
+      `<tr><td class="rownum">${i + 1}</td>${r.map((c, ci) =>
+        `<td class="${isNum(c) ? "num" : ""}${wrapCols.includes(ci) ? " wrap" : ""}">${esc(c)}</td>`).join("")}</tr>`
+    ).join("");
+  };
+  render(data);
+
+  let sortCol = -1, sortAsc = true;
+  container.querySelectorAll("th").forEach((th, ci) => {
+    th.addEventListener("click", () => {
+      sortAsc = sortCol === ci ? !sortAsc : true;
+      sortCol = ci;
+      data.sort((a, b) => {
+        const x = a[ci], y = b[ci];
+        const cmp = isNum(x) && isNum(y) ? Number(x) - Number(y) : String(x).localeCompare(String(y));
+        return sortAsc ? cmp : -cmp;
+      });
+      container.querySelectorAll(".arrow").forEach(a => a.textContent = "");
+      th.querySelector(".arrow").textContent = sortAsc ? "▲" : "▼";
+      render(data);
+    });
+  });
+
+  container.querySelector("input").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase();
+    render(data.filter(r => r.some(c => String(c).toLowerCase().includes(q))));
+  });
+}
+
+/* ============ PANES ============ */
+
+const PANES = [
+  { id:"overview", label:"🏠 Visão geral" },
+  { id:"playbook", label:"📖 Playbook & Exercícios" },
+  { id:"sheets", label:"📊 Planilhas" },
+  { id:"infographics", label:"🧠 Infográficos" },
+  { id:"experiments", label:"🧪 Experimentos & Skills" },
+];
+
+const tabsEl = document.getElementById("tabs");
+const panesEl = document.getElementById("panes");
+
+PANES.forEach((p, i) => {
+  const tab = document.createElement("div");
+  tab.className = "tab" + (i === 0 ? " active" : "");
+  tab.textContent = p.label;
+  tabsEl.appendChild(tab);
+
+  const pane = document.createElement("div");
+  pane.className = "pane" + (i === 0 ? " active" : "");
+  pane.id = "pane-" + p.id;
+  panesEl.appendChild(pane);
+
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab,.pane").forEach(el => el.classList.remove("active"));
+    tab.classList.add("active");
+    pane.classList.add("active");
+  });
+});
+
+/* --- Overview --- */
+document.getElementById("pane-overview").innerHTML = `
+  <div class="inner">
+    <div class="hero">
+      <div class="stat"><div class="n">12</div><div class="l">módulos do playbook</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">planilhas de dados</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">infográficos</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">experimentos</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">skill files</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">desafios extras</div></div>
+      <div class="stat"><div class="n">3300</div><div class="l">XP total disponível</div></div>
+    </div>
+    <h2>Arquivos do kit</h2>
+    <ul class="links">
+      <li><a href="dashboard/index.html">dashboard/index.html</a> <span class="desc">— dashboard de progresso (XP, badges, níveis)</span></li>
+      <li><a href="README.md">README.md</a> <span class="desc">— visão geral e quick start do kit</span></li>
+      <li><a href="playbook/README.md">playbook/README.md</a> <span class="desc">— como usar o playbook</span></li>
+      <li><a href="shared/cases/README.md">shared/cases/README.md</a> <span class="desc">— dicionário dos dados (colunas e queries de exemplo)</span></li>
+      <li><a href="reports/template_audit.md">reports/template_audit.md</a> <span class="desc">— template do relatório de auditoria FDE</span></li>
+      <li><a href="reports/template_error_analysis.md">reports/template_error_analysis.md</a> <span class="desc">— template de análise de erros para evals (módulo 10)</span></li>
+      <li><a href="shared/cases/viewer.html">shared/cases/viewer.html</a> <span class="desc">— visualizador dedicado das planilhas</span></li>
+      <li><a href="Makefile">Makefile</a> <span class="desc">— make setup / make test / make diagrams</span></li>
+    </ul>
+  </div>`;
+
+/* --- Playbook --- */
+const totalXP = MODULES.reduce((s, m) => s + (m.xp || 0), 0) + CHALLENGES.reduce((s, c) => s + c.xp, 0);
+document.getElementById("pane-playbook").innerHTML = `
+  <div class="inner">
+    <h2>Módulos do playbook — ${totalXP} XP no total</h2>
+    <div class="grid">
+      ${MODULES.map(m => `
+        <div class="card">
+          <h3>${m.n} — ${esc(m.t)}</h3>
+          <p>${esc(m.obj)}</p>
+          ${m.quest ? `<div class="quest">🏆 Quest: <b>${esc(m.quest)}</b></div>` : ""}
+          <div class="meta">
+            ${m.xp ? `<span class="chip xp">${m.xp} XP</span>` : ""}
+            ${m.badge ? `<span class="chip badge">${m.badge}</span>` : ""}
+            <a href="${m.f}">abrir módulo →</a>
+          </div>
+        </div>`).join("")}
+    </div>
+    <h2>Desafios extras (módulo 08)</h2>
+    <div class="grid">
+      ${CHALLENGES.map(c => `
+        <div class="card">
+          <h3>${esc(c.t)}</h3>
+          <div class="meta">
+            <span class="chip xp">${c.xp} XP</span>
+            <span class="chip badge">${c.badge}</span>
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>`;
+
+/* --- Sheets --- */
+const sheetsPane = document.getElementById("pane-sheets");
+sheetsPane.innerHTML = `<div class="inner" id="sheets-inner"></div>`;
+const sheetsInner = document.getElementById("sheets-inner");
+Object.entries(FILES).forEach(([name, text]) => {
+  const div = document.createElement("div");
+  sheetsInner.appendChild(div);
+  buildTable(div, name, text);
+});
+
+/* --- Infographics --- */
+document.getElementById("pane-infographics").innerHTML = `
+  <div class="inner">
+    <h2>Diagramas Mermaid exportados (assets/diagrams/)</h2>
+    <div class="infogrid">
+      ${INFOGRAPHICS.map(g => `
+        <div class="info-card">
+          <div class="cap">${esc(g.cap)}</div>
+          <a href="${g.src}" target="_blank"><img src="${g.src}" alt="${esc(g.cap)}" loading="lazy"></a>
+        </div>`).join("")}
+    </div>
+  </div>`;
+
+/* --- Experiments & skills --- */
+document.getElementById("pane-experiments").innerHTML = `
+  <div class="inner">
+    <h2>Experimentos</h2>
+    <div class="grid">
+      ${EXPERIMENTS.map(e => `
+        <div class="card">
+          <h3>${esc(e.t)}</h3>
+          <p>${esc(e.d)}</p>
+          <div class="meta"><a href="${e.f}">abrir README →</a></div>
+        </div>`).join("")}
+    </div>
+    <h2>Skill files</h2>
+    <div class="grid">
+      ${SKILLS.map(s => `
+        <div class="card">
+          <h3>${esc(s.t)}</h3>
+          <p>${esc(s.d)}</p>
+          <div class="meta"><a href="${s.f}">abrir skill →</a></div>
+        </div>`).join("")}
+    </div>
+    <h2>Relatórios</h2>
+    <ul class="links">
+      <li><a href="reports/template_audit.md">template_audit.md</a> <span class="desc">— estrutura do relatório de auditoria que um FDE entrega ao cliente</span></li>
+    </ul>
+  </div>`;
+</script>
+</body>
+</html>

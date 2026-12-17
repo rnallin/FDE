@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planilhas — shared/cases</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #1f2430; }
+  header { padding: 14px 20px; background: #1f2430; color: #fff; }
+  header h1 { font-size: 16px; font-weight: 600; }
+  .tabs { display: flex; gap: 4px; padding: 10px 20px 0; background: #fff; border-bottom: 1px solid #dfe1e6; }
+  .tab { padding: 8px 16px; border: 1px solid #dfe1e6; border-bottom: none; border-radius: 6px 6px 0 0;
+         background: #f4f5f7; cursor: pointer; font-size: 13px; }
+  .tab.active { background: #fff; font-weight: 600; position: relative; top: 1px; }
+  .toolbar { padding: 10px 20px; background: #fff; }
+  .toolbar input { width: 280px; padding: 6px 10px; border: 1px solid #c8ccd4; border-radius: 4px; font-size: 13px; }
+  .sheet { display: none; background: #fff; }
+  .sheet.active { display: block; }
+  .table-wrap { overflow: auto; max-height: calc(100vh - 150px); }
+  table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+  th, td { border: 1px solid #dfe1e6; padding: 6px 10px; text-align: left; white-space: nowrap; }
+  th { background: #f0f1f4; position: sticky; top: 0; cursor: pointer; user-select: none; z-index: 1; }
+  th:hover { background: #e2e4ea; }
+  th .arrow { color: #6b7280; font-size: 10px; margin-left: 4px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.rownum { background: #f0f1f4; color: #9aa0ab; text-align: right; width: 36px; }
+  tbody tr:hover td { background: #f6f8ff; }
+  .meta { padding: 8px 20px; font-size: 12px; color: #6b7280; background: #fff; border-bottom: 1px solid #dfe1e6; }
+</style>
+</head>
+<body>
+<header><h1>Planilhas — shared/cases</h1></header>
+<div class="tabs" id="tabs"></div>
+<div id="sheets"></div>
+
+<script>
+const FILES = {
+  "quote_process.csv": `step_id,step_name,system,owner,typical_time_minutes,loops_back_to,bucket
+1,Build quote,Salesforce,Sales rep,15,,plain_code
+2,Submit quote,Salesforce,Sales rep,2,,plain_code
+3,Route to deal desk,Salesforce,System,0,,plain_code
+4,Pricing exception check,Pricing tool,Deal desk,10,1,agent
+5,Discount approval,Salesforce,Sales manager,120,,human
+6,Legal clause check,Contract system,Legal,240,5,agent
+7,Legal redline,Contract system,Legal,480,,human
+8,Send quote to customer,Salesforce,Sales rep,3,,plain_code
+9,Track customer response,Email,Sales rep,5,,plain_code
+10,Negotiate terms,Email,Customer,2880,5,human
+11,Revise quote,Salesforce,Sales rep,20,1,plain_code
+12,Re-approve discount,Salesforce,Sales manager,60,5,human
+13,Generate contract,Contract system,System,0,,plain_code
+14,Sign,DocuSign,Customer,1440,10,human
+15,Book order,Salesforce,System,0,,plain_code
+16,Assign delivery resources,Provisioning,Ops,30,,agent
+17,Generate invoice,ERP,Finance,10,,plain_code
+18,Reconcile payment,ERP,Finance,15,17,plain_code
+19,Update forecast,Salesforce,Sales rep,5,,plain_code
+20,Post-mortem status meeting,Slack,Sales manager,15,,delete`,
+  "orders.csv": `order_id,customer,region,product_category,quantity,value_usd,order_date,delivery_date,disruption_flag,notes
+ORD-001,Acme Retail,North America,Electronics,500,25000,2026-10-01,2026-10-08,no,Standard restock order
+ORD-002,Global Food Co,EMEA,Perishables,1200,18000,2026-10-02,2026-10-04,yes,Cold-chain supplier reported equipment failure
+ORD-003,MedSupply Inc,North America,Medical Devices,50,45000,2026-10-01,2026-10-09,no,Hospital system waiting on replacement parts
+ORD-004,BuildRight LLC,APAC,Construction Materials,800,12000,2026-09-28,2026-10-12,no,Seasonal inventory build
+ORD-005,TechForward EU,EMEA,Electronics,300,32000,2026-10-03,2026-10-05,yes,Component shortage announced by vendor
+ORD-006,FreshFarm,APAC,Perishables,2000,22000,2026-10-02,2026-10-03,no,Holiday produce rush
+ORD-007,SafeHome Distributors,North America,Medical Devices,10,8000,2026-10-04,2026-10-15,no,Retail replenishment
+ORD-008,SkyHigh Builders,EMEA,Construction Materials,1500,45000,2026-10-01,2026-10-03,yes,Port strike delaying raw materials
+ORD-009,QuickMart,North America,Electronics,100,15000,2026-10-05,2026-10-18,no,Promotional display units
+ORD-010,OceanCatch,APAC,Perishables,3000,35000,2026-10-03,2026-10-04,yes,Weather warning on shipping lane`,
+  "tickets.csv": `ticket_id,channel,subject,body,category,priority
+TIC-101,email,Cannot log in after password reset,"I reset my password yesterday and now I cannot log in. I am getting an invalid credentials error on both the web app and mobile app.",account_access,high
+TIC-102,chat,Invoice looks wrong,"The invoice I received this morning has an extra line item for $499. I did not purchase this. Can someone please remove it before I pay?",billing,high
+TIC-103,web,How do I add a new team member?,"I just hired someone and want to add them to our account. Is there a guide for this?",general_inquiry,low
+TIC-104,email,Feature request: export to CSV,"It would be great if I could export my dashboard to CSV. This would save me a lot of manual copying.",feature_request,low
+TIC-105,chat,Service is down,"Our dashboard is completely blank. The status page says everything is fine but nothing loads for us.",technical_issue,high
+TIC-106,email,Refund for duplicate charge,"I was charged twice for my subscription this month. I need a refund for the duplicate.",billing,high
+TIC-107,web,What is the difference between Pro and Enterprise?,"I am comparing plans and not sure which one is right for a 50-person team.",general_inquiry,low
+TIC-108,chat,API returning 500 errors,"Our integration has been getting 500s for the last hour. Order IDs: A100, A101, A102.",technical_issue,high
+TIC-109,email,Update billing address,"Please update our billing address to 100 Main St, Suite 200, Springfield, IL.",billing,low
+TIC-110,web,Feedback on new design,"The new layout is much cleaner. Nice work!",general_inquiry,low`
+};
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') inQuotes = false;
+      else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ""; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+const tabsEl = document.getElementById("tabs");
+const sheetsEl = document.getElementById("sheets");
+
+Object.entries(FILES).forEach(([name, text], idx) => {
+  const rows = parseCSV(text);
+  const headers = rows[0];
+  const data = rows.slice(1);
+
+  const tab = document.createElement("div");
+  tab.className = "tab" + (idx === 0 ? " active" : "");
+  tab.textContent = name;
+  tabsEl.appendChild(tab);
+
+  const sheet = document.createElement("div");
+  sheet.className = "sheet" + (idx === 0 ? " active" : "");
+  sheet.innerHTML = `
+    <div class="meta">${data.length} linhas × ${headers.length} colunas</div>
+    <div class="toolbar"><input type="search" placeholder="Filtrar linhas…"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><td class="rownum" style="border:1px solid #dfe1e6"></td>${headers.map(h => `<th>${h}<span class="arrow"></span></th>`).join("")}</tr></thead>
+      <tbody></tbody>
+    </table></div>`;
+  sheetsEl.appendChild(sheet);
+
+  const tbody = sheet.querySelector("tbody");
+  const isNum = v => v !== "" && !isNaN(Number(v));
+  const render = arr => {
+    tbody.innerHTML = arr.map((r, i) =>
+      `<tr><td class="rownum">${i + 1}</td>${r.map(c => `<td${isNum(c) ? ' class="num"' : ""}>${c.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</td>`).join("")}</tr>`
+    ).join("");
+  };
+  render(data);
+
+  let sortCol = -1, sortAsc = true;
+  sheet.querySelectorAll("th").forEach((th, ci) => {
+    th.addEventListener("click", () => {
+      sortAsc = sortCol === ci ? !sortAsc : true;
+      sortCol = ci;
+      data.sort((a, b) => {
+        const x = a[ci], y = b[ci];
+        const cmp = isNum(x) && isNum(y) ? Number(x) - Number(y) : String(x).localeCompare(String(y));
+        return sortAsc ? cmp : -cmp;
+      });
+      sheet.querySelectorAll(".arrow").forEach(a => a.textContent = "");
+      th.querySelector(".arrow").textContent = sortAsc ? "▲" : "▼";
+      render(data);
+    });
+  });
+
+  sheet.querySelector("input").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase();
+    render(data.filter(r => r.some(c => String(c).toLowerCase().includes(q))));
+  });
+
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab,.sheet").forEach(el => el.classList.remove("active"));
+    tab.classList.add("active");
+    sheet.classList.add("active");
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2228 @@
+{
+  "generatedAt": "2026-11-05T20:14:07.335Z",
+  "runStatus": "done",
+  "briefing": {
+    "companyName": "Acme Distribuidora",
+    "industry": "Distribuição",
+    "headcount": 120
+  },
+  "discovery": {
+    "summary": "Operação mapeada: 10 sistemas, 3 processos, 3 bases de dados.",
+    "keySystems": [
+      "Salesforce",
+      "Pricing tool",
+      "Contract system",
+      "Email",
+      "DocuSign"
+    ],
+    "suspectedBottlenecks": [
+      "Quote to Cash tem retrabalho (loops entre etapas)"
+    ]
+  },
+  "graphStats": {
+    "quote_to_cash": {
+      "loopEdges": 7,
+      "humanSteps": 5,
+      "totalSteps": 20,
+      "loopTargets": 4,
+      "totalMinutes": 5350,
+      "stepsByBucket": {
+        "agent": 3,
+        "human": 5,
+        "delete": 1,
+        "plain_code": 11
+      },
+      "minutesByBucket": {
+        "agent": 280,
+        "human": 4980,
+        "delete": 15,
+        "plain_code": 75
+      },
+      "automatableSteps": 15,
+      "deleteCandidates": 1,
+      "straightThroughRate": 75
+    },
+    "order_expedite": {
+      "loopEdges": 0,
+      "humanSteps": 1,
+      "totalSteps": 5,
+      "loopTargets": 0,
+      "totalMinutes": 30,
+      "stepsByBucket": {
+        "agent": 2,
+        "human": 1,
+        "plain_code": 2
+      },
+      "minutesByBucket": {
+        "agent": 15,
+        "human": 12,
+        "plain_code": 3
+      },
+      "automatableSteps": 4,
+      "deleteCandidates": 0,
+      "straightThroughRate": 80
+    },
+    "support_triage": {
+      "loopEdges": 0,
+      "humanSteps": 1,
+      "totalSteps": 5,
+      "loopTargets": 0,
+      "totalMinutes": 20,
+      "stepsByBucket": {
+        "agent": 2,
+        "human": 1,
+        "plain_code": 2
+      },
+      "minutesByBucket": {
+        "agent": 9,
+        "human": 9,
+        "plain_code": 2
+      },
+      "automatableSteps": 4,
+      "deleteCandidates": 0,
+      "straightThroughRate": 80
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "salesforce",
+        "label": "Salesforce",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "5225dc5b-1cdc-418c-800b-0bf198b1d6d2",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "pricing_tool",
+        "label": "Pricing tool",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "contract_system",
+        "label": "Contract system",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "b447b745-db71-4915-8002-c2c416b192da",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "email",
+        "label": "Email",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "3a91e012-46da-49b7-8602-638e34b106bb",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "docusign",
+        "label": "DocuSign",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "349678c9-5e83-4137-a1fe-9c26d6259d6a",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "provisioning",
+        "label": "Provisioning",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "erp",
+        "label": "ERP",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "9459b017-6169-456e-817c-e85f0b23a3ae",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "slack",
+        "label": "Slack",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "helpdesk",
+        "label": "Helpdesk",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "system",
+        "key": "tms",
+        "label": "TMS",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "sales_rep",
+        "label": "Sales rep",
+        "props": {}
+      },
+      {
+        "id": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "system",
+        "label": "System",
+        "props": {}
+      },
+      {
+        "id": "14f0707e-9f70-480b-9236-8e2e504f5306",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "deal_desk",
+        "label": "Deal desk",
+        "props": {}
+      },
+      {
+        "id": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "sales_manager",
+        "label": "Sales manager",
+        "props": {}
+      },
+      {
+        "id": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "legal",
+        "label": "Legal",
+        "props": {}
+      },
+      {
+        "id": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "customer",
+        "label": "Customer",
+        "props": {}
+      },
+      {
+        "id": "0609e603-aed1-4b36-88ee-3c1f1d4f1d9b",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "ops",
+        "label": "Ops",
+        "props": {}
+      },
+      {
+        "id": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "finance",
+        "label": "Finance",
+        "props": {}
+      },
+      {
+        "id": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "support_agent",
+        "label": "Support agent",
+        "props": {}
+      },
+      {
+        "id": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "ops_analyst",
+        "label": "Ops analyst",
+        "props": {}
+      },
+      {
+        "id": "3e3188b2-344c-4878-bdd5-7e73b6b06492",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "role",
+        "key": "account_manager",
+        "label": "Account manager",
+        "props": {}
+      },
+      {
+        "id": "5e452d40-07b1-4ea0-b8d4-bab5fe07805e",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "data_asset",
+        "key": "tickets",
+        "label": "Support tickets (labeled)",
+        "props": {
+          "system": "Helpdesk",
+          "columns": [
+            "ticket_id",
+            "channel",
+            "subject",
+            "body",
+            "category",
+            "priority"
+          ],
+          "rowCount": 10
+        }
+      },
+      {
+        "id": "b81c39e2-4428-4247-8fae-2f855b7674dd",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "data_asset",
+        "key": "orders",
+        "label": "Orders",
+        "props": {
+          "system": "ERP",
+          "columns": [
+            "order_id",
+            "customer",
+            "region",
+            "product_category",
+            "quantity",
+            "value_usd",
+            "order_date",
+            "delivery_date",
+            "disruption_flag",
+            "notes"
+          ],
+          "rowCount": 10
+        }
+      },
+      {
+        "id": "a0cfcb68-cba3-4519-b6f8-8a5fc8d36ba7",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "data_asset",
+        "key": "quote_process",
+        "label": "Quote process steps",
+        "props": {
+          "system": "Salesforce",
+          "columns": [
+            "step_id",
+            "step_name",
+            "system",
+            "owner",
+            "typical_time_minutes",
+            "loops_back_to",
+            "bucket"
+          ],
+          "rowCount": 20
+        }
+      },
+      {
+        "id": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "process",
+        "key": "quote_to_cash",
+        "label": "Quote to Cash",
+        "props": {
+          "stats": {
+            "loopEdges": 7,
+            "humanSteps": 5,
+            "totalSteps": 20,
+            "loopTargets": 4,
+            "totalMinutes": 5350,
+            "stepsByBucket": {
+              "agent": 3,
+              "human": 5,
+              "delete": 1,
+              "plain_code": 11
+            },
+            "minutesByBucket": {
+              "agent": 280,
+              "human": 4980,
+              "delete": 15,
+              "plain_code": 75
+            },
+            "automatableSteps": 15,
+            "deleteCandidates": 1,
+            "straightThroughRate": 75
+          },
+          "volumePerMonth": 400
+        }
+      },
+      {
+        "id": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:1",
+        "label": "Build quote",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 15
+        }
+      },
+      {
+        "id": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:2",
+        "label": "Submit quote",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 2
+        }
+      },
+      {
+        "id": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:3",
+        "label": "Route to deal desk",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "14283a09-52c7-471d-be13-da505891fe89",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:4",
+        "label": "Pricing exception check",
+        "props": {
+          "owner": "Deal desk",
+          "bucket": "agent",
+          "system": "Pricing tool",
+          "minutes": 10
+        }
+      },
+      {
+        "id": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:5",
+        "label": "Discount approval",
+        "props": {
+          "owner": "Sales manager",
+          "bucket": "human",
+          "system": "Salesforce",
+          "minutes": 120
+        }
+      },
+      {
+        "id": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:6",
+        "label": "Legal clause check",
+        "props": {
+          "owner": "Legal",
+          "bucket": "agent",
+          "system": "Contract system",
+          "minutes": 240
+        }
+      },
+      {
+        "id": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:7",
+        "label": "Legal redline",
+        "props": {
+          "owner": "Legal",
+          "bucket": "human",
+          "system": "Contract system",
+          "minutes": 480
+        }
+      },
+      {
+        "id": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:8",
+        "label": "Send quote to customer",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 3
+        }
+      },
+      {
+        "id": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:9",
+        "label": "Track customer response",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Email",
+          "minutes": 5
+        }
+      },
+      {
+        "id": "04435db3-759d-41ef-b718-f6582ab08797",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:10",
+        "label": "Negotiate terms",
+        "props": {
+          "owner": "Customer",
+          "bucket": "human",
+          "system": "Email",
+          "minutes": 2880
+        }
+      },
+      {
+        "id": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:11",
+        "label": "Revise quote",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 20
+        }
+      },
+      {
+        "id": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:12",
+        "label": "Re-approve discount",
+        "props": {
+          "owner": "Sales manager",
+          "bucket": "human",
+          "system": "Salesforce",
+          "minutes": 60
+        }
+      },
+      {
+        "id": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:13",
+        "label": "Generate contract",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "Contract system",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:14",
+        "label": "Sign",
+        "props": {
+          "owner": "Customer",
+          "bucket": "human",
+          "system": "DocuSign",
+          "minutes": 1440
+        }
+      },
+      {
+        "id": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:15",
+        "label": "Book order",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:16",
+        "label": "Assign delivery resources",
+        "props": {
+          "owner": "Ops",
+          "bucket": "agent",
+          "system": "Provisioning",
+          "minutes": 30
+        }
+      },
+      {
+        "id": "52621330-fe70-451a-b769-583a88c10388",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:17",
+        "label": "Generate invoice",
+        "props": {
+          "owner": "Finance",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 10
+        }
+      },
+      {
+        "id": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:18",
+        "label": "Reconcile payment",
+        "props": {
+          "owner": "Finance",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 15
+        }
+      },
+      {
+        "id": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:19",
+        "label": "Update forecast",
+        "props": {
+          "owner": "Sales rep",
+          "bucket": "plain_code",
+          "system": "Salesforce",
+          "minutes": 5
+        }
+      },
+      {
+        "id": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "quote_to_cash:20",
+        "label": "Post-mortem status meeting",
+        "props": {
+          "owner": "Sales manager",
+          "bucket": "delete",
+          "system": "Slack",
+          "minutes": 15
+        }
+      },
+      {
+        "id": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "process",
+        "key": "support_triage",
+        "label": "Support Triage",
+        "props": {
+          "stats": {
+            "loopEdges": 0,
+            "humanSteps": 1,
+            "totalSteps": 5,
+            "loopTargets": 0,
+            "totalMinutes": 20,
+            "stepsByBucket": {
+              "agent": 2,
+              "human": 1,
+              "plain_code": 2
+            },
+            "minutesByBucket": {
+              "agent": 9,
+              "human": 9,
+              "plain_code": 2
+            },
+            "automatableSteps": 4,
+            "deleteCandidates": 0,
+            "straightThroughRate": 80
+          },
+          "volumePerMonth": 1200
+        }
+      },
+      {
+        "id": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "support_triage:1",
+        "label": "Receive ticket",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "Helpdesk",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "7c133e98-090a-4f70-9591-df99752130ac",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "support_triage:2",
+        "label": "Read & categorize",
+        "props": {
+          "owner": "Support agent",
+          "bucket": "agent",
+          "system": "Helpdesk",
+          "minutes": 6
+        }
+      },
+      {
+        "id": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "support_triage:3",
+        "label": "Set priority",
+        "props": {
+          "owner": "Support agent",
+          "bucket": "agent",
+          "system": "Helpdesk",
+          "minutes": 3
+        }
+      },
+      {
+        "id": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "support_triage:4",
+        "label": "Route to queue",
+        "props": {
+          "owner": "Support agent",
+          "bucket": "plain_code",
+          "system": "Helpdesk",
+          "minutes": 2
+        }
+      },
+      {
+        "id": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "support_triage:5",
+        "label": "Respond to customer",
+        "props": {
+          "owner": "Support agent",
+          "bucket": "human",
+          "system": "Helpdesk",
+          "minutes": 9
+        }
+      },
+      {
+        "id": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "process",
+        "key": "order_expedite",
+        "label": "Order Expedite",
+        "props": {
+          "stats": {
+            "loopEdges": 0,
+            "humanSteps": 1,
+            "totalSteps": 5,
+            "loopTargets": 0,
+            "totalMinutes": 30,
+            "stepsByBucket": {
+              "agent": 2,
+              "human": 1,
+              "plain_code": 2
+            },
+            "minutesByBucket": {
+              "agent": 15,
+              "human": 12,
+              "plain_code": 3
+            },
+            "automatableSteps": 4,
+            "deleteCandidates": 0,
+            "straightThroughRate": 80
+          },
+          "volumePerMonth": 2000
+        }
+      },
+      {
+        "id": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "order_expedite:1",
+        "label": "Intake order",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "order_expedite:2",
+        "label": "Check disruption signals",
+        "props": {
+          "owner": "Ops analyst",
+          "bucket": "agent",
+          "system": "TMS",
+          "minutes": 8
+        }
+      },
+      {
+        "id": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "order_expedite:3",
+        "label": "Assess perishability & lead time",
+        "props": {
+          "owner": "Ops analyst",
+          "bucket": "agent",
+          "system": "TMS",
+          "minutes": 7
+        }
+      },
+      {
+        "id": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "order_expedite:4",
+        "label": "Prioritize & flag expedite",
+        "props": {
+          "owner": "Ops analyst",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 3
+        }
+      },
+      {
+        "id": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "step",
+        "key": "order_expedite:5",
+        "label": "Confirm with customer",
+        "props": {
+          "owner": "Account manager",
+          "bucket": "human",
+          "system": "Email",
+          "minutes": 12
+        }
+      },
+      {
+        "id": "fac136f8-1c2d-481a-8f21-8955c02fa732",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "opportunity",
+        "key": "cb113548-1ea6-4085-934a-ca76b5a42138",
+        "label": "Automatizar Quote to Cash",
+        "props": {
+          "hours": 2366.6666666666665,
+          "valueBrl": 201166.66666666666
+        }
+      },
+      {
+        "id": "6d8e40b3-7dc8-45ae-9275-0d45acd8f299",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "opportunity",
+        "key": "3f275827-f622-4f44-8dc1-8105fe4ee281",
+        "label": "Automatizar Support Triage",
+        "props": {
+          "hours": 220,
+          "valueBrl": 18700
+        }
+      },
+      {
+        "id": "7689f214-8ea4-4605-a112-1a7c1bb99c21",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "opportunity",
+        "key": "3c3041b9-10b1-46cb-9135-686315ed634d",
+        "label": "Automatizar Order Expedite",
+        "props": {
+          "hours": 600,
+          "valueBrl": 51000
+        }
+      },
+      {
+        "id": "082c44d8-74a3-4526-8802-f5d198c6d08c",
+        "orgId": "demo-org",
+        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "kind": "agent",
+        "key": "3eb77268-8a66-46ca-95a8-aa1a6bfba2e3",
+        "label": "Ticket triage",
+        "props": {
+          "status": "active",
+          "automationKey": "ticket_triage"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "340cad12-11aa-4237-94fd-8560f77f5009",
+        "orgId": "demo-org",
+        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "122289fe-e7ea-47e3-9be2-f5ea9f74cb14",
+        "orgId": "demo-org",
+        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "3c057dd9-66a2-43d4-877a-79648b928159",
+        "orgId": "demo-org",
+        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "a24c243b-39fa-42fd-9528-fed6fdb2096f",
+        "orgId": "demo-org",
+        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "70e0e5f8-5d0e-4ec5-a80b-1c0de9713f5c",
+        "orgId": "demo-org",
+        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "toId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "cb43a2dd-069d-4f7e-9f27-41900a706230",
+        "orgId": "demo-org",
+        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "b4f3c92a-0e10-49ed-accf-049da34ca209",
+        "orgId": "demo-org",
+        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "5f15bb1d-23f0-4c0b-bba5-13b3611f9b56",
+        "orgId": "demo-org",
+        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "c26fe155-7f74-4ff1-b9c3-fb81a315756f",
+        "orgId": "demo-org",
+        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "toId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "0135a12f-c92a-40d9-a078-6c09330681ab",
+        "orgId": "demo-org",
+        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "4fb19727-4d0e-4a81-aadc-1df1a96e15ad",
+        "orgId": "demo-org",
+        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "d8556cf8-63dd-41ad-b269-84969e31a8fd",
+        "orgId": "demo-org",
+        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "c7dc09a3-9e5d-43a1-bdc4-50db4ee68b72",
+        "orgId": "demo-org",
+        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "toId": "14283a09-52c7-471d-be13-da505891fe89",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "ec43fc7e-c5aa-4119-a07a-779332c6a44c",
+        "orgId": "demo-org",
+        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
+        "toId": "5225dc5b-1cdc-418c-800b-0bf198b1d6d2",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "20c167ac-546f-48b7-abe6-b3480f8dc982",
+        "orgId": "demo-org",
+        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
+        "toId": "14f0707e-9f70-480b-9236-8e2e504f5306",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "7087f469-d176-46f3-abc3-e273e6238fab",
+        "orgId": "demo-org",
+        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "1e9179c0-7bb0-4111-a60d-dfdd46bab552",
+        "orgId": "demo-org",
+        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
+        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "e8a879b4-355e-484b-a4ba-b76a71361e52",
+        "orgId": "demo-org",
+        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "bc198931-c966-49e3-91b8-19ba050852a2",
+        "orgId": "demo-org",
+        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "83c7a17e-75be-47ea-9f52-d16dfacba1e4",
+        "orgId": "demo-org",
+        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "927e67ab-d377-4d05-bcde-7a3eb5e62cea",
+        "orgId": "demo-org",
+        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "toId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "1f020556-c254-4d75-8f5d-e8a1c732899f",
+        "orgId": "demo-org",
+        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "c6521877-b42e-4b55-aa76-4c121b141d55",
+        "orgId": "demo-org",
+        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "toId": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "a4ac2115-ae9a-4a50-9a70-2afcfd59aea0",
+        "orgId": "demo-org",
+        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "092143e8-66cb-48a0-a270-7761744ddfc3",
+        "orgId": "demo-org",
+        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "toId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "4f7cbe1f-0fde-404a-96d8-4f8cb7bf0423",
+        "orgId": "demo-org",
+        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "aa746778-55b5-48a1-bad0-20c79fe12696",
+        "orgId": "demo-org",
+        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "toId": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "daa04a45-6428-4840-b1dc-c1cbf181160a",
+        "orgId": "demo-org",
+        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "abad78fe-5172-41c7-8dac-cef9a69cea52",
+        "orgId": "demo-org",
+        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "toId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "25cebcc0-f9cd-4d94-a93e-2d3151f07146",
+        "orgId": "demo-org",
+        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "f72bf677-283c-44e7-9210-6bd51f2963e8",
+        "orgId": "demo-org",
+        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "5c09c944-d882-41c5-ad77-4bce1b309b42",
+        "orgId": "demo-org",
+        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "1ede4894-846e-4f02-a8c1-51cd28f8da77",
+        "orgId": "demo-org",
+        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "toId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "77b96293-e93c-4314-837e-20525cfb06f6",
+        "orgId": "demo-org",
+        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "98dd7e7e-8fd2-41fc-9c39-ec97d1568e9e",
+        "orgId": "demo-org",
+        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "2c372604-b510-49e4-a48c-506b247baffe",
+        "orgId": "demo-org",
+        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "282db2a4-e1d1-4377-ada9-8e935acc17c7",
+        "orgId": "demo-org",
+        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "toId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "80aad177-3822-4fca-abfa-295c77880c36",
+        "orgId": "demo-org",
+        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "3196e156-29bc-4e33-8360-3417d1d225cb",
+        "orgId": "demo-org",
+        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "toId": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "84bb3cfc-7669-4cd4-a1ce-0cfb4d3cb312",
+        "orgId": "demo-org",
+        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "2bd160ea-25ec-45c1-ae7d-d2cab9b8f3a6",
+        "orgId": "demo-org",
+        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "toId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "f4d4476d-5c38-493e-85b9-bdb0e6faa02e",
+        "orgId": "demo-org",
+        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "49de29a8-5916-4651-9bd4-02a481457d24",
+        "orgId": "demo-org",
+        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "09062a0c-cfe2-41dc-bf57-4da81e8bd406",
+        "orgId": "demo-org",
+        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "f634fdef-03d0-4a49-b3ce-6e36ec4dd6ea",
+        "orgId": "demo-org",
+        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "toId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "df058583-bedb-443e-93c7-8d5c95214e90",
+        "orgId": "demo-org",
+        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "74688c68-565f-41f6-828e-0914ebe9ce19",
+        "orgId": "demo-org",
+        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "c4294f58-8b0f-4ba7-8181-d0d98ed57b8a",
+        "orgId": "demo-org",
+        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "ce0a8c00-9d25-4016-a86e-89d360366825",
+        "orgId": "demo-org",
+        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "toId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "f525b287-30e5-4176-bda5-3fa21de25205",
+        "orgId": "demo-org",
+        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "12fc8843-b031-4047-8ef9-bcaaa76b6c07",
+        "orgId": "demo-org",
+        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "16d3e098-c765-4616-befb-f02e37a4f16e",
+        "orgId": "demo-org",
+        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "df02af4b-8ffe-4c8a-a018-98fd0d6c2208",
+        "orgId": "demo-org",
+        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "toId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "403a4412-e3d3-451c-b0b7-a278e045d8ec",
+        "orgId": "demo-org",
+        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "toId": "3a91e012-46da-49b7-8602-638e34b106bb",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "ce1d798c-92be-4d1b-b867-e619753e811c",
+        "orgId": "demo-org",
+        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "toId": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "b81ef521-bbc4-452e-9d28-482ae294b7a7",
+        "orgId": "demo-org",
+        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "68b54884-a3e1-4d4f-b9a0-f37b800479c6",
+        "orgId": "demo-org",
+        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "toId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "3cf30ed9-8b35-4f6b-a883-6d08b6be9a50",
+        "orgId": "demo-org",
+        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "f743c1bb-dce7-40cf-822d-6676cb5b9f9e",
+        "orgId": "demo-org",
+        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "22074f50-7490-4f2f-a834-23eb3a9ed910",
+        "orgId": "demo-org",
+        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "394b3543-d9b4-46e4-b595-32aaaf67ae48",
+        "orgId": "demo-org",
+        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "toId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "8bd193eb-0efe-40a7-98f3-4ad4728a58ac",
+        "orgId": "demo-org",
+        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "toId": "349678c9-5e83-4137-a1fe-9c26d6259d6a",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "2dec405b-a7d6-44b8-a181-8fa93f130710",
+        "orgId": "demo-org",
+        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "toId": "0609e603-aed1-4b36-88ee-3c1f1d4f1d9b",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "de7bae11-971d-4973-bb4e-85196f5afeb2",
+        "orgId": "demo-org",
+        "fromId": "52621330-fe70-451a-b769-583a88c10388",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "4c89b383-61e4-44ef-acb3-80202062beea",
+        "orgId": "demo-org",
+        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "toId": "52621330-fe70-451a-b769-583a88c10388",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "de1fc9f4-e369-4d51-8c45-cfe638ac6dac",
+        "orgId": "demo-org",
+        "fromId": "52621330-fe70-451a-b769-583a88c10388",
+        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "b00543ed-6990-4ac2-9187-f917a100ecc5",
+        "orgId": "demo-org",
+        "fromId": "52621330-fe70-451a-b769-583a88c10388",
+        "toId": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "84d9b324-5fee-4f2d-95c0-d7ca4f0fb054",
+        "orgId": "demo-org",
+        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "cab53304-9c19-448e-bfe4-be5ab8bc5b24",
+        "orgId": "demo-org",
+        "fromId": "52621330-fe70-451a-b769-583a88c10388",
+        "toId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "a69266a2-b40f-4487-b5fc-5a7ce379a7d4",
+        "orgId": "demo-org",
+        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "c8628b69-5f54-4244-beb6-46a3db0ec2e2",
+        "orgId": "demo-org",
+        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "toId": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "ac368027-6052-4432-9cad-dcb8b517f715",
+        "orgId": "demo-org",
+        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "7044c67c-1091-4b29-b7cb-7e11d55edf26",
+        "orgId": "demo-org",
+        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "toId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "92887972-1d48-4d82-a48b-c38e683197bc",
+        "orgId": "demo-org",
+        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "4c1369f6-6fd7-4824-bc97-551af441b4d2",
+        "orgId": "demo-org",
+        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "a808c065-b191-4b01-89b8-79b974117597",
+        "orgId": "demo-org",
+        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "5813b36e-325d-47b1-a81f-52776b4a260e",
+        "orgId": "demo-org",
+        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "toId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "c771cbb0-76d0-4eea-9822-64eac5a1e5ae",
+        "orgId": "demo-org",
+        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "toId": "9459b017-6169-456e-817c-e85f0b23a3ae",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "159ee66c-a875-4a1d-a3fb-3e9eb3d4832e",
+        "orgId": "demo-org",
+        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "f0a98ad2-94e5-47e7-ad40-aeb906f1936b",
+        "orgId": "demo-org",
+        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
+        "toId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "f6a7521c-54aa-4b98-aa8d-cdb3275f928f",
+        "orgId": "demo-org",
+        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "36c0e986-b033-4b6a-bd5e-53ccd68fa570",
+        "orgId": "demo-org",
+        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "055b0f3d-0e5b-449b-9a0a-f2b1238cd510",
+        "orgId": "demo-org",
+        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "toId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "fb872627-a86f-43f5-a8b2-ea79ce158900",
+        "orgId": "demo-org",
+        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "f563708e-872d-4b60-8a3b-0cdc20f93644",
+        "orgId": "demo-org",
+        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "toId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "f61af979-c24d-4a71-aa63-0391c049170b",
+        "orgId": "demo-org",
+        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "toId": "52621330-fe70-451a-b769-583a88c10388",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "6961fbcd-b0eb-4b5d-ab77-e21d4a091ed7",
+        "orgId": "demo-org",
+        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "fed41b3b-33d0-49ca-9df3-c209ea5e4cc4",
+        "orgId": "demo-org",
+        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "6562d1fd-02a6-4106-bbd9-96e20a09c9af",
+        "orgId": "demo-org",
+        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "72c1d1c4-e2d4-4234-bf68-44c040159e31",
+        "orgId": "demo-org",
+        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "1faf2b17-8ab1-46a2-8130-c81abc00cfd1",
+        "orgId": "demo-org",
+        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "toId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "980ae212-a52a-4920-8eeb-7c5db770a5af",
+        "orgId": "demo-org",
+        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "23b21bb6-5e41-4242-adc8-6bcf2f9691aa",
+        "orgId": "demo-org",
+        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "a868afbb-8f9b-491f-8484-86bdf8eb595f",
+        "orgId": "demo-org",
+        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "536ec9ff-707a-4417-9172-6aa11c247980",
+        "orgId": "demo-org",
+        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "toId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "7f4e0ab0-f7e5-4a88-8c48-20852776f9e0",
+        "orgId": "demo-org",
+        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "5ed3bd1a-ab3b-4f7f-9976-212e4ef995ba",
+        "orgId": "demo-org",
+        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "c8e7aacd-34e5-40f6-b5b1-ebefee100116",
+        "orgId": "demo-org",
+        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "13fa80fd-0c42-4bf2-9546-53b3a4ee33e1",
+        "orgId": "demo-org",
+        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "toId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "3a60ffa3-2130-43cc-b34c-e826cf3a351f",
+        "orgId": "demo-org",
+        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "408c428c-1887-4cea-957c-3e398b0d7c4f",
+        "orgId": "demo-org",
+        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "b22fa136-6560-46b8-95ab-3d3f062a4b28",
+        "orgId": "demo-org",
+        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "00bfd843-3aa8-4d29-a528-08f482d2242e",
+        "orgId": "demo-org",
+        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "toId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "1ba0b8d3-7156-4782-8667-92d3b3e43a89",
+        "orgId": "demo-org",
+        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "3a337388-7ce9-4f1b-85a8-5c6ddba3a51a",
+        "orgId": "demo-org",
+        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "8827dd09-38f1-4a98-ae9d-7fedbca9810d",
+        "orgId": "demo-org",
+        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "15ba725b-abda-4d0b-93c5-45c67f710445",
+        "orgId": "demo-org",
+        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "9a3c41d2-741c-4f3e-9dfe-7c95c8be1c12",
+        "orgId": "demo-org",
+        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "af87aab7-4237-4411-bba3-bfa5c254a871",
+        "orgId": "demo-org",
+        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "f2d036c7-ea82-4124-b09b-8d6b48a07c07",
+        "orgId": "demo-org",
+        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "toId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "773217b2-5280-4184-b7b5-47d2605610cf",
+        "orgId": "demo-org",
+        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "toId": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "8546bc2a-0f08-43e4-873c-dcd426701ea1",
+        "orgId": "demo-org",
+        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "30dadf0e-e8af-45f2-b4b3-1f0d25dadd3d",
+        "orgId": "demo-org",
+        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "16a8ddc1-ed80-4de3-951f-ed83a21d6d03",
+        "orgId": "demo-org",
+        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "toId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "287108e8-369d-4022-b043-837b1e6b0970",
+        "orgId": "demo-org",
+        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "toId": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "f08df07f-29a2-480d-9975-b500639b88fb",
+        "orgId": "demo-org",
+        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "3ea0683e-34ce-48b3-982f-6dfef5966ab4",
+        "orgId": "demo-org",
+        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "afeeda69-39ba-4c0e-bc6d-041d39c24be4",
+        "orgId": "demo-org",
+        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "toId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "c4a8e8a7-58c0-48d3-b944-9098dcb0a1e7",
+        "orgId": "demo-org",
+        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "25a47552-8d60-48de-b4b5-ed9aca4fc13d",
+        "orgId": "demo-org",
+        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "0ec1b636-78e3-4174-9730-2941207569ab",
+        "orgId": "demo-org",
+        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "22be4c9b-bc2b-450b-ad10-7d6419df3d99",
+        "orgId": "demo-org",
+        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "toId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "f82d10f8-7ae2-4051-98d2-65e63e4d4aa5",
+        "orgId": "demo-org",
+        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "7f56ca93-aa52-4315-a64f-7418eacd58b1",
+        "orgId": "demo-org",
+        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "toId": "3e3188b2-344c-4878-bdd5-7e73b6b06492",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "88302630-f1b7-4a07-a520-fd50f3c3c6b8",
+        "orgId": "demo-org",
+        "fromId": "fac136f8-1c2d-481a-8f21-8955c02fa732",
+        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "kind": "automates",
+        "props": null
+      },
+      {
+        "id": "32e44402-8ed1-47f1-a753-76af7d57760e",
+        "orgId": "demo-org",
+        "fromId": "6d8e40b3-7dc8-45ae-9275-0d45acd8f299",
+        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "kind": "automates",
+        "props": null
+      },
+      {
+        "id": "798671b2-a125-44b1-a524-f2102b371d44",
+        "orgId": "demo-org",
+        "fromId": "7689f214-8ea4-4605-a112-1a7c1bb99c21",
+        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "kind": "automates",
+        "props": null
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "cb113548-1ea6-4085-934a-ca76b5a42138",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "title": "Automatizar Quote to Cash",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Quote to Cash economizam ~2366.7h/mês (≈R$201167).",
+      "processKey": "quote_to_cash",
+      "bucket": "agent",
+      "monthlyHoursSaved": "2366.67",
+      "monthlyValueBrl": "201166.67",
+      "effort": "L",
+      "risk": "medium",
+      "status": "proposed",
+      "automationKey": null,
+      "createdAt": "2026-11-05T20:14:07.275Z"
+    },
+    {
+      "id": "65bde201-8883-4e23-9482-9e86ca7c04da",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "title": "Eliminar etapa \"Post-mortem status meeting\" em Quote to Cash",
+      "description": "A etapa \"Post-mortem status meeting\" do processo Quote to Cash não agrega valor e pode ser eliminada: ~100.0h/mês (≈R$8500).",
+      "processKey": "quote_to_cash",
+      "bucket": "delete",
+      "monthlyHoursSaved": "100.00",
+      "monthlyValueBrl": "8500.00",
+      "effort": "S",
+      "risk": "low",
+      "status": "proposed",
+      "automationKey": null,
+      "createdAt": "2026-11-05T20:14:07.278Z"
+    },
+    {
+      "id": "3c3041b9-10b1-46cb-9135-686315ed634d",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "title": "Automatizar Order Expedite",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Order Expedite economizam ~600.0h/mês (≈R$51000).",
+      "processKey": "order_expedite",
+      "bucket": "agent",
+      "monthlyHoursSaved": "600.00",
+      "monthlyValueBrl": "51000.00",
+      "effort": "L",
+      "risk": "low",
+      "status": "proposed",
+      "automationKey": "order_expedite",
+      "createdAt": "2026-11-05T20:14:07.281Z"
+    },
+    {
+      "id": "3f275827-f622-4f44-8dc1-8105fe4ee281",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "title": "Automatizar Support Triage",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Support Triage economizam ~220.0h/mês (≈R$18700).",
+      "processKey": "support_triage",
+      "bucket": "agent",
+      "monthlyHoursSaved": "220.00",
+      "monthlyValueBrl": "18700.00",
+      "effort": "L",
+      "risk": "low",
+      "status": "deployed",
+      "automationKey": "ticket_triage",
+      "createdAt": "2026-11-05T20:14:07.279Z"
+    }
+  ],
+  "evalResult": {
+    "id": "19519fbe-e237-4c31-bd61-fcd9b275068d",
+    "evalSetId": "ca1dd9b6-b053-4abe-8262-0f69be79b382",
+    "orgId": "demo-org",
+    "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+    "k": 3,
+    "passRate": "1",
+    "passAtK": "1",
+    "failures": {
+      "items": [],
+      "theoreticalPassAtK": 1
+    },
+    "createdAt": "2026-11-05T20:14:07.307Z"
+  },
+  "roi": {
+    "valueBrl": 155.83333333333331,
+    "anomalies": [],
+    "hoursSaved": 1.8333333333333333,
+    "llmCostUsd": 0,
+    "automatedPct": 100,
+    "byDepartment": [
+      {
+        "items": 10,
+        "costUsd": 0,
+        "spendUsd": 0,
+        "budgetUsd": null,
+        "department": "Suporte",
+        "hoursSaved": 1.8333333333333333,
+        "budgetStatus": null
+      },
+      {
+        "items": 0,
+        "costUsd": 0,
+        "spendUsd": 0,
+        "budgetUsd": null,
+        "department": "Geral",
+        "hoursSaved": 0,
+        "budgetStatus": null
+      }
+    ],
+    "itemsProcessed": 10,
+    "savingsPerItemBrl": 15.583333333333332,
+    "manualCostPerItemBrl": 15.583333333333332,
+    "costPerAutomatedItemBrl": 0
+  },
+  "usageEvents": [
+    {
+      "id": "b117e211-f889-47c7-870d-442ec5ef3145",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 1354,
+      "outputTokens": 58,
+      "costUsd": "0",
+      "latencyMs": 0,
+      "items": null,
+      "minutesSaved": null,
+      "createdAt": "2026-11-05T20:14:07.180Z"
+    },
+    {
+      "id": "5967bab9-f511-4e54-ac99-79829d895dd2",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 121,
+      "outputTokens": 41,
+      "costUsd": "0",
+      "latencyMs": 0,
+      "items": null,
+      "minutesSaved": null,
+      "createdAt": "2026-11-05T20:14:07.275Z"
+    },
+    {
+      "id": "3fab030f-9543-449a-b228-04f56ec5ab7f",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 129,
+      "outputTokens": 55,
+      "costUsd": "0",
+      "latencyMs": 0,
+      "items": null,
+      "minutesSaved": null,
+      "createdAt": "2026-11-05T20:14:07.277Z"
+    },
+    {
+      "id": "7fa1a142-8b11-48cc-8f97-5aab5444d589",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 121,
+      "outputTokens": 41,
+      "costUsd": "0",
+      "latencyMs": 0,
+      "items": null,
+      "minutesSaved": null,
+      "createdAt": "2026-11-05T20:14:07.278Z"
+    },
+    {
+      "id": "3b3cd604-7b0c-4370-9d90-1f2a4596b442",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 121,
+      "outputTokens": 41,
+      "costUsd": "0",
+      "latencyMs": 0,
+      "items": null,
+      "minutesSaved": null,
+      "createdAt": "2026-11-05T20:14:07.281Z"
+    },
+    {
+      "id": "5df03048-2bc3-48f7-999a-175b201b788c",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "department": "Suporte",
+      "kind": "automation",
+      "model": "ticket_triage",
+      "inputTokens": null,
+      "outputTokens": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "items": 10,
+      "minutesSaved": "110",
+      "createdAt": "2026-11-05T20:14:07.325Z"
+    }
+  ],
+  "steps": [
+    {
+      "node": "discover",
+      "status": "ok",
+      "summary": "Operação mapeada: 10 sistemas, 3 processos, 3 bases de dados.",
+      "ms": 8
+    },
+    {
+      "node": "map",
+      "status": "ok",
+      "summary": "3 processos mapeados no Operating Graph (7 loops de retrabalho).",
+      "ms": 84
+    },
+    {
+      "node": "prioritize",
+      "status": "ok",
+      "summary": "4 oportunidades ranqueadas; topo ~R$67056/mês.",
+      "ms": 11
+    },
+    {
+      "node": "approve_plan",
+      "status": "ok",
+      "summary": "Plano proposto: Automatizar Support Triage (~R$18700.00/mês) — aguardando humano.",
+      "ms": 3
+    },
+    {
+      "node": "design",
+      "status": "ok",
+      "summary": "Eval set montado com 10 casos rotulados.",
+      "ms": 5
+    },
+    {
+      "node": "eval",
+      "status": "ok",
+      "summary": "Eval ticket_triage: pass_rate=1.00, pass@3=1.00 ≥ threshold 0.9 → seguir para aprovação de deploy.",
+      "ms": 3
+    },
+    {
+      "node": "approve_deploy",
+      "status": "ok",
+      "summary": "Deploy pendente de aprovação (eval pass_rate=1.00).",
+      "ms": 0
+    },
+    {
+      "node": "deploy",
+      "status": "ok",
+      "summary": "Agente Ticket triage ativo em produção.",
+      "ms": 2
+    },
+    {
+      "node": "observe",
+      "status": "ok",
+      "summary": "10/10 itens automatizados (~1.8h economizadas).",
+      "ms": 4
+    },
+    {
+      "node": "improve",
+      "status": "ok",
+      "summary": "1 recomendações geradas para o próximo ciclo.",
+      "ms": 1
+    }
+  ],
+  "learnings": [
+    {
+      "id": "7efeaf26-d67b-4b6f-b455-98943d6b57a9",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "kind": "insight",
+      "content": "Backlog após o ciclo: 3 oportunidades ainda não endereçadas.",
+      "createdAt": "2026-11-05T20:14:07.331Z"
+    },
+    {
+      "id": "90809c5f-46f3-444b-8e0d-51c224856eaa",
+      "orgId": "demo-org",
+      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "kind": "insight",
+      "content": "Ciclo automatizou 10 itens (~1.8h).",
+      "createdAt": "2026-11-05T20:14:07.332Z"
+    }
+  ]
+}

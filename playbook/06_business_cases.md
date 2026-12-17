@@ -1,6 +1,6 @@
 # 06 — Business Cases
 
-> **Learning objective:** Apply the FDE lens to four realistic workflows.  
+> **Learning objective:** Apply the FDE lens to seven realistic workflows.  
 > **XP reward:** 250 XP · **Badge:** 🏆 Case Solver
 
 These four cases connect the theory to real operational workflows. Each case asks the same FDE questions: What is the outcome? What data do we have? Where does the human stay in charge?
@@ -158,11 +158,27 @@ Much of that jump came from fixing the process itself — not from the model. FD
 - How do you price every loop in money and in time so the partner sees the ROI?
 - What is the smallest workflow you can fix end-to-end in one week?
 
+## Case 7 — Claims intake: ship a queue, not an oracle
+
+**Context:** An insurer's claims team processes **800 documents a day by hand**. You sat with them for two days before writing anything, because the process in the wiki is not the process (see Module 01).
+
+**Current pain:** Field extraction (claimant, policy number, dates, amounts) is slow and error-prone, but a *wrong extraction* is much worse than a slow one — a misparsed policy number pays the wrong claim.
+
+**The accuracy trap:** Your extraction agent gets **94% of fields right**. Sounds great — until you notice that is a failure every 16 documents, and the business tolerates **1 in 500**. A 94%-accurate oracle deployed on decisions would create ~400 bad decisions a week.
+
+**Automation target:** Do **not** automate the decision. Automate extraction, attach a confidence score to every field, route low-confidence fields to a human reviewer, and ship a **review queue** — a sidekick pattern, not a background agent (see Module 02).
+
+**Key decisions:**
+- Measure **minutes per claim**, not accuracy — that's the number the budget renews on.
+- Which fields can be plain code (format checks, policy-number validation against the system of record) versus agent judgment?
+- What confidence threshold routes to the human queue, and who tunes it after the first month?
+- How do the eval cases represent the ugly tail — photos of handwritten forms, not clean PDFs?
+
 ## 🏆 Quest 06 — Complete the FDE Worksheet
 
 **Reward:** 250 XP · **Badge:** 🏆 Case Solver
 
-For each of the four cases above, fill out the worksheet:
+For each of the seven cases above, fill out the worksheet:
 
 | Case | Outcome | Deterministic rule | Judgment task | Human gate | Metric |
 |------|---------|--------------------|---------------|------------|--------|
@@ -172,9 +188,10 @@ For each of the four cases above, fill out the worksheet:
 | Compliance review | | | | | |
 | Quote-to-cash | | | | | |
 | SMB accounting | | | | | |
+| Claims intake | | | | | |
 
 **Acceptance criteria:**
-- [ ] All six cases completed.
+- [ ] All seven cases completed.
 - [ ] Each row has a concrete rule and a measurable metric.
 - [ ] At least one judgment task uses an LLM and one uses a deterministic rule.
 - [ ] For quote-to-cash, at least two steps are marked for deletion rather than optimization.

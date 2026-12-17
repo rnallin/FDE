@@ -1,11 +1,16 @@
 # 08 — Extra Challenges
 
 > **Learning objective:** Go deeper by extending the playbook and the experiments with real constraints.
-> **Total XP available:** 900 XP
+> **Total XP available:** 1,650 XP (900 Phase 1 + 750 Phase 2)
 
 These challenges are harder than the module quests. They are designed to be completed after you finish the main playbook and run the experiments.
 
+- **Phase 1 (Challenges 1–7):** deepen the SMB pilot skills — better classifiers, rejection paths, evals, dashboards.
+- **Phase 2 (Challenges 8–13):** the enterprise tier from [Module 11](11_enterprise_tier.md) — identity, privacy, durability, resilience, and commercial proof, built on the same experiments.
+
 ---
+
+## Phase 1 — Pilot skills
 
 ## 🏅 Challenge 1 — Improve the Supply-Chain Classifier
 
@@ -140,6 +145,108 @@ These challenges are harder than the module quests. They are designed to be comp
 
 ---
 
+## Phase 2 — The enterprise tier
+
+These challenges implement the gap column of the fifteen-build map in `11_enterprise_tier.md`. They run against the same experiments — the enterprise tier is a wrapper of accountability around a core you already built.
+
+## 🏅 Challenge 8 — Permission-Scoped Triage
+
+**Context:** SaaS Support Co. wants to sell the triage agent to a hospital network. The security review asks: "can the agent ever expose another department's tickets?" This is builds #1 and #4 from Module 11, kit-sized.
+
+**Data:** Create `../shared/cases/tickets_scoped.csv` — a copy of `tickets.csv` with two new columns: `department` (`support`, `billing`, `engineering`) and `min_role` (`agent`, `manager`).
+
+**Tasks:**
+1. In `../experiments/typescript/customer_triage_agent/src/index.ts`, accept `x-user-role` and `x-user-department` request headers.
+2. Enforce a policy of at most 3 rules, e.g.: agents see only their own department's tickets; managers see their department plus `general_inquiry`; admins see all.
+3. A denied request returns `{ restricted: true }` — never the subject or body — and writes a denial to the log.
+4. Add Vitest coverage proving a cross-department request leaks nothing (no subject/body/category in the response).
+
+**Deliverable:** `tickets_scoped.csv`, the policy rules, and the new tests.
+
+**XP:** 150 · **Badge:** 🔐 Access Engineer
+
+---
+
+## 🏅 Challenge 9 — PII Redaction & Unmasking Proxy
+
+**Context:** The same hospital network says ticket bodies may contain patient emails, phone numbers, and ID numbers — and none of it may hit the classifier or the logs raw. Build #6 from Module 11.
+
+**Tasks:**
+1. Add middleware in `src/index.ts` that runs before `classify`: regex-swap emails, phone numbers, and SSN/card-like patterns for stable placeholders (`PII-1`, `PII-2`, …) kept in a per-request vault map.
+2. Persist only the redacted body to D1, and write an audit entry (`ticket_id`, redaction count, pattern types) — never persist the vault itself.
+3. Include `pii_redactions` in the response; leave `/approve` unchanged.
+4. Tests: a ticket containing an email and phone classifies identically to its clean version, and the stored row contains no PII.
+
+**Deliverable:** The middleware, the audit-table migration, and tests. `reports/challenge-09-pii.md` describing what you do *not* store and why.
+
+**XP:** 150 · **Badge:** 🕶️ Privacy Engineer
+
+---
+
+## 🏅 Challenge 10 — Durable Approval Gate
+
+**Context:** `approvalStore` is an in-memory `Map` — every redeploy silently loses pending approvals. When an approval is a legal record, that is unacceptable. Build #7 from Module 11.
+
+**Tasks:**
+1. Move pending approvals into D1: use `approval_status` on `tickets` (see `src/db/schema.sql`) or add an `approvals` table (`ticket_id`, `status`, `requested_at`, `decided_at`, `decided_by`).
+2. Make `/approve` idempotent: re-deciding an already-decided ticket returns the stored decision instead of an error.
+3. Add expiry: approvals pending longer than 24h return `expired` and escalate to `manual_review`.
+4. Tests: a pending approval survives a fresh request context (no shared `Map`), double-approve is safe, and expiry escalates.
+
+**Deliverable:** The schema migration, the D1-backed approval path, and tests.
+
+**XP:** 150 · **Badge:** ⏳ Workflow Engineer
+
+---
+
+## 🏅 Challenge 11 — Chaos & Failover Harness
+
+**Context:** The customer's network drops packets and the Slack webhook times out at random. Build #13 from Module 11: prove the agent degrades gracefully instead of crashing.
+
+**Tasks:**
+1. Add a fault-injection flag to the worker (e.g., `env.CHAOS = "off" | "latency" | "fail"`) that wraps the Slack client and the D1 insert.
+2. Define the degradation ladder: classification must work without Slack; a failed approval post falls back to `manual_review`; a failed D1 insert still returns the classification with `persisted: false`.
+3. Tests: with `CHAOS=fail`, `/classify` still returns 200 with a classification and `approval_status: "manual_review"`.
+4. Write the degradation contract — three lines stating what is guaranteed under each failure mode.
+
+**Deliverable:** The chaos flag, the tests, and the degradation contract in `reports/challenge-11-chaos.md`.
+
+**XP:** 100 · **Badge:** 🌪️ Resilience Engineer
+
+---
+
+## 🏅 Challenge 12 — Cost & ROI Attribution
+
+**Context:** Renewal is coming. The CFO wants minutes saved and inference spend per department, not a demo. Builds #9 and #14 from Module 11.
+
+**Tasks:**
+1. Log per classification: `department`, `latency_ms`, whether the LLM path ran (token estimate), and `requires_approval`.
+2. Emit a weekly report: tickets per department, % auto-routed, estimated minutes saved (baseline: 5 min manual triage per ticket), and spend per department.
+3. Add one anomaly rule: any department whose spend exceeds 2× its trailing average gets flagged in the report.
+4. Render it as `reports/challenge-12-roi.md` or extend your Challenge 4 dashboard.
+
+**Deliverable:** The logging fields, the report generator, and one flagged-anomaly example.
+
+**XP:** 100 · **Badge:** 💰 FinOps Analyst
+
+---
+
+## 🏅 Challenge 13 — Discovery → SOW Brief
+
+**Context:** An exec says "we want AI for support." Convert that into a scoped 4-week engagement a buyer can sign. Build #11 from Module 11.
+
+**Tasks:**
+1. Run the five human-API questions from Module 01 against Case 2 (`06_business_cases.md`).
+2. Fill `../reports/template_audit.md`: baseline, scope in / scope out, the single success metric.
+3. Add a mermaid architecture diagram and a 4-week plan (audit → build → evals → deploy) with one signable deliverable per week.
+4. Price the riskiest assumption: state what you would measure in week 1 to confirm or kill the project.
+
+**Deliverable:** `reports/challenge-13-sow.md` — the filled audit template plus the 4-week plan.
+
+**XP:** 100 · **Badge:** 📄 Engagement Lead
+
+---
+
 ## How to submit a challenge
 
 1. Create a new branch from `feat/fde-learning-kit`.
@@ -151,8 +258,16 @@ These challenges are harder than the module quests. They are designed to be comp
 
 If you are studying with others, track completed challenges in a shared sheet:
 
-| Name | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Total XP |
-|------|----|----|----|----|----|----|----|----------|
-| You  | 150 | 150 | 100 | 100 | 150 | 100 | 150 | 900 |
+**Phase 1 — 900 XP**
 
-When you complete all seven challenges, you earn the 🎖️ FDE Master badge.
+| Name | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
+|------|----|----|----|----|----|----|----|
+| You  | 150 | 150 | 100 | 100 | 150 | 100 | 150 |
+
+**Phase 2 — 750 XP**
+
+| Name | C8 | C9 | C10 | C11 | C12 | C13 |
+|------|----|----|-----|-----|-----|-----|
+| You  | 150 | 150 | 150 | 100 | 100 | 100 |
+
+Completing all thirteen challenges contributes 1,650 XP toward the 🎖️ FDE Master badge (see `07_gamification.md` for the full threshold).

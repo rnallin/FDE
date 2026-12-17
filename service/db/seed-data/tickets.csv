@@ -1,0 +1,11 @@
+ticket_id,channel,subject,body,category,priority
+TIC-101,email,Cannot log in after password reset,"I reset my password yesterday and now I cannot log in. I am getting an invalid credentials error on both the web app and mobile app.",account_access,high
+TIC-102,chat,Invoice looks wrong,"The invoice I received this morning has an extra line item for $499. I did not purchase this. Can someone please remove it before I pay?",billing,high
+TIC-103,web,How do I add a new team member?,"I just hired someone and want to add them to our account. Is there a guide for this?",general_inquiry,low
+TIC-104,email,Feature request: export to CSV,"It would be great if I could export my dashboard to CSV. This would save me a lot of manual copying.",feature_request,low
+TIC-105,chat,Service is down,"Our dashboard is completely blank. The status page says everything is fine but nothing loads for us.",technical_issue,high
+TIC-106,email,Refund for duplicate charge,"I was charged twice for my subscription this month. I need a refund for the duplicate.",billing,high
+TIC-107,web,What is the difference between Pro and Enterprise?,"I am comparing plans and not sure which one is right for a 50-person team.",general_inquiry,low
+TIC-108,chat,API returning 500 errors,"Our integration has been getting 500s for the last hour. Order IDs: A100, A101, A102.",technical_issue,high
+TIC-109,email,Update billing address,"Please update our billing address to 100 Main St, Suite 200, Springfield, IL.",billing,low
+TIC-110,web,Feedback on new design,"The new layout is much cleaner. Nice work!",general_inquiry,low

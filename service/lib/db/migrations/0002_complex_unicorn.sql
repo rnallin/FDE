@@ -1,0 +1,1 @@
+ALTER TABLE "api_keys" ADD COLUMN "role" text DEFAULT 'operator' NOT NULL;

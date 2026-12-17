@@ -21,6 +21,9 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
+# Exception: commit the Next.js app lockfile for reproducible builds
+!service/package-lock.json
+
 # Cloudflare Workers
 .wrangler/
 .dev.vars

@@ -23,6 +23,14 @@ This playbook is organized as a progression. Each module gives you:
 | 06 | Complete the FDE Worksheet | 250 | 🏆 Case Solver |
 | **Total** | | **1,250 XP** | 🎓 FDE Graduate |
 
+Bonus modules beyond the core path:
+
+| Module | Quest | XP | Badge |
+|--------|-------|----|-------|
+| 09 | The FDE case study | 150 | 🧭 Market Navigator |
+| 10 | Your First Error Analysis | 150 | 📈 Eval Engineer |
+| 11 | The Enterprise Gap Memo | 200 | 🏛️ Enterprise Architect |
+
 ## Level system
 
 | Level | XP required | Title |
@@ -33,6 +41,8 @@ This playbook is organized as a progression. Each module gives you:
 | 4 | 750 | Agent Designer |
 | 5 | 1,000 | Pilot Lead |
 | 6 | 1,250 | FDE Graduate |
+| 7 | 2,300 | Enterprise Architect |
+| 8 | 3,300 | FDE Master |
 
 ## Optional challenge badges
 
@@ -48,6 +58,13 @@ Earn these by going beyond the quests:
 - 📜 **Skill Author** — Write a `.SKILL.md` for a workflow you know (see `../shared/skill_files/`).
 - 📈 **Eval Engineer** — Run `npm run eval` in the triage agent and push accuracy past the baseline.
 - 🧭 **Market Navigator** — Complete the Module 09 case-study quest (150 XP).
+- 🏛️ **Enterprise Architect** — Complete the Module 11 gap-memo quest (200 XP).
+- 🔐 **Access Engineer** — Challenge 8: permission-scoped triage.
+- 🕶️ **Privacy Engineer** — Challenge 9: PII redaction proxy.
+- ⏳ **Workflow Engineer** — Challenge 10: durable approval gate.
+- 🌪️ **Resilience Engineer** — Challenge 11: chaos & failover harness.
+- 💰 **FinOps Analyst** — Challenge 12: cost & ROI attribution.
+- 📄 **Engagement Lead** — Challenge 13: discovery → SOW brief.
 
 ## Tracking your progress
 
@@ -60,6 +77,9 @@ Copy this checklist into your own notes and check off each quest as you finish:
 - [ ] 04 — Agent Fit Scorecard (150 XP)
 - [ ] 05 — The One-Page Pilot Brief (200 XP)
 - [ ] 06 — Complete the FDE Worksheet (250 XP)
+- [ ] 09 — The FDE case study (150 XP)
+- [ ] 10 — Your First Error Analysis (150 XP)
+- [ ] 11 — The Enterprise Gap Memo (200 XP)
 - [ ] Run `make test` end-to-end
 
-When you hit **1,250 XP**, you are an FDE Graduate. After that, try [Module 09](09_market_research.md) for 150 bonus XP and the [extra challenges](08_extra_challenges.md) for up to **900 more XP** — 2,300 XP earns the 🎖️ FDE Master badge.
+When you hit **1,250 XP**, you are an FDE Graduate. After that, the bonus modules are worth 500 XP and the [extra challenges](08_extra_challenges.md) are worth up to **1,650 more XP** — 3,300 XP total earns the 🎖️ FDE Master badge.

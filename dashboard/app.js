@@ -7,6 +7,8 @@ const MODULES = [
   { id: "m05", name: "05 — Putting It Into Practice", xp: 200, badge: "🚀 Pilot Commander" },
   { id: "m06", name: "06 — Business Cases", xp: 250, badge: "🏆 Case Solver" },
   { id: "m09", name: "09 — Market Research: Becoming an FDE", xp: 150, badge: "🧭 Market Navigator" },
+  { id: "m10", name: "10 — The Evals Discipline", xp: 150, badge: "📈 Eval Engineer" },
+  { id: "m11", name: "11 — The Enterprise Tier", xp: 200, badge: "🏛️ Enterprise Architect" },
 ];
 
 const CHALLENGES = [
@@ -17,6 +19,12 @@ const CHALLENGES = [
   { id: "c05", name: "Challenge 5 — Mine the Quote Process", xp: 150, badge: "🕵️ Process Miner" },
   { id: "c06", name: "Challenge 6 — Write Your Own Skill File", xp: 100, badge: "📜 Skill Author" },
   { id: "c07", name: "Challenge 7 — Beat the Eval Baseline", xp: 150, badge: "📈 Eval Engineer" },
+  { id: "c08", name: "Challenge 8 — Permission-Scoped Triage", xp: 150, badge: "🔐 Access Engineer" },
+  { id: "c09", name: "Challenge 9 — PII Redaction Proxy", xp: 150, badge: "🕶️ Privacy Engineer" },
+  { id: "c10", name: "Challenge 10 — Durable Approval Gate", xp: 150, badge: "⏳ Workflow Engineer" },
+  { id: "c11", name: "Challenge 11 — Chaos & Failover Harness", xp: 100, badge: "🌪️ Resilience Engineer" },
+  { id: "c12", name: "Challenge 12 — Cost & ROI Attribution", xp: 100, badge: "💰 FinOps Analyst" },
+  { id: "c13", name: "Challenge 13 — Discovery → SOW Brief", xp: 100, badge: "📄 Engagement Lead" },
 ];
 
 const LEVELS = [
@@ -26,7 +34,8 @@ const LEVELS = [
   { xp: 750, title: "Agent Designer" },
   { xp: 1000, title: "Pilot Lead" },
   { xp: 1250, title: "FDE Graduate" },
-  { xp: 2300, title: "FDE Master" },
+  { xp: 2300, title: "Enterprise Architect" },
+  { xp: 3300, title: "FDE Master" },
 ];
 
 function loadState() {

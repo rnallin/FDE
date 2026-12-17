@@ -1,0 +1,11 @@
+order_id,customer,region,product_category,quantity,value_usd,order_date,delivery_date,disruption_flag,notes
+ORD-001,Acme Retail,North America,Electronics,500,25000,2026-10-01,2026-10-08,no,Standard restock order
+ORD-002,Global Food Co,EMEA,Perishables,1200,18000,2026-10-02,2026-10-04,yes,Cold-chain supplier reported equipment failure
+ORD-003,MedSupply Inc,North America,Medical Devices,50,45000,2026-10-01,2026-10-09,no,Hospital system waiting on replacement parts
+ORD-004,BuildRight LLC,APAC,Construction Materials,800,12000,2026-09-28,2026-10-12,no,Seasonal inventory build
+ORD-005,TechForward EU,EMEA,Electronics,300,32000,2026-10-03,2026-10-05,yes,Component shortage announced by vendor
+ORD-006,FreshFarm,APAC,Perishables,2000,22000,2026-10-02,2026-10-03,no,Holiday produce rush
+ORD-007,SafeHome Distributors,North America,Medical Devices,10,8000,2026-10-04,2026-10-15,no,Retail replenishment
+ORD-008,SkyHigh Builders,EMEA,Construction Materials,1500,45000,2026-10-01,2026-10-03,yes,Port strike delaying raw materials
+ORD-009,QuickMart,North America,Electronics,100,15000,2026-10-05,2026-10-18,no,Promotional display units
+ORD-010,OceanCatch,APAC,Perishables,3000,35000,2026-10-03,2026-10-04,yes,Weather warning on shipping lane

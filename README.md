@@ -6,7 +6,7 @@ A hands-on, polyglot learning kit for anyone who wants to think and build like a
 
 ## What's inside
 
-- `playbook/` — ten modules covering the role, the "human API" discovery method, 4-bucket step sorting, agent placement, open vs. closed-source agents, baseline-first pilots, evals, gamification, extra challenges, and market research on becoming an FDE.
+- `playbook/` — twelve modules covering the role, the "human API" discovery method, 4-bucket step sorting, agent placement, open vs. closed-source agents, baseline-first pilots, evals, gamification, extra challenges, market research on becoming an FDE, the evals discipline, and the enterprise tier (identity, PII, durability, chaos, and ROI proof).
 - `shared/cases/` — realistic, synthetic business data used by the playbook and experiments, including a process-mined `quote_process.csv`.
 - `shared/skill_files/` — example agent skill files (`.SKILL.md`) — the cheapest path to agentic workflows at an SMB.
 - `reports/` — `template_audit.md`, the audit-report structure an FDE delivers to a client (and your best portfolio piece).
@@ -31,8 +31,8 @@ Each playbook module includes:
 3. Use the worked examples with data before running the matching experiment.
 4. Extend the experiments: swap the mock LLM for a real model, change the business case CSV, or add a new approval rule.
 5. Track your progress in `playbook/07_gamification.md` or open `dashboard/index.html` in a browser.
-6. Try the extra challenges in `playbook/08_extra_challenges.md` for up to 900 more XP.
-7. When you want the career map — pay benchmarks, what employers screen for, and how to turn this kit into a portfolio — read `playbook/09_market_research.md`.
+6. Try the extra challenges in `playbook/08_extra_challenges.md` for up to 1,650 more XP — Phase 2 enterprise-grades the triage agent (permissions, PII, durable approvals, chaos, ROI attribution).
+7. When you want the career map — pay benchmarks, what employers screen for, and how to turn this kit into a portfolio — read `playbook/09_market_research.md`. For the fifteen enterprise-grade builds that close legacy deals, read `playbook/11_enterprise_tier.md`.
 
 ## Quick start
 

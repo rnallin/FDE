@@ -1,12 +1,359 @@
 @import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource-variable/spline-sans-mono/wght.css";
+
+/*
+ * Forward design tokens. Light values serve the console; the public site
+ * overrides them in `.site`.
+ */
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, Menlo, monospace;
+
+  --color-ink: #14201b;
+  --color-ink-soft: #4a5952;
+  --color-ink-mute: #64726b;
+  --color-mist: #f4f6f2;
+  --color-rule: #dce2d9;
+  --color-accent: #b3351a;
+  --color-accent-deep: #7d1f0d;
+  --color-signal: #ff5a36;
+  --color-code: #0f1915;
+  --color-ground: #ffffff;
+  --color-panel: #ffffff;
+
+  /*
+   * Heat and light: red is where work piles up, gold is where an agent acts,
+   * titanium is plain code, rose is a person. Always paired with a shape.
+   */
+  --color-agent: #ffcb87;
+  --color-plain: #b7b4b8;
+  --color-human: #ff8c9b;
+  --color-heat: #ff4b2b;
+}
+
+/*
+ * The public site runs on a dark ground. Same token names, so the components
+ * do not know about it; the console keeps the light values above.
+ */
+.site {
+  color-scheme: dark;
+  --color-ground: #12080a;
+  --color-panel: #1e0f13;
+  --color-mist: #180b0e;
+  --color-ink: #f6e3d3;
+  --color-ink-soft: #c9aea2;
+  --color-ink-mute: #a0847b;
+  --color-rule: #3b2228;
+  --color-accent: #ffcb87;
+  --color-accent-deep: #ffdfb5;
+  --color-code: #0b0405;
+}
+
+/* Sign-in pages use the console's form components: same look as the site. */
+.site-auth {
+  --color-white: var(--color-panel);
+  --color-neutral-50: var(--color-ground);
+  --color-neutral-200: var(--color-rule);
+  --color-neutral-300: var(--color-ink-mute);
+  --color-neutral-400: var(--color-accent);
+  --color-neutral-500: var(--color-ink-soft);
+  --color-neutral-700: var(--color-ink-soft);
+  --color-neutral-800: var(--color-accent-deep);
+  --color-neutral-900: var(--color-accent);
+  --color-red-600: var(--color-heat);
+  color: var(--color-ink);
+}
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14201b;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  /* Ledger: hairline rows, strong head rule, double rule above totals. */
+  .ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .ledger th {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--color-ink-mute);
+    text-align: left;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    vertical-align: bottom;
+  }
+  .ledger td,
+  .ledger tbody th {
+    padding: 0.875rem 1rem 0.875rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+  .ledger tbody th {
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .ledger .fig {
+    padding-right: 0;
+    padding-left: 1rem;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* Grid children default to min-content width: a long code line would widen the page. */
+  .site-main .grid > * {
+    min-width: 0;
+  }
+  .ledger thead .fig {
+    font-family: var(--font-sans);
+  }
+  .ledger tfoot td,
+  .ledger tfoot th {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-top: 3px double var(--color-ink);
+    border-bottom: 0;
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .ledger tfoot .fig {
+    padding-right: 0;
+    padding-left: 1rem;
+  }
+  /* Short tables stack on phones: each row becomes a block, labelled by data-label. */
+  @media (max-width: 639px) {
+    .ledger-stack,
+    .ledger-stack tbody {
+      display: block;
+    }
+    .ledger-stack thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .ledger-stack tbody {
+      border-top: 1px solid var(--color-ink-mute);
+    }
+    .ledger-stack tr {
+      display: block;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .ledger-stack td,
+    .ledger-stack tbody th {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    .ledger-stack td {
+      margin-top: 0.25rem;
+    }
+    .ledger-stack td.fig {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      padding: 0;
+    }
+    .ledger-stack td[data-label]::before {
+      content: attr(data-label);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      color: var(--color-ink-soft);
+    }
+  }
+
+  /* Long-form text: Academy lessons and report sections. */
+  .prose-fde {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  .prose-fde > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-fde h2 {
+    margin-top: 2.2em;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .prose-fde h3 {
+    margin-top: 1.8em;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .prose-fde ul,
+  .prose-fde ol {
+    padding-left: 1.3em;
+  }
+  .prose-fde ul {
+    list-style: disc;
+  }
+  .prose-fde ol {
+    list-style: decimal;
+  }
+  .prose-fde li + li {
+    margin-top: 0.4em;
+  }
+  .prose-fde li::marker {
+    color: var(--color-accent);
+  }
+  .prose-fde a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-fde code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--color-mist);
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+  }
+  .prose-fde pre {
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--color-code);
+    color: #f0ddd0;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .prose-fde pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+  .prose-fde blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.1em;
+    color: var(--color-ink-soft);
+  }
+  .prose-fde .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* Work moving along a line. Any element with a stroke can carry it. */
+@keyframes site-flow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+@keyframes site-travel {
+  from {
+    --travel: 0%;
+  }
+  to {
+    --travel: 100%;
+  }
+}
+@property --travel {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.flow {
+  stroke-dasharray: 10 110;
+  stroke-linecap: round;
+  animation: site-flow 2.4s linear infinite;
+}
+@keyframes site-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes site-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+.turn {
+  transform-origin: 500px 500px;
+  animation: site-turn 90s linear infinite;
+}
+.turn-fast {
+  animation-duration: 14s;
+}
+.breathe {
+  animation: site-breathe 5s ease-in-out infinite;
+}
+.flow-slow {
+  animation-duration: 4.5s;
+}
+.travel {
+  animation: site-travel 9s linear infinite;
+}
+
+/* Slider: 44px of touch area around a thin track. */
+.site-range {
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.site-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-agent) var(--fill, 50%), var(--color-rule) var(--fill, 50%));
+}
+.site-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--color-agent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-agent) 20%, transparent);
+}
+.site-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-rule);
+}
+.site-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-agent);
+}
+.site-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-agent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

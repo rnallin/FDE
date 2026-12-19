@@ -75,6 +75,39 @@ A process-mined snapshot of a quote-to-cash workflow — the kind of output a pr
 > How many steps are marked for deletion rather than optimization?  
 > Answer: Step 20 (post-mortem status meeting).
 
+## `ap_invoices.csv`
+
+Accounts-payable invoices for a mid-size company (Forward's accounting audit pack). 46 rows; the labels come from how each scenario was generated, not from running the rules. Columns:
+
+| Column | Meaning |
+|--------|---------|
+| `invoice_id`, `vendor_id`, `vendor_name` | Invoice and vendor |
+| `vendor_in_master` | `yes` if the vendor is in the approved vendor master |
+| `po_number`, `po_amount_brl` | Purchase order (empty when there is none) |
+| `invoice_amount_brl`, `issue_date`, `due_date` | Invoice values (ISO-8601 dates) |
+| `expected_decision` | `auto_pay`, `human_review` or `reject` |
+| `expected_rule` | `all_checks_passed`, `no_po`, `amount_mismatch`, `unknown_vendor` or `duplicate` |
+
+Rules, in order: no PO → amount gap above 2% → vendor not in master → same vendor and amount within 30 days (duplicate) → auto pay. Mix: 26 auto pay (including an exactly-2% gap and near-duplicates 40 days apart), 6 without PO, 6 amount mismatches, 4 unknown vendors, 4 duplicates.
+
+### Example query for learning
+
+> What share of invoices could be paid without a human touching them?  
+> Answer: 30 of 46 (26 auto pay + 4 duplicates rejected by rule) — about 65%.
+
+## `sales_calls/`
+
+Three short synthetic sales-call transcripts in Portuguese (two plain text, one WebVTT) plus `labels.json`, the reference labels from the rubric in `plugin/skills/sales-call-audit/references/rubrics.md`: the SPIN type of each rep question, MEDDPICC 0–2 per element, and whether a dated next step was agreed. Names and e-mails are fictitious and exist so tests can check that PII is redacted before any model call.
+
+- `call-01.txt`: discovery with implication and need questions, economic buyer confirmed, dated next step.
+- `call-02.txt`: a pitch-first call, with situation questions only and no next step.
+- `call-03.vtt`: talk share by duration, with a quantified pain and named alternatives.
+
+```bash
+python3 plugin/skills/sales-call-audit/scripts/talk_metrics.py metrics shared/cases/sales_calls/call-03.vtt --rep AE-1
+python3 plugin/skills/sales-call-audit/scripts/talk_metrics.py count shared/cases/sales_calls/labels.json
+```
+
 ## How to extend these cases
 
 1. Open the CSV in a spreadsheet or with Python/pandas.

@@ -6,6 +6,32 @@ export interface Actor {
   type: ActorType;
   orgId: string;
   role: Role;
+  /** Only for API keys: what the key may do on top of its role. */
+  scopes?: ApiScope[];
+}
+
+/**
+ * API key scopes (least privilege for the plugin and integrations):
+ * - read: query reports, graph, opportunities, benchmarks;
+ * - run:audit: start audit runs;
+ * - score:calls: upload and score sales-call transcripts.
+ * Approval decisions are never a scope: only a human user decides.
+ */
+export const API_SCOPES = ["read", "run:audit", "score:calls"] as const;
+export type ApiScope = (typeof API_SCOPES)[number];
+
+export function assertScope(actor: Actor, scope: ApiScope): void {
+  if (actor.type !== "api_key") return;
+  if (!actor.scopes?.includes(scope)) {
+    throw new ForbiddenError(`API key lacks scope '${scope}'`);
+  }
+}
+
+/** Approval decisions are human-only (AGENTS.md rule 1). */
+export function assertHuman(actor: Actor): void {
+  if (actor.type !== "user") {
+    throw new ForbiddenError("approval decisions require a human user");
+  }
 }
 
 export type Permission =

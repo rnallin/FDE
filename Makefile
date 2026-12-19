@@ -1,4 +1,4 @@
-.PHONY: setup test lint diagrams clean
+.PHONY: setup test lint diagrams research research-test clean
 
 PYTHON_DIR := experiments/python/supply_chain_automation
 MINING_DIR := experiments/python/process_mining
@@ -26,6 +26,15 @@ lint:
 
 diagrams:
 	python3 scripts/export_mermaid.py
+
+# State of Work: downloads public data once (~1.3 GB, cached), then rebuilds research/out/
+research:
+	cd research && uv run sow build contabilidade
+
+research-test:
+	cd research && uv run pytest
+	cd research && uv run ruff check .
+	cd research && uv run ruff format --check .
 
 clean:
 	rm -rf $(PYTHON_DIR)/.venv $(MINING_DIR)/.venv $(TS_DIR)/node_modules

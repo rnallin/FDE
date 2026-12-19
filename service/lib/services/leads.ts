@@ -1,7 +1,7 @@
-import crypto from "node:crypto";
 import { z } from "zod";
 import { getDb } from "@/lib/db/client";
 import { leads } from "@/lib/db/schema";
+import { keyedHash } from "@/lib/governance/crypto";
 
 export const leadSchema = z.object({
   name: z.string().min(2).max(120),
@@ -42,7 +42,7 @@ export async function createLead(raw: unknown, ip: string) {
   const { website, ...data } = parsed.data;
   if (website) return { ok: false as const, error: "invalid" }; // honeypot tripped
   const { db } = await getDb();
-  const ipHash = crypto.createHash("sha256").update(ip).digest("hex");
+  const ipHash = keyedHash("lead-ip", ip);
   await db.insert(leads).values({
     ...data,
     source: "agendar",

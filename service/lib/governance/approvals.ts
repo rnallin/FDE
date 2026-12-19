@@ -1,7 +1,7 @@
 import { and, eq, lt } from "drizzle-orm";
 import type { Db } from "@/lib/db/client";
 import { approvals } from "@/lib/db/schema";
-import { assertCan, scoped, type Actor } from "./rbac";
+import { assertCan, assertHuman, scoped, type Actor } from "./rbac";
 import { audit } from "./audit";
 
 export type Approval = typeof approvals.$inferSelect;
@@ -63,8 +63,10 @@ export async function decide(
   decision: Decision,
   now: Date = new Date(),
 ): Promise<Approval> {
-  const row = await getForActor(db, actor, id);
+  // before any read: an agent or API key learns nothing, not even if the id exists
+  assertHuman(actor);
   assertCan(actor, "approvals:decide");
+  const row = await getForActor(db, actor, id);
   if (row.status !== "pending") return row;
 
   if (row.expiresAt.getTime() < now.getTime()) {

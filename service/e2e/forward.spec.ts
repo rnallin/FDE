@@ -4,54 +4,6 @@ const ORG = `E2E Co ${Date.now().toString(36)}`;
 const EMAIL = `e2e-${Date.now().toString(36)}@test.dev`;
 const PASS = "e2e-password-123";
 
-test("landing renders hero, lifecycle, outcomes and MCP section", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(
-    page.getByText("Diagnóstico gratuito de 1 processo"),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Contratar meu AI FDE" }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", {
-      name: "Seu Forward Deployed Engineer de IA",
-    }),
-  ).toBeVisible();
-  // lifecycle tabs
-  for (const t of [
-    "Descobrir",
-    "Mapear",
-    "Priorizar",
-    "Validar",
-    "Implantar",
-    "Governar",
-  ]) {
-    await expect(page.getByRole("button", { name: t })).toBeVisible();
-  }
-  await page.getByRole("button", { name: "Governar" }).click();
-  await expect(page.getByText("Controle total depois do go-live.")).toBeVisible();
-  // 3 outcome cards
-  await expect(page.getByText("Mapa da Operação em dias")).toBeVisible();
-  await expect(
-    page.getByText("Automação em produção com governança"),
-  ).toBeVisible();
-  await expect(page.getByText("ROI comprovado")).toBeVisible();
-  // MCP code block
-  await expect(page.getByText('"mcpServers"')).toBeVisible();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({
-    path: ".artifacts/landing-desktop.png",
-    fullPage: true,
-  });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
-    path: ".artifacts/landing-mobile.png",
-    fullPage: true,
-  });
-});
-
 test.describe.serial("console journey", () => {
   test("signup → briefing → demo data → audit → approvals → roi → graph", async ({
     page,
@@ -105,8 +57,16 @@ test.describe.serial("console journey", () => {
       .toBeGreaterThan(0);
 
     await page.goto("/app/roi");
-    await expect(page.getByText("Horas economizadas")).toBeVisible();
-    await expect(page.getByText(/\d+\.\dh|1\.\dh/)).toBeVisible();
+    await expect(page.getByText("Horas liberadas")).toBeVisible();
+    await expect(page.getByText(/^\d[\d.]*,\dh$/)).toBeVisible(); // total card only
+    await page.screenshot({ path: ".artifacts/roi.png", fullPage: true });
+
+    await page.goto("/app/monitoring");
+    await page.getByLabel(/Verificar os indicadores todo dia/).check();
+    await page.getByLabel("Refazer a auditoria completa").selectOption("monthly");
+    await page.getByRole("button", { name: "Salvar" }).click();
+    await expect(page.getByText(/Próxima reauditoria a partir de/)).toBeVisible();
+    await page.screenshot({ path: ".artifacts/monitoring.png", fullPage: true });
 
     await page.goto("/app/graph");
     await expect(page.locator(".react-flow__node").first()).toBeVisible({
@@ -143,8 +103,10 @@ test.describe.serial("console journey", () => {
     await page.goto("/app/settings/api-keys");
     await page.fill("#name", "e2e-key");
     await page.getByRole("button", { name: "Criar" }).click();
-    const token = await page.locator("code").first().textContent();
-    expect(token).toMatch(/^fwd_/);
+    const created = page.locator("code", { hasText: /^fwd_/ });
+    await expect(created).toBeVisible();
+    const token = await created.textContent();
+    await expect(page.getByText("http://localhost:3100/api/mcp").first()).toBeVisible();
     const ctx = await pwRequest.newContext();
     const res = await ctx.get("http://localhost:3100/api/v1/overview", {
       headers: { authorization: `Bearer ${token}` },

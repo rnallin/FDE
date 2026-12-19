@@ -13,9 +13,16 @@ interface Key {
   name: string;
   prefix: string;
   role: string;
+  scopes?: string[];
+  expiresAt?: Date | null;
   revokedAt: Date | null;
   lastUsedAt: Date | null;
 }
+
+const OPTIONAL_SCOPES = [
+  { value: "run:audit", label: "Iniciar auditorias" },
+  { value: "score:calls", label: "Auditar calls de vendas" },
+] as const;
 
 export function KeyRow({ k, canManage }: { k: Key; canManage: boolean }) {
   const [loading, setLoading] = useState(false);
@@ -26,6 +33,8 @@ export function KeyRow({ k, canManage }: { k: Key; canManage: boolean }) {
         <p className="text-sm font-medium">{k.name}</p>
         <p className="font-mono text-xs text-neutral-500">
           {k.prefix}… · papel {k.role}
+          {k.scopes && ` · escopos ${k.scopes.join(", ")}`}
+          {k.expiresAt && ` · expira ${k.expiresAt.toLocaleDateString("pt-BR")}`}
           {k.lastUsedAt &&
             ` · usado ${k.lastUsedAt.toLocaleString("pt-BR")}`}
         </p>
@@ -67,13 +76,19 @@ export function CreateKeyForm() {
   return (
     <div className="space-y-4">
       <form
-        className="flex max-w-md items-end gap-3"
+        className="flex max-w-xl flex-wrap items-end gap-3"
         onSubmit={async (e) => {
           e.preventDefault();
           setLoading(true);
           const fd = new FormData(e.currentTarget);
           try {
-            const res = await createApiKeyAction(String(fd.get("name")));
+            const scopes = ["read", ...fd.getAll("scopes").map(String)] as Array<
+              "read" | "run:audit" | "score:calls"
+            >;
+            const res = await createApiKeyAction(String(fd.get("name")), {
+              scopes,
+              expiresInDays: Number(fd.get("expiresInDays")),
+            });
             setToken(res.token);
             toast.success("Chave criada — copie agora, ela não aparece de novo");
             e.currentTarget.reset();
@@ -88,7 +103,31 @@ export function CreateKeyForm() {
           <Label htmlFor="name">Nome</Label>
           <Input id="name" name="name" required placeholder="Claude Desktop" />
         </div>
+        <div className="space-y-1">
+          <Label htmlFor="expiresInDays">Validade</Label>
+          <select
+            id="expiresInDays"
+            name="expiresInDays"
+            defaultValue="90"
+            className="h-9 rounded-md border border-neutral-300 bg-white px-2 text-sm"
+          >
+            <option value="30">30 dias</option>
+            <option value="90">90 dias</option>
+            <option value="365">1 ano</option>
+          </select>
+        </div>
         <Button disabled={loading}>Criar</Button>
+        <fieldset className="w-full space-y-1 text-sm">
+          <legend className="text-xs text-neutral-500">
+            Escopos: leitura sempre; marque só o que a integração precisa
+          </legend>
+          {OPTIONAL_SCOPES.map((s) => (
+            <label key={s.value} className="mr-4 inline-flex items-center gap-2">
+              <input type="checkbox" name="scopes" value={s.value} />
+              {s.label}
+            </label>
+          ))}
+        </fieldset>
       </form>
       {token && (
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-4">

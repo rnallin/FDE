@@ -3,10 +3,12 @@ import type { Actor, Permission } from "@/lib/governance/rbac";
 import type { ModelPort } from "@/lib/agent/model";
 import type { Connector, ConnectorSnapshot } from "@/lib/connectors/types";
 import type { RoiSummary } from "@/lib/roi/metrics";
+import type { ByScenario } from "@/lib/roi/scenarios";
 
 export type NodeId =
   | "discover"
   | "map"
+  | "diagnose"
   | "prioritize"
   | "approve_plan"
   | "design"
@@ -27,6 +29,11 @@ export interface RunState {
     suspectedBottlenecks: string[];
   };
   graphStats?: Record<string, ProcessStats>;
+  diagnosis?: {
+    reportId: string;
+    totalBottleneckCostBrl: ByScenario<number>;
+    topProcessKeys: string[];
+  };
   opportunityIds?: string[];
   selectedOpportunityId?: string;
   evalSetId?: string;

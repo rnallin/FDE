@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t">Prazo médio de pagamento (PMP)</title>
+<desc id="d">Companhias abertas não financeiras, 2010–2025, em dias. Mediana (P50) e faixa entre P25 e P75 por ano, 2010–2025.</desc>
+<rect width="720" height="380" fill="#ffffff"/>
+<text x="64" y="28" font-size="16" font-weight="600" fill="#191919">Prazo médio de pagamento (PMP)</text>
+<text x="64" y="48" font-size="12" fill="#666666">Companhias abertas não financeiras, 2010–2025, em dias</text>
+<line x1="64" x2="600" y1="316.0" y2="316.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="320.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="600" y1="267.2" y2="267.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="271.2" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="64" x2="600" y1="218.4" y2="218.4" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="222.4" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="64" x2="600" y1="169.6" y2="169.6" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="173.6" font-size="11" fill="#666666" text-anchor="end">60</text>
+<line x1="64" x2="600" y1="120.8" y2="120.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="124.8" font-size="11" fill="#666666" text-anchor="end">80</text>
+<line x1="64" x2="600" y1="72.0" y2="72.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="76.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<text x="56" y="60" font-size="11" fill="#666666" text-anchor="end">dias</text>
+<text x="64.0" y="334" font-size="11" fill="#666666" text-anchor="middle">2010</text>
+<text x="242.7" y="334" font-size="11" fill="#666666" text-anchor="middle">2015</text>
+<text x="421.3" y="334" font-size="11" fill="#666666" text-anchor="middle">2020</text>
+<text x="600.0" y="334" font-size="11" fill="#666666" text-anchor="middle">2025</text>
+<path d="M64.0,158.0 L99.7,145.7 L135.5,145.7 L171.2,143.7 L206.9,128.7 L242.7,135.1 L278.4,146.8 L314.1,131.6 L349.9,130.6 L385.6,137.3 L421.3,88.3 L457.1,100.4 L492.8,118.5 L528.5,121.6 L564.3,116.8 L600.0,126.9 L600.0,240.8 L564.3,245.2 L528.5,240.3 L492.8,239.5 L457.1,238.7 L421.3,240.3 L385.6,254.9 L349.9,247.2 L314.1,248.4 L278.4,244.6 L242.7,254.1 L206.9,260.3 L171.2,258.2 L135.5,256.3 L99.7,258.3 L64.0,260.3 Z" fill="#cce3fd" stroke="none"/>
+<path d="M64.0,158.0 L99.7,145.7 L135.5,145.7 L171.2,143.7 L206.9,128.7 L242.7,135.1 L278.4,146.8 L314.1,131.6 L349.9,130.6 L385.6,137.3 L421.3,88.3 L457.1,100.4 L492.8,118.5 L528.5,121.6 L564.3,116.8 L600.0,126.9" fill="none" stroke="#84b9f3" stroke-width="1"/>
+<path d="M64.0,260.3 L99.7,258.3 L135.5,256.3 L171.2,258.2 L206.9,260.3 L242.7,254.1 L278.4,244.6 L314.1,248.4 L349.9,247.2 L385.6,254.9 L421.3,240.3 L457.1,238.7 L492.8,239.5 L528.5,240.3 L564.3,245.2 L600.0,240.8" fill="none" stroke="#84b9f3" stroke-width="1"/>
+<path d="M64.0,215.4 L99.7,212.7 L135.5,205.0 L171.2,214.1 L206.9,205.4 L242.7,206.4 L278.4,212.6 L314.1,197.1 L349.9,207.6 L385.6,203.5 L421.3,180.4 L457.1,188.3 L492.8,198.0 L528.5,193.3 L564.3,194.3 L600.0,195.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="600.0" cy="195.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="610.0" y="130.9" font-size="11" fill="#191919">P75</text>
+<text x="610.0" y="199.5" font-size="11" fill="#191919" font-weight="600">Mediana 49,4</text>
+<text x="610.0" y="244.8" font-size="11" fill="#191919">P25</text>
+<rect x="46.1" y="72" width="35.7" height="244" fill="transparent"><title>2010: P25 22,8 · P50 41,2 · P75 64,8 dias (n = 391)</title></rect>
+<rect x="81.9" y="72" width="35.7" height="244" fill="transparent"><title>2011: P25 23,7 · P50 42,3 · P75 69,8 dias (n = 397)</title></rect>
+<rect x="117.6" y="72" width="35.7" height="244" fill="transparent"><title>2012: P25 24,5 · P50 45,5 · P75 69,8 dias (n = 387)</title></rect>
+<rect x="153.3" y="72" width="35.7" height="244" fill="transparent"><title>2013: P25 23,7 · P50 41,7 · P75 70,6 dias (n = 397)</title></rect>
+<rect x="189.1" y="72" width="35.7" height="244" fill="transparent"><title>2014: P25 22,8 · P50 45,3 · P75 76,8 dias (n = 396)</title></rect>
+<rect x="224.8" y="72" width="35.7" height="244" fill="transparent"><title>2015: P25 25,4 · P50 44,9 · P75 74,1 dias (n = 395)</title></rect>
+<rect x="260.5" y="72" width="35.7" height="244" fill="transparent"><title>2016: P25 29,3 · P50 42,4 · P75 69,3 dias (n = 391)</title></rect>
+<rect x="296.3" y="72" width="35.7" height="244" fill="transparent"><title>2017: P25 27,7 · P50 48,7 · P75 75,6 dias (n = 396)</title></rect>
+<rect x="332.0" y="72" width="35.7" height="244" fill="transparent"><title>2018: P25 28,2 · P50 44,4 · P75 76,0 dias (n = 406)</title></rect>
+<rect x="367.7" y="72" width="35.7" height="244" fill="transparent"><title>2019: P25 25,0 · P50 46,1 · P75 73,3 dias (n = 455)</title></rect>
+<rect x="403.5" y="72" width="35.7" height="244" fill="transparent"><title>2020: P25 31,0 · P50 55,6 · P75 93,3 dias (n = 516)</title></rect>
+<rect x="439.2" y="72" width="35.7" height="244" fill="transparent"><title>2021: P25 31,7 · P50 52,3 · P75 88,4 dias (n = 536)</title></rect>
+<rect x="474.9" y="72" width="35.7" height="244" fill="transparent"><title>2022: P25 31,4 · P50 48,4 · P75 81,0 dias (n = 560)</title></rect>
+<rect x="510.7" y="72" width="35.7" height="244" fill="transparent"><title>2023: P25 31,0 · P50 50,3 · P75 79,7 dias (n = 575)</title></rect>
+<rect x="546.4" y="72" width="35.7" height="244" fill="transparent"><title>2024: P25 29,0 · P50 49,9 · P75 81,6 dias (n = 563)</title></rect>
+<rect x="582.1" y="72" width="35.7" height="244" fill="transparent"><title>2025: P25 30,8 · P50 49,4 · P75 77,5 dias (n = 534)</title></rect>
+<text x="64" y="364" font-size="10" fill="#666666">Fonte: CVM (DFP/ITR, ODbL), cálculo Forward State of Work · n por ano: 387–575 companhias</text>
+</svg>

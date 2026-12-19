@@ -16,7 +16,7 @@ export const map: GraphNode = {
     const loops = Object.values(stats).reduce((s, p) => s + p.loopEdges, 0);
     const summary = `${count} processos mapeados no Operating Graph (${loops} loops de retrabalho).`;
     return {
-      next: "prioritize",
+      next: "diagnose",
       state: {
         ...state,
         graphStats: stats,

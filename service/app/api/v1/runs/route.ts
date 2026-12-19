@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { handle } from "@/lib/api";
+import { handle, readJson } from "@/lib/api";
 import { startAudit, listRuns } from "@/lib/services/runs";
 
 export const maxDuration = 300;
@@ -11,9 +11,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const body = bodySchema.parse(await req.json().catch(() => ({})));
   return handle(req, async (actor) => {
+    const body = bodySchema.parse(await readJson(req));
     const run = await startAudit(actor, body.briefingId);
     return { id: run.id, status: run.status, currentNode: run.currentNode };
-  });
+  }, "run:audit");
 }

@@ -1,0 +1,20 @@
+[
+  {"text": "A Companhia apresentou prejuízos recorrentes e capital circulante líquido negativo, o que levanta dúvida sobre a capacidade de continuar operando.", "labels": ["continuidade_operacional"]},
+  {"text": "Em 10 de março foi deferido o pedido de recuperação judicial da controlada.", "labels": ["recuperacao_judicial"]},
+  {"text": "A Companhia possui saldo relevante de ICMS a recuperar cuja realização depende de regimes especiais.", "labels": ["tributos"]},
+  {"text": "A nota 18 descreve processos judiciais cujo desfecho não pode ser determinado neste momento.", "labels": ["contingencias_litigios"]},
+  {"text": "Parte substancial das compras é feita com partes relacionadas, em condições definidas entre elas.", "labels": ["partes_relacionadas"]},
+  {"text": "Seguem em curso investigações conduzidas pelo Ministério Público Federal sobre ex-administradores.", "labels": ["investigacoes_compliance"]},
+  {"text": "Os valores correspondentes foram ajustados e estão sendo reapresentados como previsto no CPC 23.", "labels": ["reapresentacao_erros"]},
+  {"text": "As práticas adotadas nas demonstrações individuais diferem das IFRS quanto à avaliação de controladas pelo método de equivalência patrimonial.", "labels": ["pratica_contabil_ifrs"]},
+  {"text": "O contrato de concessão vence em 2027 e o poder concedente ainda não se manifestou sobre a prorrogação.", "labels": ["regulatorio_concessao"]},
+  {"text": "A administração não efetuou o teste de valor recuperável do ágio.", "labels": ["ativos_valor_recuperavel"]},
+  {"text": "Não foi constituída perda estimada para contas a receber vencidas há mais de um ano.", "labels": ["recebiveis_estoques"]},
+  {"text": "Não obtivemos evidência de auditoria apropriada e suficiente sobre o saldo de adiantamentos.", "labels": ["limitacao_escopo"]},
+  {"text": "A nota 1 trata dos efeitos da covid-19 sobre as operações.", "labels": ["pandemia"]},
+  {"text": "Houve venda de participação societária após o encerramento do exercício.", "labels": ["outros"]},
+  {"text": "A controlada em recuperação judicial possui autos de infração de ICMS em discussão em processos administrativos.", "labels": ["recuperacao_judicial", "tributos", "contingencias_litigios"]},
+  {"text": "Não obtivemos respostas de circularização e não acompanhamos a contagem física dos estoques.", "labels": ["limitacao_escopo", "recebiveis_estoques"]},
+  {"text": "A liquidação das obrigações depende do aporte dos acionistas controladores nos próximos doze meses.", "labels": ["continuidade_operacional"]},
+  {"text": "O acordo de leniência firmado com a CGU prevê pagamentos até 2030.", "labels": ["investigacoes_compliance"]}
+]

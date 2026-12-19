@@ -17,15 +17,15 @@ import {
   orgLearnings,
 } from "@/lib/db/schema";
 import type { Actor } from "@/lib/governance/rbac";
-import { assertCan } from "@/lib/governance/rbac";
+import { assertCan, ForbiddenError } from "@/lib/governance/rbac";
 import { decide, type Decision } from "@/lib/governance/approvals";
 import { startRun, runUntilPause, resumeRun } from "@/lib/harness/runner";
-import { buildContext } from "@/lib/harness/context";
+import { buildContext, orgModel } from "@/lib/harness/context";
 import type { RunState } from "@/lib/harness/types";
 import { summarizeRoi } from "@/lib/roi/metrics";
-import { getModel } from "@/lib/agent/model";
 import { audit } from "@/lib/governance/audit";
 import { AUDIT_SYSTEM } from "@/lib/agent/prompts";
+import { brl, num } from "@/lib/format";
 
 async function db(): Promise<Db> {
   return (await getDb()).db;
@@ -118,7 +118,15 @@ export async function startAudit(actor: Actor, briefingId?: string) {
   assertCan(actor, "runs:create");
   const d = await db();
   let bid = briefingId;
-  if (!bid) {
+  if (bid) {
+    // a briefing id from the caller must belong to the caller's org (rule 4)
+    const [own] = await d
+      .select({ id: briefings.id })
+      .from(briefings)
+      .where(and(eq(briefings.id, bid), eq(briefings.orgId, actor.orgId)))
+      .limit(1);
+    if (!own) throw new ForbiddenError("briefing not found in this organization");
+  } else {
     const [b] = await d
       .select()
       .from(briefings)
@@ -179,7 +187,9 @@ export async function decideApproval(
 ) {
   const d = await db();
   const result = await decide(d, actor, id, decision);
-  if (result.runId && result.status === "approved") {
+  // Rejections and late (expired) decisions also move the run on: it closes or
+  // goes to "improve" instead of staying parked in awaiting_approval.
+  if (result.runId && result.status !== "pending") {
     const ctx = await buildContext(actor);
     await resumeRun(ctx, result.runId);
   }
@@ -269,7 +279,8 @@ export async function askFde(actor: Actor, question: string) {
     lastRunLog: (ov.latestRun?.state as RunState | null)?.log ?? [],
   };
   const q = question.toLowerCase();
-  const { object } = await getModel().generateObject({
+  const model = await orgModel(d, actor.orgId);
+  const { object } = await model.generateObject({
     task: "reason",
     schema: askSchema,
     system: `${AUDIT_SYSTEM}\nResponda sempre em português (pt-BR), com números reais do contexto.`,
@@ -297,8 +308,8 @@ export async function askFde(actor: Actor, question: string) {
       }
       if (q.includes("roi") || q.includes("economia")) {
         return {
-          answer: `Até agora: ${ov.roi.itemsProcessed} itens processados, ${ov.roi.hoursSaved.toFixed(1)}h economizadas (≈R$${ov.roi.valueBrl.toFixed(0)} no período).`,
-          highlights: [`R$${ov.roi.valueBrl.toFixed(0)} em valor estimado`],
+          answer: `No teste com o histórico da empresa, ${ov.roi.itemsProcessed} itens foram resolvidos sem pessoa e ${num(ov.roi.hoursSaved)} h foram liberadas (≈${brl(ov.roi.valueBrl)} de capacidade, que só vira caixa se for realocada).`,
+          highlights: [`${brl(ov.roi.valueBrl)} em capacidade liberada`],
           suggestedActions: [{ label: "Ver ROI", href: "/app/roi" }],
         };
       }

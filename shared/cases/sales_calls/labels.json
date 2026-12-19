@@ -1,0 +1,76 @@
+{
+  "_doc": "Rótulos de referência (rubrica em plugin/skills/sales-call-audit/references/rubrics.md). Dados sintéticos; nomes e e-mails são fictícios.",
+  "calls": [
+    {
+      "call_id": "call-01",
+      "file": "call-01.txt",
+      "rep": "AE-1",
+      "outcome": "open",
+      "spin": {
+        "q1": "S",
+        "q2": "S",
+        "q3": "P",
+        "q4": "I",
+        "q5": "N",
+        "q6": "outro"
+      },
+      "meddpicc": {
+        "metrics": 2,
+        "economic_buyer": 2,
+        "decision_criteria": 0,
+        "decision_process": 1,
+        "paper_process": 0,
+        "identify_pain": 2,
+        "champion": 1,
+        "competition": 0
+      },
+      "next_step_dated": true
+    },
+    {
+      "call_id": "call-02",
+      "file": "call-02.txt",
+      "rep": "AE-2",
+      "outcome": "open",
+      "spin": {
+        "q1": "outro",
+        "q2": "S",
+        "q3": "S",
+        "q4": "outro"
+      },
+      "meddpicc": {
+        "metrics": 0,
+        "economic_buyer": 0,
+        "decision_criteria": 0,
+        "decision_process": 1,
+        "paper_process": 0,
+        "identify_pain": 0,
+        "champion": 0,
+        "competition": 0
+      },
+      "next_step_dated": false
+    },
+    {
+      "call_id": "call-03",
+      "file": "call-03.vtt",
+      "rep": "AE-1",
+      "outcome": "open",
+      "spin": {
+        "q1": "S",
+        "q2": "I",
+        "q3": "I",
+        "q4": "S"
+      },
+      "meddpicc": {
+        "metrics": 2,
+        "economic_buyer": 0,
+        "decision_criteria": 0,
+        "decision_process": 1,
+        "paper_process": 1,
+        "identify_pain": 2,
+        "champion": 0,
+        "competition": 1
+      },
+      "next_step_dated": false
+    }
+  ]
+}

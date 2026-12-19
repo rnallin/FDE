@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T20:14:07.335Z",
+  "generatedAt": "2026-12-19T21:26:17.602Z",
   "runStatus": "done",
   "briefing": {
     "companyName": "Acme Distribuidora",
@@ -7,7 +7,7 @@
     "headcount": 120
   },
   "discovery": {
-    "summary": "Operação mapeada: 10 sistemas, 3 processos, 3 bases de dados.",
+    "summary": "Operação mapeada: 11 sistemas, 4 processos, 4 bases de dados.",
     "keySystems": [
       "Salesforce",
       "Pricing tool",
@@ -16,7 +16,8 @@
       "DocuSign"
     ],
     "suspectedBottlenecks": [
-      "Quote to Cash tem retrabalho (loops entre etapas)"
+      "Quote to Cash tem retrabalho (loops entre etapas)",
+      "Contas a Pagar — triagem de faturas tem retrabalho (loops entre etapas)"
     ]
   },
   "graphStats": {
@@ -81,14 +82,34 @@
       "automatableSteps": 4,
       "deleteCandidates": 0,
       "straightThroughRate": 80
+    },
+    "ap_invoice_triage": {
+      "loopEdges": 1,
+      "humanSteps": 2,
+      "totalSteps": 8,
+      "loopTargets": 1,
+      "totalMinutes": 38,
+      "stepsByBucket": {
+        "human": 2,
+        "delete": 1,
+        "plain_code": 5
+      },
+      "minutesByBucket": {
+        "human": 18,
+        "delete": 5,
+        "plain_code": 15
+      },
+      "automatableSteps": 6,
+      "deleteCandidates": 1,
+      "straightThroughRate": 75
     }
   },
   "graph": {
     "nodes": [
       {
-        "id": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "id": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "salesforce",
         "label": "Salesforce",
@@ -97,9 +118,9 @@
         }
       },
       {
-        "id": "5225dc5b-1cdc-418c-800b-0bf198b1d6d2",
+        "id": "62078613-1113-4a72-a818-6219355dd62e",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "pricing_tool",
         "label": "Pricing tool",
@@ -108,9 +129,9 @@
         }
       },
       {
-        "id": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "id": "a7648c86-1903-4a2d-8b93-0c076716b4e5",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "contract_system",
         "label": "Contract system",
@@ -119,9 +140,9 @@
         }
       },
       {
-        "id": "b447b745-db71-4915-8002-c2c416b192da",
+        "id": "db16983c-df21-4abe-ac22-071f511b4136",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "email",
         "label": "Email",
@@ -130,9 +151,9 @@
         }
       },
       {
-        "id": "3a91e012-46da-49b7-8602-638e34b106bb",
+        "id": "35ff3871-1816-431d-8f96-daa9a0797827",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "docusign",
         "label": "DocuSign",
@@ -141,9 +162,9 @@
         }
       },
       {
-        "id": "349678c9-5e83-4137-a1fe-9c26d6259d6a",
+        "id": "670194f4-d2eb-4c30-8020-82450cef2632",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "provisioning",
         "label": "Provisioning",
@@ -152,9 +173,9 @@
         }
       },
       {
-        "id": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "id": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "erp",
         "label": "ERP",
@@ -163,9 +184,9 @@
         }
       },
       {
-        "id": "9459b017-6169-456e-817c-e85f0b23a3ae",
+        "id": "bc15bb46-b1b1-4970-9de4-078f8658f659",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "slack",
         "label": "Slack",
@@ -174,9 +195,9 @@
         }
       },
       {
-        "id": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "id": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "helpdesk",
         "label": "Helpdesk",
@@ -185,9 +206,9 @@
         }
       },
       {
-        "id": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "id": "195c9ed7-c041-4073-90c7-fa2a8c3aec1c",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "system",
         "key": "tms",
         "label": "TMS",
@@ -196,108 +217,162 @@
         }
       },
       {
-        "id": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "id": "365e3c39-e83e-4634-948d-54f8b36538d4",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "system",
+        "key": "papel",
+        "label": "Papel",
+        "props": {
+          "kind": "saas"
+        }
+      },
+      {
+        "id": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "sales_rep",
         "label": "Sales rep",
         "props": {}
       },
       {
-        "id": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "id": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "system",
         "label": "System",
         "props": {}
       },
       {
-        "id": "14f0707e-9f70-480b-9236-8e2e504f5306",
+        "id": "a83321ce-6c9e-4e5b-a0f1-f83f2117329f",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "deal_desk",
         "label": "Deal desk",
         "props": {}
       },
       {
-        "id": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "id": "aba1955d-ee9b-4e8b-9e22-8f1a3d07d043",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "sales_manager",
         "label": "Sales manager",
         "props": {}
       },
       {
-        "id": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "id": "f1136849-d78c-400b-b135-4a0a48e7b970",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "legal",
         "label": "Legal",
         "props": {}
       },
       {
-        "id": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "id": "24e980e8-5fe1-4d01-89ea-ccd42a5db8e4",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "customer",
         "label": "Customer",
         "props": {}
       },
       {
-        "id": "0609e603-aed1-4b36-88ee-3c1f1d4f1d9b",
+        "id": "f307e631-7455-4883-88a5-ac775d89fb59",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "ops",
         "label": "Ops",
         "props": {}
       },
       {
-        "id": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "id": "ad6bf21c-1999-4245-aa1c-62174203f841",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "finance",
         "label": "Finance",
         "props": {}
       },
       {
-        "id": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "id": "8ccc0021-5ebb-4183-9fc8-e96bbeefe078",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "support_agent",
         "label": "Support agent",
         "props": {}
       },
       {
-        "id": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "id": "4ea11f93-db26-4a50-8bcf-8dee7b9524ac",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "ops_analyst",
         "label": "Ops analyst",
         "props": {}
       },
       {
-        "id": "3e3188b2-344c-4878-bdd5-7e73b6b06492",
+        "id": "a0feeb6a-5fbb-483e-9977-258c4434305f",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "role",
         "key": "account_manager",
         "label": "Account manager",
         "props": {}
       },
       {
-        "id": "5e452d40-07b1-4ea0-b8d4-bab5fe07805e",
+        "id": "8e274485-de8e-45bb-914e-2796c21bde48",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "role",
+        "key": "analista_de_contas_a_pagar",
+        "label": "Analista de contas a pagar",
+        "props": {}
+      },
+      {
+        "id": "0a9329d9-eb59-49b7-bab4-f312de9b8e9e",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "role",
+        "key": "gerente_financeiro",
+        "label": "Gerente financeiro",
+        "props": {}
+      },
+      {
+        "id": "e825643c-fe2a-4697-b026-267e01b3715e",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "data_asset",
+        "key": "ap_invoices",
+        "label": "Faturas de contas a pagar (rotuladas)",
+        "props": {
+          "system": "ERP",
+          "columns": [
+            "invoice_id",
+            "vendor_id",
+            "vendor_name",
+            "vendor_in_master",
+            "po_number",
+            "po_amount_brl",
+            "invoice_amount_brl",
+            "issue_date",
+            "due_date",
+            "expected_decision",
+            "expected_rule"
+          ],
+          "rowCount": 46
+        }
+      },
+      {
+        "id": "b64ccc06-6f3c-4aee-bb28-d29c6b3f065d",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "data_asset",
         "key": "tickets",
         "label": "Support tickets (labeled)",
@@ -315,9 +390,9 @@
         }
       },
       {
-        "id": "b81c39e2-4428-4247-8fae-2f855b7674dd",
+        "id": "0843a43c-d569-4dec-85c2-9205aa049634",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "data_asset",
         "key": "orders",
         "label": "Orders",
@@ -339,9 +414,9 @@
         }
       },
       {
-        "id": "a0cfcb68-cba3-4519-b6f8-8a5fc8d36ba7",
+        "id": "f99d86c4-4ea3-4d69-95e3-75074a3ca339",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "data_asset",
         "key": "quote_process",
         "label": "Quote process steps",
@@ -360,9 +435,9 @@
         }
       },
       {
-        "id": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "id": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "process",
         "key": "quote_to_cash",
         "label": "Quote to Cash",
@@ -393,9 +468,9 @@
         }
       },
       {
-        "id": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "id": "5ce0524e-29c1-40e7-8169-56e11cad688f",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:1",
         "label": "Build quote",
@@ -407,9 +482,9 @@
         }
       },
       {
-        "id": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "id": "0244833c-38ca-428f-a450-913efd81847c",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:2",
         "label": "Submit quote",
@@ -421,9 +496,9 @@
         }
       },
       {
-        "id": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "id": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:3",
         "label": "Route to deal desk",
@@ -435,9 +510,9 @@
         }
       },
       {
-        "id": "14283a09-52c7-471d-be13-da505891fe89",
+        "id": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:4",
         "label": "Pricing exception check",
@@ -449,9 +524,9 @@
         }
       },
       {
-        "id": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "id": "033d7d33-6685-44ad-a63f-034a341d4c86",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:5",
         "label": "Discount approval",
@@ -463,9 +538,9 @@
         }
       },
       {
-        "id": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "id": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:6",
         "label": "Legal clause check",
@@ -477,9 +552,9 @@
         }
       },
       {
-        "id": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "id": "41af6094-2821-4ec7-99c4-efad6adc9cad",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:7",
         "label": "Legal redline",
@@ -491,9 +566,9 @@
         }
       },
       {
-        "id": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "id": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:8",
         "label": "Send quote to customer",
@@ -505,9 +580,9 @@
         }
       },
       {
-        "id": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "id": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:9",
         "label": "Track customer response",
@@ -519,9 +594,9 @@
         }
       },
       {
-        "id": "04435db3-759d-41ef-b718-f6582ab08797",
+        "id": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:10",
         "label": "Negotiate terms",
@@ -533,9 +608,9 @@
         }
       },
       {
-        "id": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "id": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:11",
         "label": "Revise quote",
@@ -547,9 +622,9 @@
         }
       },
       {
-        "id": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "id": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:12",
         "label": "Re-approve discount",
@@ -561,9 +636,9 @@
         }
       },
       {
-        "id": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "id": "a42f52f1-3966-4e98-9b63-6417860a0a20",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:13",
         "label": "Generate contract",
@@ -575,9 +650,9 @@
         }
       },
       {
-        "id": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "id": "99470a18-1863-4d69-9174-bbdd5d26474e",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:14",
         "label": "Sign",
@@ -589,9 +664,9 @@
         }
       },
       {
-        "id": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "id": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:15",
         "label": "Book order",
@@ -603,9 +678,9 @@
         }
       },
       {
-        "id": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "id": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:16",
         "label": "Assign delivery resources",
@@ -617,9 +692,9 @@
         }
       },
       {
-        "id": "52621330-fe70-451a-b769-583a88c10388",
+        "id": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:17",
         "label": "Generate invoice",
@@ -631,9 +706,9 @@
         }
       },
       {
-        "id": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "id": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:18",
         "label": "Reconcile payment",
@@ -645,9 +720,9 @@
         }
       },
       {
-        "id": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "id": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:19",
         "label": "Update forecast",
@@ -659,9 +734,9 @@
         }
       },
       {
-        "id": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "id": "1bc98c01-5b84-4dfc-a7f7-5b538229196a",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "quote_to_cash:20",
         "label": "Post-mortem status meeting",
@@ -673,9 +748,9 @@
         }
       },
       {
-        "id": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "id": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "process",
         "key": "support_triage",
         "label": "Support Triage",
@@ -704,9 +779,9 @@
         }
       },
       {
-        "id": "9f1921c0-b640-4615-900f-5163ca0008b8",
+        "id": "bcebb7c1-3b47-4932-8bfd-a9e4b7ce8a88",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "support_triage:1",
         "label": "Receive ticket",
@@ -718,9 +793,9 @@
         }
       },
       {
-        "id": "7c133e98-090a-4f70-9591-df99752130ac",
+        "id": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "support_triage:2",
         "label": "Read & categorize",
@@ -732,9 +807,9 @@
         }
       },
       {
-        "id": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "id": "731797d6-0f52-43da-9685-31b7df2d51ed",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "support_triage:3",
         "label": "Set priority",
@@ -746,9 +821,9 @@
         }
       },
       {
-        "id": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "id": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "support_triage:4",
         "label": "Route to queue",
@@ -760,9 +835,9 @@
         }
       },
       {
-        "id": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "id": "5107198c-9aa4-443c-be90-4f48e46a5695",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "support_triage:5",
         "label": "Respond to customer",
@@ -774,9 +849,9 @@
         }
       },
       {
-        "id": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "id": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "process",
         "key": "order_expedite",
         "label": "Order Expedite",
@@ -805,9 +880,9 @@
         }
       },
       {
-        "id": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
+        "id": "e4feefc0-ff27-49a3-87e5-339e10f366d2",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "order_expedite:1",
         "label": "Intake order",
@@ -819,9 +894,9 @@
         }
       },
       {
-        "id": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "id": "ae4a431d-a1e2-43da-8555-890e49791ec0",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "order_expedite:2",
         "label": "Check disruption signals",
@@ -833,9 +908,9 @@
         }
       },
       {
-        "id": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "id": "be617fff-4b20-4915-a29c-04e43539b09d",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "order_expedite:3",
         "label": "Assess perishability & lead time",
@@ -847,9 +922,9 @@
         }
       },
       {
-        "id": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "id": "b8bf78a8-8073-4147-b077-0f138cacdb43",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "order_expedite:4",
         "label": "Prioritize & flag expedite",
@@ -861,9 +936,9 @@
         }
       },
       {
-        "id": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "id": "5dd89b48-ca77-4ac4-81f1-4ddef81d2d6f",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "step",
         "key": "order_expedite:5",
         "label": "Confirm with customer",
@@ -875,1068 +950,1487 @@
         }
       },
       {
-        "id": "fac136f8-1c2d-481a-8f21-8955c02fa732",
+        "id": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
-        "kind": "opportunity",
-        "key": "cb113548-1ea6-4085-934a-ca76b5a42138",
-        "label": "Automatizar Quote to Cash",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "process",
+        "key": "ap_invoice_triage",
+        "label": "Contas a Pagar — triagem de faturas",
         "props": {
-          "hours": 2366.6666666666665,
-          "valueBrl": 201166.66666666666
+          "stats": {
+            "loopEdges": 1,
+            "humanSteps": 2,
+            "totalSteps": 8,
+            "loopTargets": 1,
+            "totalMinutes": 38,
+            "stepsByBucket": {
+              "human": 2,
+              "delete": 1,
+              "plain_code": 5
+            },
+            "minutesByBucket": {
+              "human": 18,
+              "delete": 5,
+              "plain_code": 15
+            },
+            "automatableSteps": 6,
+            "deleteCandidates": 1,
+            "straightThroughRate": 75
+          },
+          "volumePerMonth": 1500
         }
       },
       {
-        "id": "6d8e40b3-7dc8-45ae-9275-0d45acd8f299",
+        "id": "2439a715-d7ce-4a0f-b9f7-f8b1eca0642d",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:1",
+        "label": "Receber fatura",
+        "props": {
+          "owner": "System",
+          "bucket": "plain_code",
+          "system": "Email",
+          "minutes": 0
+        }
+      },
+      {
+        "id": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:2",
+        "label": "Conferir pedido de compra",
+        "props": {
+          "owner": "Analista de contas a pagar",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 6
+        }
+      },
+      {
+        "id": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:3",
+        "label": "Comparar valor com o pedido",
+        "props": {
+          "owner": "Analista de contas a pagar",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 4
+        }
+      },
+      {
+        "id": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:4",
+        "label": "Checar duplicidade",
+        "props": {
+          "owner": "Analista de contas a pagar",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 3
+        }
+      },
+      {
+        "id": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:5",
+        "label": "Validar fornecedor no cadastro",
+        "props": {
+          "owner": "Analista de contas a pagar",
+          "bucket": "plain_code",
+          "system": "ERP",
+          "minutes": 2
+        }
+      },
+      {
+        "id": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:6",
+        "label": "Imprimir e colher visto do gerente",
+        "props": {
+          "owner": "Gerente financeiro",
+          "bucket": "delete",
+          "system": "Papel",
+          "minutes": 5
+        }
+      },
+      {
+        "id": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:7",
+        "label": "Resolver divergência com fornecedor",
+        "props": {
+          "owner": "Analista de contas a pagar",
+          "bucket": "human",
+          "system": "Email",
+          "minutes": 15
+        }
+      },
+      {
+        "id": "54965e56-3e2d-4f85-a6f0-90f4b65a3147",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "step",
+        "key": "ap_invoice_triage:8",
+        "label": "Aprovar pagamento",
+        "props": {
+          "owner": "Gerente financeiro",
+          "bucket": "human",
+          "system": "ERP",
+          "minutes": 3
+        }
+      },
+      {
+        "id": "9534f7f7-d0be-4b2b-8807-ba777884f49e",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "opportunity",
-        "key": "3f275827-f622-4f44-8dc1-8105fe4ee281",
+        "key": "a0265e4a-f281-476b-a362-e98a01434164",
+        "label": "Automatizar Quote to Cash",
+        "props": {
+          "hours": 466.6666666666667,
+          "valueBrl": 21630
+        }
+      },
+      {
+        "id": "03b13698-607a-4f51-9d43-0b748d2ea8d6",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "opportunity",
+        "key": "2033ee5d-3109-4daf-893d-791a28a0ace6",
         "label": "Automatizar Support Triage",
         "props": {
           "hours": 220,
-          "valueBrl": 18700
+          "valueBrl": 10197
         }
       },
       {
-        "id": "7689f214-8ea4-4605-a112-1a7c1bb99c21",
+        "id": "eb7da91b-c4f2-4959-9e3d-ccf54f644eb2",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "opportunity",
-        "key": "3c3041b9-10b1-46cb-9135-686315ed634d",
+        "key": "1de62865-c2dc-46bb-9bc9-c8886852f647",
         "label": "Automatizar Order Expedite",
         "props": {
           "hours": 600,
-          "valueBrl": 51000
+          "valueBrl": 27810
         }
       },
       {
-        "id": "082c44d8-74a3-4526-8802-f5d198c6d08c",
+        "id": "234945f2-ea88-4381-b845-98be6751587c",
         "orgId": "demo-org",
-        "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+        "kind": "opportunity",
+        "key": "c9b619ea-1f27-4991-a945-831e51a86277",
+        "label": "Automatizar Contas a Pagar — triagem de faturas",
+        "props": {
+          "hours": 375,
+          "valueBrl": 17381.25
+        }
+      },
+      {
+        "id": "e8a9489e-b364-4c87-8b51-beda49a75462",
+        "orgId": "demo-org",
+        "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
         "kind": "agent",
-        "key": "3eb77268-8a66-46ca-95a8-aa1a6bfba2e3",
-        "label": "Ticket triage",
+        "key": "cb99ee51-a763-428a-9a42-28f135439fe5",
+        "label": "Triagem de faturas (contas a pagar)",
         "props": {
           "status": "active",
-          "automationKey": "ticket_triage"
+          "automationKey": "ap_invoice_triage"
         }
       }
     ],
     "edges": [
       {
-        "id": "340cad12-11aa-4237-94fd-8560f77f5009",
+        "id": "b9bf0d66-9b9e-4be7-aac1-7f3dd52ab6a6",
         "orgId": "demo-org",
-        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "122289fe-e7ea-47e3-9be2-f5ea9f74cb14",
+        "id": "79639140-7630-48b2-8431-b805db7acfaf",
         "orgId": "demo-org",
-        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "3c057dd9-66a2-43d4-877a-79648b928159",
+        "id": "f77bb910-51a2-4f89-82ac-c33e8df0fdd0",
         "orgId": "demo-org",
-        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "a24c243b-39fa-42fd-9528-fed6fdb2096f",
+        "id": "71ee1697-55e9-4536-a36b-2de967166708",
         "orgId": "demo-org",
-        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "0244833c-38ca-428f-a450-913efd81847c",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "70e0e5f8-5d0e-4ec5-a80b-1c0de9713f5c",
+        "id": "38ca2492-271f-42dd-85b3-041807cb9177",
         "orgId": "demo-org",
-        "fromId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
-        "toId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
+        "fromId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
+        "toId": "0244833c-38ca-428f-a450-913efd81847c",
         "kind": "next",
         "props": null
       },
       {
-        "id": "cb43a2dd-069d-4f7e-9f27-41900a706230",
+        "id": "3a1f9612-95f3-48e6-bfe4-db3272abdefd",
         "orgId": "demo-org",
-        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "0244833c-38ca-428f-a450-913efd81847c",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "b4f3c92a-0e10-49ed-accf-049da34ca209",
+        "id": "82251329-3a02-44c4-8c23-d6940ddd7467",
         "orgId": "demo-org",
-        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "0244833c-38ca-428f-a450-913efd81847c",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "5f15bb1d-23f0-4c0b-bba5-13b3611f9b56",
+        "id": "18fd87b1-6213-48b0-bfc6-ceb0f0b532df",
         "orgId": "demo-org",
-        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "c26fe155-7f74-4ff1-b9c3-fb81a315756f",
+        "id": "50f2dd01-762e-465e-8414-ccc44f6ddd9f",
         "orgId": "demo-org",
-        "fromId": "623441d3-23d3-4f08-859b-0e2a5bd38622",
-        "toId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
+        "fromId": "0244833c-38ca-428f-a450-913efd81847c",
+        "toId": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
         "kind": "next",
         "props": null
       },
       {
-        "id": "0135a12f-c92a-40d9-a078-6c09330681ab",
+        "id": "969038a0-ee62-40df-abcf-ceab7fb8d2aa",
         "orgId": "demo-org",
-        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "4fb19727-4d0e-4a81-aadc-1df1a96e15ad",
+        "id": "3032f21b-7547-40cb-a761-2e69081d287e",
         "orgId": "demo-org",
-        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
-        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "fromId": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "d8556cf8-63dd-41ad-b269-84969e31a8fd",
+        "id": "4c76d244-9bd1-44e3-b2e8-62d70a2a5dfe",
         "orgId": "demo-org",
-        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "c7dc09a3-9e5d-43a1-bdc4-50db4ee68b72",
+        "id": "4556ce4a-4b26-4cf1-8fb6-f3ee4b8584d1",
         "orgId": "demo-org",
-        "fromId": "f6149601-0575-4c4c-8f80-4e36129ed1b3",
-        "toId": "14283a09-52c7-471d-be13-da505891fe89",
+        "fromId": "510a0b2d-3eaf-4cf8-ad83-809996b5290a",
+        "toId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
         "kind": "next",
         "props": null
       },
       {
-        "id": "ec43fc7e-c5aa-4119-a07a-779332c6a44c",
+        "id": "aad4716c-ebc5-4edc-b61c-c1d68e418ddb",
         "orgId": "demo-org",
-        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
-        "toId": "5225dc5b-1cdc-418c-800b-0bf198b1d6d2",
+        "fromId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
+        "toId": "62078613-1113-4a72-a818-6219355dd62e",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "20c167ac-546f-48b7-abe6-b3480f8dc982",
+        "id": "6c4d0a7b-071f-489f-99ea-a169f45d9c4e",
         "orgId": "demo-org",
-        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
-        "toId": "14f0707e-9f70-480b-9236-8e2e504f5306",
+        "fromId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
+        "toId": "a83321ce-6c9e-4e5b-a0f1-f83f2117329f",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "7087f469-d176-46f3-abc3-e273e6238fab",
+        "id": "1b0a632d-30c3-460f-a799-1fee48a7f45c",
         "orgId": "demo-org",
-        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "033d7d33-6685-44ad-a63f-034a341d4c86",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "1e9179c0-7bb0-4111-a60d-dfdd46bab552",
+        "id": "4abe2f3a-add9-45cb-8a0b-4412746b2b63",
         "orgId": "demo-org",
-        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
-        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "fromId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
+        "toId": "033d7d33-6685-44ad-a63f-034a341d4c86",
         "kind": "next",
         "props": null
       },
       {
-        "id": "e8a879b4-355e-484b-a4ba-b76a71361e52",
+        "id": "8bf7c318-80ce-445b-a680-7c7027734951",
         "orgId": "demo-org",
-        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "033d7d33-6685-44ad-a63f-034a341d4c86",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "bc198931-c966-49e3-91b8-19ba050852a2",
+        "id": "e948b861-cc20-479a-9c03-665d6ad059dd",
         "orgId": "demo-org",
-        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
-        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "fromId": "033d7d33-6685-44ad-a63f-034a341d4c86",
+        "toId": "aba1955d-ee9b-4e8b-9e22-8f1a3d07d043",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "83c7a17e-75be-47ea-9f52-d16dfacba1e4",
+        "id": "01ae36a5-c20e-4f09-afa1-128fd3808ecc",
         "orgId": "demo-org",
-        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "927e67ab-d377-4d05-bcde-7a3eb5e62cea",
+        "id": "f9724ac1-8d5d-4bd5-b026-d6485ef8e8cd",
         "orgId": "demo-org",
-        "fromId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
-        "toId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
+        "fromId": "033d7d33-6685-44ad-a63f-034a341d4c86",
+        "toId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
         "kind": "next",
         "props": null
       },
       {
-        "id": "1f020556-c254-4d75-8f5d-e8a1c732899f",
+        "id": "aa47294e-8e5e-48bf-bdf6-183897ed555d",
         "orgId": "demo-org",
-        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
-        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "fromId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
+        "toId": "a7648c86-1903-4a2d-8b93-0c076716b4e5",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "c6521877-b42e-4b55-aa76-4c121b141d55",
+        "id": "d7448abb-cf37-4dd1-813b-b5380b3c3e6d",
         "orgId": "demo-org",
-        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
-        "toId": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "fromId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
+        "toId": "f1136849-d78c-400b-b135-4a0a48e7b970",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "a4ac2115-ae9a-4a50-9a70-2afcfd59aea0",
+        "id": "2a60828c-b874-4b9e-9b47-d0d00c16eccb",
         "orgId": "demo-org",
-        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "41af6094-2821-4ec7-99c4-efad6adc9cad",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "092143e8-66cb-48a0-a270-7761744ddfc3",
+        "id": "d9eee830-9a5d-4b99-840f-fa548903c8fc",
         "orgId": "demo-org",
-        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
-        "toId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
+        "fromId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
+        "toId": "41af6094-2821-4ec7-99c4-efad6adc9cad",
         "kind": "next",
         "props": null
       },
       {
-        "id": "4f7cbe1f-0fde-404a-96d8-4f8cb7bf0423",
+        "id": "3c45a1b6-c8ae-491a-b7c0-8ec2cbf2d754",
         "orgId": "demo-org",
-        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
-        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "fromId": "41af6094-2821-4ec7-99c4-efad6adc9cad",
+        "toId": "a7648c86-1903-4a2d-8b93-0c076716b4e5",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "aa746778-55b5-48a1-bad0-20c79fe12696",
+        "id": "077b11a7-448c-4ece-904b-fc501d40748e",
         "orgId": "demo-org",
-        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
-        "toId": "aecbcb7c-38a0-4fee-bd81-fd92758905bc",
+        "fromId": "41af6094-2821-4ec7-99c4-efad6adc9cad",
+        "toId": "f1136849-d78c-400b-b135-4a0a48e7b970",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "daa04a45-6428-4840-b1dc-c1cbf181160a",
+        "id": "384c2416-791a-4335-9e82-073c85c562be",
         "orgId": "demo-org",
-        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "abad78fe-5172-41c7-8dac-cef9a69cea52",
+        "id": "e13d0049-611a-492a-801a-a66507bba0f3",
         "orgId": "demo-org",
-        "fromId": "fa2e477d-6eff-4b7a-a67e-529452c01552",
-        "toId": "cbc47726-4c96-49da-a122-dcb5272b5283",
+        "fromId": "41af6094-2821-4ec7-99c4-efad6adc9cad",
+        "toId": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
         "kind": "next",
         "props": null
       },
       {
-        "id": "25cebcc0-f9cd-4d94-a93e-2d3151f07146",
+        "id": "c13541c7-7509-40c2-be70-f0e31b7e318b",
         "orgId": "demo-org",
-        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "f72bf677-283c-44e7-9210-6bd51f2963e8",
+        "id": "1c5fe87e-a331-419c-ab1a-042402684e2a",
         "orgId": "demo-org",
-        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "5c09c944-d882-41c5-ad77-4bce1b309b42",
+        "id": "e1ead6f9-e07f-428f-948a-071d6f3bc74e",
         "orgId": "demo-org",
-        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "1ede4894-846e-4f02-a8c1-51cd28f8da77",
+        "id": "e9756344-d6ac-44c7-a9e2-ff215345a9b7",
         "orgId": "demo-org",
-        "fromId": "cbc47726-4c96-49da-a122-dcb5272b5283",
-        "toId": "c4060eff-f8e4-468b-afc4-1b395af92995",
+        "fromId": "0f7ffef8-dbd6-426b-bc8f-0e197fa62d28",
+        "toId": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
         "kind": "next",
         "props": null
       },
       {
-        "id": "77b96293-e93c-4314-837e-20525cfb06f6",
+        "id": "2e6bae23-56c5-4add-8aa6-1d9503eb9312",
         "orgId": "demo-org",
-        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
-        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "fromId": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
+        "toId": "db16983c-df21-4abe-ac22-071f511b4136",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "98dd7e7e-8fd2-41fc-9c39-ec97d1568e9e",
+        "id": "a3ea07a2-844d-42e7-9ade-01a408fd57c8",
         "orgId": "demo-org",
-        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "2c372604-b510-49e4-a48c-506b247baffe",
+        "id": "93804717-ac9b-44cb-877e-5e7daf5c544f",
         "orgId": "demo-org",
-        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "282db2a4-e1d1-4377-ada9-8e935acc17c7",
+        "id": "4dd8014d-76dc-497e-87e0-a8beb820b068",
         "orgId": "demo-org",
-        "fromId": "c4060eff-f8e4-468b-afc4-1b395af92995",
-        "toId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "fromId": "56854139-e955-4c12-8c9f-762cd1d3a7a3",
+        "toId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
         "kind": "next",
         "props": null
       },
       {
-        "id": "80aad177-3822-4fca-abfa-295c77880c36",
+        "id": "160b5623-4403-40ae-bf53-4cb39907e8d3",
         "orgId": "demo-org",
-        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
-        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "fromId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
+        "toId": "db16983c-df21-4abe-ac22-071f511b4136",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "3196e156-29bc-4e33-8360-3417d1d225cb",
+        "id": "346885b3-6418-4583-9824-9f68163a4ac8",
         "orgId": "demo-org",
-        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
-        "toId": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "fromId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
+        "toId": "24e980e8-5fe1-4d01-89ea-ccd42a5db8e4",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "84bb3cfc-7669-4cd4-a1ce-0cfb4d3cb312",
+        "id": "7339ceab-b202-490b-a3da-1d2e276039dc",
         "orgId": "demo-org",
-        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "2bd160ea-25ec-45c1-ae7d-d2cab9b8f3a6",
+        "id": "b4926f81-da15-4ba7-8857-fe507893f25b",
         "orgId": "demo-org",
-        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
-        "toId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
+        "fromId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
+        "toId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
         "kind": "next",
         "props": null
       },
       {
-        "id": "f4d4476d-5c38-493e-85b9-bdb0e6faa02e",
+        "id": "82539471-e1fa-4837-8b36-b36a41369c92",
         "orgId": "demo-org",
-        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "49de29a8-5916-4651-9bd4-02a481457d24",
+        "id": "fa45b84c-01d6-443e-98be-48f3020ea7d1",
         "orgId": "demo-org",
-        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "09062a0c-cfe2-41dc-bf57-4da81e8bd406",
+        "id": "1536d085-c8f0-4fb1-a3f1-deb5789afa6c",
         "orgId": "demo-org",
-        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "f634fdef-03d0-4a49-b3ce-6e36ec4dd6ea",
+        "id": "3aaf58a1-c8b3-44ce-a047-f5ca75e06393",
         "orgId": "demo-org",
-        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
-        "toId": "4b15e756-da8e-43cb-8050-17029d8823e4",
+        "fromId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
+        "toId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
         "kind": "next",
         "props": null
       },
       {
-        "id": "df058583-bedb-443e-93c7-8d5c95214e90",
+        "id": "33bebc09-3a53-417e-998d-4ce4a4372199",
         "orgId": "demo-org",
-        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "74688c68-565f-41f6-828e-0914ebe9ce19",
+        "id": "5f06054b-1360-42df-b38f-3ad217a2abde",
         "orgId": "demo-org",
-        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
-        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "fromId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
+        "toId": "aba1955d-ee9b-4e8b-9e22-8f1a3d07d043",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "c4294f58-8b0f-4ba7-8181-d0d98ed57b8a",
+        "id": "97963a75-2d70-4bf2-b860-042cd49c637e",
         "orgId": "demo-org",
-        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "a42f52f1-3966-4e98-9b63-6417860a0a20",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "ce0a8c00-9d25-4016-a86e-89d360366825",
+        "id": "841575ce-bd81-4246-997e-e3656edca210",
         "orgId": "demo-org",
-        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
-        "toId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
+        "fromId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
+        "toId": "a42f52f1-3966-4e98-9b63-6417860a0a20",
         "kind": "next",
         "props": null
       },
       {
-        "id": "f525b287-30e5-4176-bda5-3fa21de25205",
+        "id": "89722b53-f598-4f9e-a809-ed4c8f852e43",
         "orgId": "demo-org",
-        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
-        "toId": "ccb923b4-0b05-4eaa-a6a3-c1d7a4287613",
+        "fromId": "a42f52f1-3966-4e98-9b63-6417860a0a20",
+        "toId": "a7648c86-1903-4a2d-8b93-0c076716b4e5",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "12fc8843-b031-4047-8ef9-bcaaa76b6c07",
+        "id": "4df8e924-6194-4433-83f4-eafafaa8607f",
         "orgId": "demo-org",
-        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
-        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "fromId": "a42f52f1-3966-4e98-9b63-6417860a0a20",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "16d3e098-c765-4616-befb-f02e37a4f16e",
+        "id": "73d43982-53e6-48a9-95ed-ec0f7212708a",
         "orgId": "demo-org",
-        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "99470a18-1863-4d69-9174-bbdd5d26474e",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "df02af4b-8ffe-4c8a-a018-98fd0d6c2208",
+        "id": "f7456e3f-e7c0-4e44-a03d-4edfb21e0c51",
         "orgId": "demo-org",
-        "fromId": "ebae3f8a-2caf-4c29-97e2-7813ae5c38b1",
-        "toId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
+        "fromId": "a42f52f1-3966-4e98-9b63-6417860a0a20",
+        "toId": "99470a18-1863-4d69-9174-bbdd5d26474e",
         "kind": "next",
         "props": null
       },
       {
-        "id": "403a4412-e3d3-451c-b0b7-a278e045d8ec",
+        "id": "bf6789db-c45a-4e6f-bcf7-b06e972638cb",
         "orgId": "demo-org",
-        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
-        "toId": "3a91e012-46da-49b7-8602-638e34b106bb",
+        "fromId": "99470a18-1863-4d69-9174-bbdd5d26474e",
+        "toId": "35ff3871-1816-431d-8f96-daa9a0797827",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "ce1d798c-92be-4d1b-b867-e619753e811c",
+        "id": "a3d135c4-74cd-4103-adcf-827bda28ec9a",
         "orgId": "demo-org",
-        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
-        "toId": "4737c7d2-fc4c-4092-8643-fb25463c1be6",
+        "fromId": "99470a18-1863-4d69-9174-bbdd5d26474e",
+        "toId": "24e980e8-5fe1-4d01-89ea-ccd42a5db8e4",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "b81ef521-bbc4-452e-9d28-482ae294b7a7",
+        "id": "659f0c87-845f-48f0-81d8-2072108c9fce",
         "orgId": "demo-org",
-        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "68b54884-a3e1-4d4f-b9a0-f37b800479c6",
+        "id": "88fdbdcc-e4e2-4a09-8ee5-b42309ed5618",
         "orgId": "demo-org",
-        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
-        "toId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
+        "fromId": "99470a18-1863-4d69-9174-bbdd5d26474e",
+        "toId": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
         "kind": "next",
         "props": null
       },
       {
-        "id": "3cf30ed9-8b35-4f6b-a883-6d08b6be9a50",
+        "id": "2e6f0392-03a2-44aa-bf14-44713f509a79",
         "orgId": "demo-org",
-        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "f743c1bb-dce7-40cf-822d-6676cb5b9f9e",
+        "id": "2fb83efe-b7bf-464c-a58b-e70bdddc2d20",
         "orgId": "demo-org",
-        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
-        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "fromId": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "22074f50-7490-4f2f-a834-23eb3a9ed910",
+        "id": "d0e02f3c-2d1c-476e-9d64-d7cc099bf5ac",
         "orgId": "demo-org",
-        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "394b3543-d9b4-46e4-b595-32aaaf67ae48",
+        "id": "2c3b4457-f292-4e69-9911-c70fe7b35ac5",
         "orgId": "demo-org",
-        "fromId": "6d3b831c-ee21-46f9-b27e-c34dc1e76028",
-        "toId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
+        "fromId": "40f4387d-e222-4484-8ffc-b8cf3ba1c970",
+        "toId": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
         "kind": "next",
         "props": null
       },
       {
-        "id": "8bd193eb-0efe-40a7-98f3-4ad4728a58ac",
+        "id": "aac0fd1d-2c04-4e51-9713-c46b65d7603c",
         "orgId": "demo-org",
-        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
-        "toId": "349678c9-5e83-4137-a1fe-9c26d6259d6a",
+        "fromId": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
+        "toId": "670194f4-d2eb-4c30-8020-82450cef2632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "2dec405b-a7d6-44b8-a181-8fa93f130710",
+        "id": "73aa9419-0139-4c6e-9b20-76dca90d2614",
         "orgId": "demo-org",
-        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
-        "toId": "0609e603-aed1-4b36-88ee-3c1f1d4f1d9b",
+        "fromId": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
+        "toId": "f307e631-7455-4883-88a5-ac775d89fb59",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "de7bae11-971d-4973-bb4e-85196f5afeb2",
+        "id": "0bfe4754-bd3e-421c-babb-50ee1fc5fe40",
         "orgId": "demo-org",
-        "fromId": "52621330-fe70-451a-b769-583a88c10388",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "4c89b383-61e4-44ef-acb3-80202062beea",
+        "id": "d06b4e32-07de-4401-8f85-d311a0ef7953",
         "orgId": "demo-org",
-        "fromId": "e6bc6c2f-801b-4676-8419-56d247129d3d",
-        "toId": "52621330-fe70-451a-b769-583a88c10388",
+        "fromId": "c951b244-ed9d-418b-a092-f9fe4a1b7dbd",
+        "toId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
         "kind": "next",
         "props": null
       },
       {
-        "id": "de1fc9f4-e369-4d51-8c45-cfe638ac6dac",
+        "id": "0e665f85-2bc6-4795-a795-b27351ce3d6e",
         "orgId": "demo-org",
-        "fromId": "52621330-fe70-451a-b769-583a88c10388",
-        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "fromId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "b00543ed-6990-4ac2-9187-f917a100ecc5",
+        "id": "ded49f9c-e518-4578-a06b-ed3fb3cf1599",
         "orgId": "demo-org",
-        "fromId": "52621330-fe70-451a-b769-583a88c10388",
-        "toId": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "fromId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
+        "toId": "ad6bf21c-1999-4245-aa1c-62174203f841",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "84d9b324-5fee-4f2d-95c0-d7ca4f0fb054",
+        "id": "2b96c5fb-d2b1-403f-aae2-b8ec05674ac2",
         "orgId": "demo-org",
-        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "cab53304-9c19-448e-bfe4-be5ab8bc5b24",
+        "id": "b8e358ad-3714-45d7-8857-08f84a847591",
         "orgId": "demo-org",
-        "fromId": "52621330-fe70-451a-b769-583a88c10388",
-        "toId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
+        "fromId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
+        "toId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
         "kind": "next",
         "props": null
       },
       {
-        "id": "a69266a2-b40f-4487-b5fc-5a7ce379a7d4",
+        "id": "1648bff1-98ca-4b59-87c5-e1ddabd79307",
         "orgId": "demo-org",
-        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
-        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "fromId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "c8628b69-5f54-4244-beb6-46a3db0ec2e2",
+        "id": "392767b6-b930-4132-a30c-7c4ef99db9a3",
         "orgId": "demo-org",
-        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
-        "toId": "1c615624-3e86-4d2d-9362-df136f7f1712",
+        "fromId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
+        "toId": "ad6bf21c-1999-4245-aa1c-62174203f841",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "ac368027-6052-4432-9cad-dcb8b517f715",
+        "id": "cecc3524-3ce6-40f0-9356-18f7f024388e",
         "orgId": "demo-org",
-        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "7044c67c-1091-4b29-b7cb-7e11d55edf26",
+        "id": "0a2dd797-8c27-4593-9537-1fdbd239ee77",
         "orgId": "demo-org",
-        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
-        "toId": "3f399049-e199-49e2-8126-e2848fccde0e",
+        "fromId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
+        "toId": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
         "kind": "next",
         "props": null
       },
       {
-        "id": "92887972-1d48-4d82-a48b-c38e683197bc",
+        "id": "99fc6404-a52c-4cac-b7fc-830437c9575b",
         "orgId": "demo-org",
-        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
-        "toId": "72a611a5-1f3d-4141-b770-3ce22afa92b0",
+        "fromId": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
+        "toId": "39b4b8ae-dfdf-438f-8a5d-e61afe5fa632",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "4c1369f6-6fd7-4824-bc97-551af441b4d2",
+        "id": "c77d06fb-292d-4607-8741-f92ab384e237",
         "orgId": "demo-org",
-        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
-        "toId": "5b5a755c-d388-4de8-9b3a-b5d9247af3fc",
+        "fromId": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
+        "toId": "7f25edcb-47b5-41d3-9c0f-80f018da6c76",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "a808c065-b191-4b01-89b8-79b974117597",
+        "id": "d9ae6c75-2938-4fb8-b681-70bd6d6e7d45",
         "orgId": "demo-org",
-        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "1bc98c01-5b84-4dfc-a7f7-5b538229196a",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "5813b36e-325d-47b1-a81f-52776b4a260e",
+        "id": "c1febeaa-5600-4174-a75a-b04897ee151c",
         "orgId": "demo-org",
-        "fromId": "3f399049-e199-49e2-8126-e2848fccde0e",
-        "toId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
+        "fromId": "4a096b6f-876f-4ec4-bdb2-349952ce1128",
+        "toId": "1bc98c01-5b84-4dfc-a7f7-5b538229196a",
         "kind": "next",
         "props": null
       },
       {
-        "id": "c771cbb0-76d0-4eea-9822-64eac5a1e5ae",
+        "id": "59cfeef9-5b53-4d0e-9c0b-d796d4062427",
         "orgId": "demo-org",
-        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
-        "toId": "9459b017-6169-456e-817c-e85f0b23a3ae",
+        "fromId": "1bc98c01-5b84-4dfc-a7f7-5b538229196a",
+        "toId": "bc15bb46-b1b1-4970-9de4-078f8658f659",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "159ee66c-a875-4a1d-a3fb-3e9eb3d4832e",
+        "id": "40f11d96-695a-4d3e-9ae0-c45f1afada84",
         "orgId": "demo-org",
-        "fromId": "e80e0434-8beb-4e5e-8a2c-8ed1bafb508b",
-        "toId": "ce44c16e-d58c-4a8a-8c69-504f0cff67c1",
+        "fromId": "1bc98c01-5b84-4dfc-a7f7-5b538229196a",
+        "toId": "aba1955d-ee9b-4e8b-9e22-8f1a3d07d043",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "f0a98ad2-94e5-47e7-ad40-aeb906f1936b",
+        "id": "1d34e924-f780-4401-ae3a-942a82eec2cd",
         "orgId": "demo-org",
-        "fromId": "14283a09-52c7-471d-be13-da505891fe89",
-        "toId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "fromId": "c95be3f9-7159-4ec1-bbc7-14e4d59e501e",
+        "toId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "f6a7521c-54aa-4b98-aa8d-cdb3275f928f",
+        "id": "799a1d6f-54a4-4ed4-9b2b-9d29951a9734",
         "orgId": "demo-org",
-        "fromId": "bf0f0051-fec8-4d99-813d-bde5e462b60c",
-        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "fromId": "faa1c9d2-35a0-4b4d-8996-f4fbdb6b4429",
+        "toId": "033d7d33-6685-44ad-a63f-034a341d4c86",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "36c0e986-b033-4b6a-bd5e-53ccd68fa570",
+        "id": "ef9dfb24-f791-4be7-bd44-7d1bef6753f8",
         "orgId": "demo-org",
-        "fromId": "04435db3-759d-41ef-b718-f6582ab08797",
-        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "fromId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
+        "toId": "033d7d33-6685-44ad-a63f-034a341d4c86",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "055b0f3d-0e5b-449b-9a0a-f2b1238cd510",
+        "id": "05eca158-9a4e-4193-a3d1-a7d5c8c6bfee",
         "orgId": "demo-org",
-        "fromId": "e61bbfb4-a611-44f1-859e-f24c64096ec6",
-        "toId": "93123cd6-9eba-44ec-90cf-0ede6c5dcfc6",
+        "fromId": "b10261f5-2a69-4f7f-a387-4a3fba076ef7",
+        "toId": "5ce0524e-29c1-40e7-8169-56e11cad688f",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "fb872627-a86f-43f5-a8b2-ea79ce158900",
+        "id": "ec5661e2-1f5b-4c44-9f66-75aca1437e0c",
         "orgId": "demo-org",
-        "fromId": "4b15e756-da8e-43cb-8050-17029d8823e4",
-        "toId": "415631eb-3a36-4299-92f3-26449a1bcdd4",
+        "fromId": "99595967-aa48-41ef-8e85-a7e4dea68ba6",
+        "toId": "033d7d33-6685-44ad-a63f-034a341d4c86",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "f563708e-872d-4b60-8a3b-0cdc20f93644",
+        "id": "d931fcf8-5f57-4288-8fb4-c2e749532448",
         "orgId": "demo-org",
-        "fromId": "5074bdcb-9434-4331-9e3d-69ab4d507cee",
-        "toId": "04435db3-759d-41ef-b718-f6582ab08797",
+        "fromId": "99470a18-1863-4d69-9174-bbdd5d26474e",
+        "toId": "eb72949a-3358-4418-8bdf-3ee37e0e0e12",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "f61af979-c24d-4a71-aa63-0391c049170b",
+        "id": "8f255c43-5dc6-4a08-bec5-719aa2a4d3da",
         "orgId": "demo-org",
-        "fromId": "d9d7e075-4b63-4687-824a-1f84789c3eca",
-        "toId": "52621330-fe70-451a-b769-583a88c10388",
+        "fromId": "983c43df-c4de-4e12-8e4a-24852ca0f64a",
+        "toId": "38f66988-a992-4a6a-9a5f-2bbaf5611bc2",
         "kind": "loops_back_to",
         "props": null
       },
       {
-        "id": "6961fbcd-b0eb-4b5d-ab77-e21d4a091ed7",
+        "id": "7533f177-31db-4b12-a8ee-a05ebef966b4",
         "orgId": "demo-org",
-        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "bcebb7c1-3b47-4932-8bfd-a9e4b7ce8a88",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "fed41b3b-33d0-49ca-9df3-c209ea5e4cc4",
+        "id": "ca821106-fd0a-45dd-897c-ee4ba34ee4a7",
         "orgId": "demo-org",
-        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
-        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "fromId": "bcebb7c1-3b47-4932-8bfd-a9e4b7ce8a88",
+        "toId": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "6562d1fd-02a6-4106-bbd9-96e20a09c9af",
+        "id": "2c11b83b-8a34-40b8-bb53-7f217bde7766",
         "orgId": "demo-org",
-        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
-        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "fromId": "bcebb7c1-3b47-4932-8bfd-a9e4b7ce8a88",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "72c1d1c4-e2d4-4234-bf68-44c040159e31",
+        "id": "19ac6adc-58c5-4200-9e09-5803230da61d",
         "orgId": "demo-org",
-        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "1faf2b17-8ab1-46a2-8130-c81abc00cfd1",
+        "id": "eff9f244-edec-43fc-913e-78b0ce2df961",
         "orgId": "demo-org",
-        "fromId": "9f1921c0-b640-4615-900f-5163ca0008b8",
-        "toId": "7c133e98-090a-4f70-9591-df99752130ac",
+        "fromId": "bcebb7c1-3b47-4932-8bfd-a9e4b7ce8a88",
+        "toId": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
         "kind": "next",
         "props": null
       },
       {
-        "id": "980ae212-a52a-4920-8eeb-7c5db770a5af",
+        "id": "9cabc200-f685-4872-9303-4ac4edddd1f1",
         "orgId": "demo-org",
-        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
-        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "fromId": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
+        "toId": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "23b21bb6-5e41-4242-adc8-6bcf2f9691aa",
+        "id": "281b6404-5055-42b1-89e1-a25f408f961e",
         "orgId": "demo-org",
-        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
-        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "fromId": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
+        "toId": "8ccc0021-5ebb-4183-9fc8-e96bbeefe078",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "a868afbb-8f9b-491f-8484-86bdf8eb595f",
+        "id": "154c0afd-0fff-4742-ab53-5cd835d6dcfa",
         "orgId": "demo-org",
-        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "731797d6-0f52-43da-9685-31b7df2d51ed",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "536ec9ff-707a-4417-9172-6aa11c247980",
+        "id": "9d80ba53-baf0-4523-90a7-341234d20192",
         "orgId": "demo-org",
-        "fromId": "7c133e98-090a-4f70-9591-df99752130ac",
-        "toId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
+        "fromId": "154c5f3d-1adb-4bde-b76a-ec7be3742119",
+        "toId": "731797d6-0f52-43da-9685-31b7df2d51ed",
         "kind": "next",
         "props": null
       },
       {
-        "id": "7f4e0ab0-f7e5-4a88-8c48-20852776f9e0",
+        "id": "59427d53-30ca-4c18-b499-6081f4bc76ce",
         "orgId": "demo-org",
-        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
-        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "fromId": "731797d6-0f52-43da-9685-31b7df2d51ed",
+        "toId": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "5ed3bd1a-ab3b-4f7f-9976-212e4ef995ba",
+        "id": "fc7b376f-66e6-471e-8376-dbcfe029120b",
         "orgId": "demo-org",
-        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
-        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "fromId": "731797d6-0f52-43da-9685-31b7df2d51ed",
+        "toId": "8ccc0021-5ebb-4183-9fc8-e96bbeefe078",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "c8e7aacd-34e5-40f6-b5b1-ebefee100116",
+        "id": "1df144e3-a0ce-46b8-bcce-8a8049cfb95d",
         "orgId": "demo-org",
-        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "13fa80fd-0c42-4bf2-9546-53b3a4ee33e1",
+        "id": "20b5da5f-d8c2-4f73-86ac-ad381e0cd384",
         "orgId": "demo-org",
-        "fromId": "e05c8a50-56b1-4cbc-abf4-8460aef3e783",
-        "toId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
+        "fromId": "731797d6-0f52-43da-9685-31b7df2d51ed",
+        "toId": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
         "kind": "next",
         "props": null
       },
       {
-        "id": "3a60ffa3-2130-43cc-b34c-e826cf3a351f",
+        "id": "b9e86488-cf27-441b-832b-6d10e01b36bc",
         "orgId": "demo-org",
-        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
-        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "fromId": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
+        "toId": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "408c428c-1887-4cea-957c-3e398b0d7c4f",
+        "id": "4e6c7fba-a77e-4a6d-b97f-5cef60652285",
         "orgId": "demo-org",
-        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
-        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "fromId": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
+        "toId": "8ccc0021-5ebb-4183-9fc8-e96bbeefe078",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "b22fa136-6560-46b8-95ab-3d3f062a4b28",
+        "id": "77282593-009c-403d-8a51-bf7bf93bd0b0",
         "orgId": "demo-org",
-        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "5107198c-9aa4-443c-be90-4f48e46a5695",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "00bfd843-3aa8-4d29-a528-08f482d2242e",
+        "id": "7a3d1062-6968-43c4-b299-f366578e18bb",
         "orgId": "demo-org",
-        "fromId": "1b1ac075-c051-4abf-9928-c1abc1cbeb5c",
-        "toId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
+        "fromId": "eb840e31-7713-4d4e-b397-dd22b09bc0a4",
+        "toId": "5107198c-9aa4-443c-be90-4f48e46a5695",
         "kind": "next",
         "props": null
       },
       {
-        "id": "1ba0b8d3-7156-4782-8667-92d3b3e43a89",
+        "id": "f9a9ca8b-d0cc-43f5-8851-08c2a8a0f007",
         "orgId": "demo-org",
-        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
-        "toId": "20aa7916-d393-46e9-a203-f6f2dc3d39f4",
+        "fromId": "5107198c-9aa4-443c-be90-4f48e46a5695",
+        "toId": "8c4295a3-bb3b-46d7-a299-9cf8b9cfcc99",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "3a337388-7ce9-4f1b-85a8-5c6ddba3a51a",
+        "id": "57ff5822-b078-477b-9422-0cc07b6974d7",
         "orgId": "demo-org",
-        "fromId": "084d00a1-89be-43f2-9faf-a64b8c90a25e",
-        "toId": "8f13cb70-852e-4b85-b86d-d0682520d74a",
+        "fromId": "5107198c-9aa4-443c-be90-4f48e46a5695",
+        "toId": "8ccc0021-5ebb-4183-9fc8-e96bbeefe078",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "8827dd09-38f1-4a98-ae9d-7fedbca9810d",
+        "id": "c26921c5-78d2-4f93-b130-b6ed296992a4",
         "orgId": "demo-org",
-        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "e4feefc0-ff27-49a3-87e5-339e10f366d2",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "15ba725b-abda-4d0b-93c5-45c67f710445",
+        "id": "7695ecfa-bc18-41ea-bb6d-cf81eea346a7",
         "orgId": "demo-org",
-        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
-        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "fromId": "e4feefc0-ff27-49a3-87e5-339e10f366d2",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "9a3c41d2-741c-4f3e-9dfe-7c95c8be1c12",
+        "id": "8089927e-652c-4d1d-b7c2-00034169f086",
         "orgId": "demo-org",
-        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
-        "toId": "849eb65a-abf7-459a-bd7a-bb49ce9a4000",
+        "fromId": "e4feefc0-ff27-49a3-87e5-339e10f366d2",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "af87aab7-4237-4411-bba3-bfa5c254a871",
+        "id": "e701888a-b57a-4058-95f3-5bfa40a98e69",
         "orgId": "demo-org",
-        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "ae4a431d-a1e2-43da-8555-890e49791ec0",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "f2d036c7-ea82-4124-b09b-8d6b48a07c07",
+        "id": "dfda735b-064a-47c0-a28e-a42cd632c5bb",
         "orgId": "demo-org",
-        "fromId": "5599c0ad-6288-4cdb-8672-7b2aa8979412",
-        "toId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
+        "fromId": "e4feefc0-ff27-49a3-87e5-339e10f366d2",
+        "toId": "ae4a431d-a1e2-43da-8555-890e49791ec0",
         "kind": "next",
         "props": null
       },
       {
-        "id": "773217b2-5280-4184-b7b5-47d2605610cf",
+        "id": "d138bdc1-e933-48ec-b429-fc72171aefb7",
         "orgId": "demo-org",
-        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
-        "toId": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "fromId": "ae4a431d-a1e2-43da-8555-890e49791ec0",
+        "toId": "195c9ed7-c041-4073-90c7-fa2a8c3aec1c",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "8546bc2a-0f08-43e4-873c-dcd426701ea1",
+        "id": "3231c68c-aab5-424b-b7d0-d0e4ed6a0ba6",
         "orgId": "demo-org",
-        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
-        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "fromId": "ae4a431d-a1e2-43da-8555-890e49791ec0",
+        "toId": "4ea11f93-db26-4a50-8bcf-8dee7b9524ac",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "30dadf0e-e8af-45f2-b4b3-1f0d25dadd3d",
+        "id": "be52c550-f3db-4eaf-8caa-fd7f592d7441",
         "orgId": "demo-org",
-        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "be617fff-4b20-4915-a29c-04e43539b09d",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "16a8ddc1-ed80-4de3-951f-ed83a21d6d03",
+        "id": "ed369d48-ffee-4e00-a980-ca7e5deae145",
         "orgId": "demo-org",
-        "fromId": "a4855146-1c15-41cd-b980-8a2a5f02fa95",
-        "toId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
+        "fromId": "ae4a431d-a1e2-43da-8555-890e49791ec0",
+        "toId": "be617fff-4b20-4915-a29c-04e43539b09d",
         "kind": "next",
         "props": null
       },
       {
-        "id": "287108e8-369d-4022-b043-837b1e6b0970",
+        "id": "8f7b0ad6-a3d2-4ca6-9b3c-d060742550a8",
         "orgId": "demo-org",
-        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
-        "toId": "5b12a5ae-b78b-4001-acca-35ca1866852f",
+        "fromId": "be617fff-4b20-4915-a29c-04e43539b09d",
+        "toId": "195c9ed7-c041-4073-90c7-fa2a8c3aec1c",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "f08df07f-29a2-480d-9975-b500639b88fb",
+        "id": "ada279c7-7745-47ad-82bd-6c3c9119039b",
         "orgId": "demo-org",
-        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
-        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "fromId": "be617fff-4b20-4915-a29c-04e43539b09d",
+        "toId": "4ea11f93-db26-4a50-8bcf-8dee7b9524ac",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "3ea0683e-34ce-48b3-982f-6dfef5966ab4",
+        "id": "96dfc713-6c61-4986-9727-29bbac692a64",
         "orgId": "demo-org",
-        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "b8bf78a8-8073-4147-b077-0f138cacdb43",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "afeeda69-39ba-4c0e-bc6d-041d39c24be4",
+        "id": "76f3dadf-445c-44e7-8a69-0c8c3325cc99",
         "orgId": "demo-org",
-        "fromId": "0ead350c-d761-4b7a-80d2-a58a16f7469b",
-        "toId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
+        "fromId": "be617fff-4b20-4915-a29c-04e43539b09d",
+        "toId": "b8bf78a8-8073-4147-b077-0f138cacdb43",
         "kind": "next",
         "props": null
       },
       {
-        "id": "c4a8e8a7-58c0-48d3-b944-9098dcb0a1e7",
+        "id": "2a8a20b8-0b86-4bed-aef3-c6cfde4708dc",
         "orgId": "demo-org",
-        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
-        "toId": "683016c8-2ec0-4a09-b973-d6a616be8ffb",
+        "fromId": "b8bf78a8-8073-4147-b077-0f138cacdb43",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "25a47552-8d60-48de-b4b5-ed9aca4fc13d",
+        "id": "b3260d5a-d40a-4eae-ad2b-ed75d3dbc250",
         "orgId": "demo-org",
-        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
-        "toId": "43993993-e348-4f51-b9bd-b7da8a7d0960",
+        "fromId": "b8bf78a8-8073-4147-b077-0f138cacdb43",
+        "toId": "4ea11f93-db26-4a50-8bcf-8dee7b9524ac",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "0ec1b636-78e3-4174-9730-2941207569ab",
+        "id": "7bca067e-c5a8-467e-8307-2689f163a241",
         "orgId": "demo-org",
-        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "5dd89b48-ca77-4ac4-81f1-4ddef81d2d6f",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
         "kind": "step_of",
         "props": null
       },
       {
-        "id": "22be4c9b-bc2b-450b-ad10-7d6419df3d99",
+        "id": "d7ddaba7-460a-4d6d-bba2-1c8412fecac1",
         "orgId": "demo-org",
-        "fromId": "ea8f449d-91ee-4584-af42-e4bc84213ab2",
-        "toId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
+        "fromId": "b8bf78a8-8073-4147-b077-0f138cacdb43",
+        "toId": "5dd89b48-ca77-4ac4-81f1-4ddef81d2d6f",
         "kind": "next",
         "props": null
       },
       {
-        "id": "f82d10f8-7ae2-4051-98d2-65e63e4d4aa5",
+        "id": "5335a931-34de-4709-9636-aa9c3a9c5a0d",
         "orgId": "demo-org",
-        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
-        "toId": "b447b745-db71-4915-8002-c2c416b192da",
+        "fromId": "5dd89b48-ca77-4ac4-81f1-4ddef81d2d6f",
+        "toId": "db16983c-df21-4abe-ac22-071f511b4136",
         "kind": "runs_on",
         "props": null
       },
       {
-        "id": "7f56ca93-aa52-4315-a64f-7418eacd58b1",
+        "id": "70f06ee6-dccf-4b64-8c73-4d1f743e0f81",
         "orgId": "demo-org",
-        "fromId": "903fc9a8-a858-46ed-a5e9-93986110a3f7",
-        "toId": "3e3188b2-344c-4878-bdd5-7e73b6b06492",
+        "fromId": "5dd89b48-ca77-4ac4-81f1-4ddef81d2d6f",
+        "toId": "a0feeb6a-5fbb-483e-9977-258c4434305f",
         "kind": "owned_by",
         "props": null
       },
       {
-        "id": "88302630-f1b7-4a07-a520-fd50f3c3c6b8",
+        "id": "6dd2a20b-bdab-4e55-aca9-81d2e9b54d67",
         "orgId": "demo-org",
-        "fromId": "fac136f8-1c2d-481a-8f21-8955c02fa732",
-        "toId": "b7c9786e-b65f-4663-bdb2-28befc83f232",
+        "fromId": "2439a715-d7ce-4a0f-b9f7-f8b1eca0642d",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "fcd33a2f-f619-41ab-ad68-5d3c9e3627e8",
+        "orgId": "demo-org",
+        "fromId": "2439a715-d7ce-4a0f-b9f7-f8b1eca0642d",
+        "toId": "db16983c-df21-4abe-ac22-071f511b4136",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "e09c0a7d-93ab-4bab-a9af-d0f7852c8214",
+        "orgId": "demo-org",
+        "fromId": "2439a715-d7ce-4a0f-b9f7-f8b1eca0642d",
+        "toId": "710e7008-6e5b-41b9-b01a-bf048d2219f0",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "3dcf4d12-47bf-4f5f-a24d-6d2403b962fc",
+        "orgId": "demo-org",
+        "fromId": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "53764705-1f32-431e-8b3a-14aa9cb23e2e",
+        "orgId": "demo-org",
+        "fromId": "2439a715-d7ce-4a0f-b9f7-f8b1eca0642d",
+        "toId": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "57a1c19e-bfaa-4559-8d8a-8ecc6dab85a4",
+        "orgId": "demo-org",
+        "fromId": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "8b8dc33c-0b2f-4a25-a2e1-5e5ad81cdfd0",
+        "orgId": "demo-org",
+        "fromId": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "toId": "8e274485-de8e-45bb-914e-2796c21bde48",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "09824f39-04c0-4428-9858-79b5eb1f84c2",
+        "orgId": "demo-org",
+        "fromId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "9b7efa27-856d-4dda-85a5-16d2544a2aa1",
+        "orgId": "demo-org",
+        "fromId": "789253a4-17db-4b19-8c6e-91cc9a979b5e",
+        "toId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "01ce7b07-fbf9-4121-8cdd-4b084550fa0c",
+        "orgId": "demo-org",
+        "fromId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "e83ee71c-2708-4727-8aca-fafe0eba8f85",
+        "orgId": "demo-org",
+        "fromId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "toId": "8e274485-de8e-45bb-914e-2796c21bde48",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "d0754107-7ac6-45b0-b5c1-044ecd1915c9",
+        "orgId": "demo-org",
+        "fromId": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "999dcaac-abeb-45eb-a8f4-2469bbbc4ba5",
+        "orgId": "demo-org",
+        "fromId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "toId": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "e29581d7-3c57-4945-98c3-be854b33623d",
+        "orgId": "demo-org",
+        "fromId": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "a51d3a28-c092-410d-948d-8181cb8dc590",
+        "orgId": "demo-org",
+        "fromId": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "toId": "8e274485-de8e-45bb-914e-2796c21bde48",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "924d7af1-1795-48cf-a077-72c5484aa80e",
+        "orgId": "demo-org",
+        "fromId": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "feaa7660-61b7-46e9-af5b-4dd46b8a5890",
+        "orgId": "demo-org",
+        "fromId": "611715cd-f643-4a5d-b30f-7771c92ac61d",
+        "toId": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "928a424d-f39f-4bdb-b7ae-8eb0445e6113",
+        "orgId": "demo-org",
+        "fromId": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "4e55397a-6d6b-4077-a4a1-7cef270027f9",
+        "orgId": "demo-org",
+        "fromId": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "toId": "8e274485-de8e-45bb-914e-2796c21bde48",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "d27ec104-2609-4557-983d-5bb0c80aeb45",
+        "orgId": "demo-org",
+        "fromId": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "4bf96d84-5fd8-4231-b6c7-d5107ab50d2f",
+        "orgId": "demo-org",
+        "fromId": "405461c2-6fb5-448e-8a65-fe35f4c86946",
+        "toId": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "77a724f4-de23-413c-89da-e95fb94ba303",
+        "orgId": "demo-org",
+        "fromId": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "toId": "365e3c39-e83e-4634-948d-54f8b36538d4",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "b8e306ae-7275-4bb1-9e6a-7772e43429d1",
+        "orgId": "demo-org",
+        "fromId": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "toId": "0a9329d9-eb59-49b7-bab4-f312de9b8e9e",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "a507e661-bc76-4a18-90ad-2962c86b33f8",
+        "orgId": "demo-org",
+        "fromId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "183b3e6d-fd07-447a-ad65-bc65bcff2cbc",
+        "orgId": "demo-org",
+        "fromId": "b1ee42e4-5543-4e91-96c1-591100e90a3b",
+        "toId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "a1b7daf1-82b3-4400-bca6-c68b557acb4c",
+        "orgId": "demo-org",
+        "fromId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "toId": "db16983c-df21-4abe-ac22-071f511b4136",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "a758eb50-5633-4d32-80f6-1bbe1d9809c0",
+        "orgId": "demo-org",
+        "fromId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "toId": "8e274485-de8e-45bb-914e-2796c21bde48",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "fdbb68d0-5586-4c60-9e6b-85a603cbf61f",
+        "orgId": "demo-org",
+        "fromId": "54965e56-3e2d-4f85-a6f0-90f4b65a3147",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
+        "kind": "step_of",
+        "props": null
+      },
+      {
+        "id": "ef5954a1-5298-41e3-9abb-a212410e2227",
+        "orgId": "demo-org",
+        "fromId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "toId": "54965e56-3e2d-4f85-a6f0-90f4b65a3147",
+        "kind": "next",
+        "props": null
+      },
+      {
+        "id": "907961b2-b652-41f3-8e61-d39b42f0cb83",
+        "orgId": "demo-org",
+        "fromId": "54965e56-3e2d-4f85-a6f0-90f4b65a3147",
+        "toId": "02132d4b-0996-4b5e-b8b2-78c11f5542dd",
+        "kind": "runs_on",
+        "props": null
+      },
+      {
+        "id": "47d0babc-d031-4816-912e-8007728c7448",
+        "orgId": "demo-org",
+        "fromId": "54965e56-3e2d-4f85-a6f0-90f4b65a3147",
+        "toId": "0a9329d9-eb59-49b7-bab4-f312de9b8e9e",
+        "kind": "owned_by",
+        "props": null
+      },
+      {
+        "id": "f4c5467c-5cdf-45a2-b393-f09d2aaeb5d2",
+        "orgId": "demo-org",
+        "fromId": "539c19b8-c900-4d4d-9203-f30827b3ed27",
+        "toId": "3463191c-06f1-4b0e-82a7-519c02cca143",
+        "kind": "loops_back_to",
+        "props": null
+      },
+      {
+        "id": "fdff6abc-974f-473d-b04c-7accf50c20df",
+        "orgId": "demo-org",
+        "fromId": "9534f7f7-d0be-4b2b-8807-ba777884f49e",
+        "toId": "cd0f5b19-6fc2-4dab-a83d-b17a1794457e",
         "kind": "automates",
         "props": null
       },
       {
-        "id": "32e44402-8ed1-47f1-a753-76af7d57760e",
+        "id": "90b7d680-aa7c-45e0-97fa-c8cb539cc4f9",
         "orgId": "demo-org",
-        "fromId": "6d8e40b3-7dc8-45ae-9275-0d45acd8f299",
-        "toId": "ebe27f7e-15a7-4b83-919e-827f4f246fbb",
+        "fromId": "03b13698-607a-4f51-9d43-0b748d2ea8d6",
+        "toId": "6390c385-e51e-4cad-b645-57c3c5f889c7",
         "kind": "automates",
         "props": null
       },
       {
-        "id": "798671b2-a125-44b1-a524-f2102b371d44",
+        "id": "4f392e32-0f80-4e31-8f68-bdf692a80171",
         "orgId": "demo-org",
-        "fromId": "7689f214-8ea4-4605-a112-1a7c1bb99c21",
-        "toId": "57efb7f6-ed87-44cd-b2a3-aaf4aaa7e92e",
+        "fromId": "eb7da91b-c4f2-4959-9e3d-ccf54f644eb2",
+        "toId": "5f5b02d1-7630-475a-96af-ca3519d5797c",
+        "kind": "automates",
+        "props": null
+      },
+      {
+        "id": "6462830a-308c-49cd-b046-93d502317945",
+        "orgId": "demo-org",
+        "fromId": "234945f2-ea88-4381-b845-98be6751587c",
+        "toId": "6f13fc7d-ed4c-4819-959b-a694dbb3d226",
         "kind": "automates",
         "props": null
       }
@@ -1944,75 +2438,107 @@
   },
   "opportunities": [
     {
-      "id": "cb113548-1ea6-4085-934a-ca76b5a42138",
+      "id": "a0265e4a-f281-476b-a362-e98a01434164",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "title": "Automatizar Quote to Cash",
-      "description": "Etapas automatizáveis (código simples + agente) do processo Quote to Cash economizam ~2366.7h/mês (≈R$201167).",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Quote to Cash consomem ~466,7h/mês (≈R$ 21.630/mês de custo endereçável bruto; a economia depende da taxa de captura).",
       "processKey": "quote_to_cash",
       "bucket": "agent",
-      "monthlyHoursSaved": "2366.67",
-      "monthlyValueBrl": "201166.67",
+      "monthlyHoursSaved": "466.67",
+      "monthlyValueBrl": "21630.00",
       "effort": "L",
       "risk": "medium",
       "status": "proposed",
       "automationKey": null,
-      "createdAt": "2026-11-05T20:14:07.275Z"
+      "createdAt": "2026-12-19T21:26:17.560Z"
     },
     {
-      "id": "65bde201-8883-4e23-9482-9e86ca7c04da",
+      "id": "c4a7a1f1-1060-4c1d-a374-efb01243e999",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "title": "Eliminar etapa \"Post-mortem status meeting\" em Quote to Cash",
-      "description": "A etapa \"Post-mortem status meeting\" do processo Quote to Cash não agrega valor e pode ser eliminada: ~100.0h/mês (≈R$8500).",
+      "description": "A etapa \"Post-mortem status meeting\" do processo Quote to Cash não agrega valor e pode ser eliminada: ~100,0h/mês (≈R$ 4.635).",
       "processKey": "quote_to_cash",
       "bucket": "delete",
       "monthlyHoursSaved": "100.00",
-      "monthlyValueBrl": "8500.00",
+      "monthlyValueBrl": "4635.00",
       "effort": "S",
       "risk": "low",
       "status": "proposed",
       "automationKey": null,
-      "createdAt": "2026-11-05T20:14:07.278Z"
+      "createdAt": "2026-12-19T21:26:17.562Z"
     },
     {
-      "id": "3c3041b9-10b1-46cb-9135-686315ed634d",
+      "id": "2033ee5d-3109-4daf-893d-791a28a0ace6",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "title": "Automatizar Support Triage",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Support Triage consomem ~220,0h/mês (≈R$ 10.197/mês de custo endereçável bruto; a economia depende da taxa de captura).",
+      "processKey": "support_triage",
+      "bucket": "agent",
+      "monthlyHoursSaved": "220.00",
+      "monthlyValueBrl": "10197.00",
+      "effort": "L",
+      "risk": "low",
+      "status": "proposed",
+      "automationKey": "ticket_triage",
+      "createdAt": "2026-12-19T21:26:17.562Z"
+    },
+    {
+      "id": "1de62865-c2dc-46bb-9bc9-c8886852f647",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "title": "Automatizar Order Expedite",
-      "description": "Etapas automatizáveis (código simples + agente) do processo Order Expedite economizam ~600.0h/mês (≈R$51000).",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Order Expedite consomem ~600,0h/mês (≈R$ 27.810/mês de custo endereçável bruto; a economia depende da taxa de captura).",
       "processKey": "order_expedite",
       "bucket": "agent",
       "monthlyHoursSaved": "600.00",
-      "monthlyValueBrl": "51000.00",
+      "monthlyValueBrl": "27810.00",
       "effort": "L",
       "risk": "low",
       "status": "proposed",
       "automationKey": "order_expedite",
-      "createdAt": "2026-11-05T20:14:07.281Z"
+      "createdAt": "2026-12-19T21:26:17.563Z"
     },
     {
-      "id": "3f275827-f622-4f44-8dc1-8105fe4ee281",
+      "id": "ecb47fb6-f3b5-44b3-834a-47e483129e5b",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
-      "title": "Automatizar Support Triage",
-      "description": "Etapas automatizáveis (código simples + agente) do processo Support Triage economizam ~220.0h/mês (≈R$18700).",
-      "processKey": "support_triage",
-      "bucket": "agent",
-      "monthlyHoursSaved": "220.00",
-      "monthlyValueBrl": "18700.00",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "title": "Eliminar etapa \"Imprimir e colher visto do gerente\" em Contas a Pagar — triagem de faturas",
+      "description": "A etapa \"Imprimir e colher visto do gerente\" do processo Contas a Pagar — triagem de faturas não agrega valor e pode ser eliminada: ~125,0h/mês (≈R$ 5.794).",
+      "processKey": "ap_invoice_triage",
+      "bucket": "delete",
+      "monthlyHoursSaved": "125.00",
+      "monthlyValueBrl": "5793.75",
+      "effort": "S",
+      "risk": "low",
+      "status": "proposed",
+      "automationKey": null,
+      "createdAt": "2026-12-19T21:26:17.565Z"
+    },
+    {
+      "id": "c9b619ea-1f27-4991-a945-831e51a86277",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "title": "Automatizar Contas a Pagar — triagem de faturas",
+      "description": "Etapas automatizáveis (código simples + agente) do processo Contas a Pagar — triagem de faturas consomem ~375,0h/mês (≈R$ 17.381/mês de custo endereçável bruto; a economia depende da taxa de captura).",
+      "processKey": "ap_invoice_triage",
+      "bucket": "plain_code",
+      "monthlyHoursSaved": "375.00",
+      "monthlyValueBrl": "17381.25",
       "effort": "L",
       "risk": "low",
       "status": "deployed",
-      "automationKey": "ticket_triage",
-      "createdAt": "2026-11-05T20:14:07.279Z"
+      "automationKey": "ap_invoice_triage",
+      "createdAt": "2026-12-19T21:26:17.564Z"
     }
   ],
   "evalResult": {
-    "id": "19519fbe-e237-4c31-bd61-fcd9b275068d",
-    "evalSetId": "ca1dd9b6-b053-4abe-8262-0f69be79b382",
+    "id": "8539f580-fd27-4abd-ae2f-5866f1a68f3a",
+    "evalSetId": "ea718040-8aae-4d18-80df-00e7461d2d6d",
     "orgId": "demo-org",
-    "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+    "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
     "k": 3,
     "passRate": "1",
     "passAtK": "1",
@@ -2020,22 +2546,31 @@
       "items": [],
       "theoreticalPassAtK": 1
     },
-    "createdAt": "2026-11-05T20:14:07.307Z"
+    "createdAt": "2026-12-19T21:26:17.585Z"
   },
   "roi": {
-    "valueBrl": 155.83333333333331,
+    "usdBrl": {
+      "value": 5.6807,
+      "source": "PTAX de venda do Banco Central em 18/12/2026"
+    },
+    "valueBrl": 347.625,
     "anomalies": [],
-    "hoursSaved": 1.8333333333333333,
+    "hourlyCost": {
+      "source": "salário de admissão mediano de contador em 2025 (Novo CAGED, R$ 4.120) × 1,8 de encargos ÷ 160 h. Encargos e horas são premissas. Confirme com a folha",
+      "valueBrl": 46.35,
+      "isDefault": true
+    },
+    "hoursSaved": 7.5,
     "llmCostUsd": 0,
-    "automatedPct": 100,
+    "automatedPct": 65.21739130434783,
     "byDepartment": [
       {
-        "items": 10,
+        "items": 30,
         "costUsd": 0,
         "spendUsd": 0,
         "budgetUsd": null,
-        "department": "Suporte",
-        "hoursSaved": 1.8333333333333333,
+        "department": "Finanças",
+        "hoursSaved": 7.5,
         "budgetStatus": null
       },
       {
@@ -2048,181 +2583,635 @@
         "budgetStatus": null
       }
     ],
-    "itemsProcessed": 10,
-    "savingsPerItemBrl": 15.583333333333332,
-    "manualCostPerItemBrl": 15.583333333333332,
+    "itemsProcessed": 30,
+    "grossPerItemBrl": 11.5875,
+    "manualCostPerItemBrl": 11.5875,
     "costPerAutomatedItemBrl": 0
   },
   "usageEvents": [
     {
-      "id": "b117e211-f889-47c7-870d-442ec5ef3145",
+      "id": "ea24de71-9f4e-41fc-a69f-12bf4c1f1a9c",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "department": null,
       "kind": "llm",
       "model": "mock",
-      "inputTokens": 1354,
+      "inputTokens": 1699,
+      "outputTokens": 77,
+      "costUsd": "0",
+      "platformBilled": false,
+      "latencyMs": 0,
+      "items": null,
+      "itemsReceived": null,
+      "minutesSaved": null,
+      "createdAt": "2026-12-19T21:26:17.489Z"
+    },
+    {
+      "id": "34fe1cd3-a767-4349-9a65-52b5fb80d0f2",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 399,
+      "outputTokens": 81,
+      "costUsd": "0",
+      "platformBilled": false,
+      "latencyMs": 0,
+      "items": null,
+      "itemsReceived": null,
+      "minutesSaved": null,
+      "createdAt": "2026-12-19T21:26:17.554Z"
+    },
+    {
+      "id": "c3641bd9-9bf3-406e-82ad-bc99e80a9cad",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 141,
       "outputTokens": 58,
       "costUsd": "0",
+      "platformBilled": false,
       "latencyMs": 0,
       "items": null,
+      "itemsReceived": null,
       "minutesSaved": null,
-      "createdAt": "2026-11-05T20:14:07.180Z"
+      "createdAt": "2026-12-19T21:26:17.560Z"
     },
     {
-      "id": "5967bab9-f511-4e54-ac99-79829d895dd2",
+      "id": "657051a8-a75e-40e9-ace3-39576f5cdafc",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "department": null,
       "kind": "llm",
       "model": "mock",
-      "inputTokens": 121,
-      "outputTokens": 41,
-      "costUsd": "0",
-      "latencyMs": 0,
-      "items": null,
-      "minutesSaved": null,
-      "createdAt": "2026-11-05T20:14:07.275Z"
-    },
-    {
-      "id": "3fab030f-9543-449a-b228-04f56ec5ab7f",
-      "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
-      "department": null,
-      "kind": "llm",
-      "model": "mock",
-      "inputTokens": 129,
+      "inputTokens": 150,
       "outputTokens": 55,
       "costUsd": "0",
+      "platformBilled": false,
       "latencyMs": 0,
       "items": null,
+      "itemsReceived": null,
       "minutesSaved": null,
-      "createdAt": "2026-11-05T20:14:07.277Z"
+      "createdAt": "2026-12-19T21:26:17.561Z"
     },
     {
-      "id": "7fa1a142-8b11-48cc-8f97-5aab5444d589",
+      "id": "21f95ef8-5545-4757-8956-dabf1fa7821d",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "department": null,
       "kind": "llm",
       "model": "mock",
-      "inputTokens": 121,
-      "outputTokens": 41,
+      "inputTokens": 142,
+      "outputTokens": 59,
       "costUsd": "0",
+      "platformBilled": false,
       "latencyMs": 0,
       "items": null,
+      "itemsReceived": null,
       "minutesSaved": null,
-      "createdAt": "2026-11-05T20:14:07.278Z"
+      "createdAt": "2026-12-19T21:26:17.562Z"
     },
     {
-      "id": "3b3cd604-7b0c-4370-9d90-1f2a4596b442",
+      "id": "e587ae3a-3c8f-4a9c-bd6c-3b06afbceeff",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "department": null,
       "kind": "llm",
       "model": "mock",
-      "inputTokens": 121,
-      "outputTokens": 41,
+      "inputTokens": 142,
+      "outputTokens": 59,
       "costUsd": "0",
+      "platformBilled": false,
       "latencyMs": 0,
       "items": null,
+      "itemsReceived": null,
       "minutesSaved": null,
-      "createdAt": "2026-11-05T20:14:07.281Z"
+      "createdAt": "2026-12-19T21:26:17.563Z"
     },
     {
-      "id": "5df03048-2bc3-48f7-999a-175b201b788c",
+      "id": "c8dcbf92-fbc4-4323-8408-3208e5bdb1ca",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
-      "department": "Suporte",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 148,
+      "outputTokens": 69,
+      "costUsd": "0",
+      "platformBilled": false,
+      "latencyMs": 0,
+      "items": null,
+      "itemsReceived": null,
+      "minutesSaved": null,
+      "createdAt": "2026-12-19T21:26:17.564Z"
+    },
+    {
+      "id": "73202d71-9c72-4ca6-9d17-22f6f8fa2286",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "department": null,
+      "kind": "llm",
+      "model": "mock",
+      "inputTokens": 158,
+      "outputTokens": 70,
+      "costUsd": "0",
+      "platformBilled": false,
+      "latencyMs": 0,
+      "items": null,
+      "itemsReceived": null,
+      "minutesSaved": null,
+      "createdAt": "2026-12-19T21:26:17.565Z"
+    },
+    {
+      "id": "72980330-8ca5-499b-b7c6-96f7df0865eb",
+      "orgId": "demo-org",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
+      "department": "Finanças",
       "kind": "automation",
-      "model": "ticket_triage",
+      "model": "ap_invoice_triage",
       "inputTokens": null,
       "outputTokens": null,
       "costUsd": null,
+      "platformBilled": false,
       "latencyMs": null,
-      "items": 10,
-      "minutesSaved": "110",
-      "createdAt": "2026-11-05T20:14:07.325Z"
+      "items": 30,
+      "itemsReceived": 46,
+      "minutesSaved": "450",
+      "createdAt": "2026-12-19T21:26:17.595Z"
     }
   ],
   "steps": [
     {
       "node": "discover",
       "status": "ok",
-      "summary": "Operação mapeada: 10 sistemas, 3 processos, 3 bases de dados.",
-      "ms": 8
+      "summary": "Operação mapeada: 11 sistemas, 4 processos, 4 bases de dados.",
+      "ms": 4
     },
     {
       "node": "map",
       "status": "ok",
-      "summary": "3 processos mapeados no Operating Graph (7 loops de retrabalho).",
-      "ms": 84
+      "summary": "4 processos mapeados no Operating Graph (8 loops de retrabalho).",
+      "ms": 46
+    },
+    {
+      "node": "diagnose",
+      "status": "ok",
+      "summary": "State of Work v1: custo endereçável bruto de R$ 839.491 a R$ 1.259.237/ano (base R$ 1.049.364) (custo-hora padrão, sem dado do cliente).",
+      "ms": 16
     },
     {
       "node": "prioritize",
       "status": "ok",
-      "summary": "4 oportunidades ranqueadas; topo ~R$67056/mês.",
-      "ms": 11
+      "summary": "6 oportunidades ranqueadas; topo com custo endereçável bruto de ~R$ 27.810/mês.",
+      "ms": 7
     },
     {
       "node": "approve_plan",
       "status": "ok",
-      "summary": "Plano proposto: Automatizar Support Triage (~R$18700.00/mês) — aguardando humano.",
-      "ms": 3
+      "summary": "Plano proposto: Automatizar Contas a Pagar — triagem de faturas (custo endereçável bruto de ~R$ 17.381/mês). Aguarda uma pessoa aprovar.",
+      "ms": 1
     },
     {
       "node": "design",
       "status": "ok",
-      "summary": "Eval set montado com 10 casos rotulados.",
-      "ms": 5
+      "summary": "Avaliação montada com 46 casos rotulados.",
+      "ms": 8
     },
     {
       "node": "eval",
       "status": "ok",
-      "summary": "Eval ticket_triage: pass_rate=1.00, pass@3=1.00 ≥ threshold 0.9 → seguir para aprovação de deploy.",
-      "ms": 3
+      "summary": "100% de acerto em 46 casos (mínimo: 90%). Segue para a aprovação da implantação.",
+      "ms": 1
     },
     {
       "node": "approve_deploy",
       "status": "ok",
-      "summary": "Deploy pendente de aprovação (eval pass_rate=1.00).",
-      "ms": 0
+      "summary": "Implantação à espera de aprovação (100% de acerto na avaliação).",
+      "ms": 1
     },
     {
       "node": "deploy",
       "status": "ok",
-      "summary": "Agente Ticket triage ativo em produção.",
-      "ms": 2
+      "summary": "Agente Triagem de faturas (contas a pagar) ativo em produção.",
+      "ms": 1
     },
     {
       "node": "observe",
       "status": "ok",
-      "summary": "10/10 itens automatizados (~1.8h economizadas).",
-      "ms": 4
+      "summary": "No histórico da empresa, 30 de 46 itens resolvidos sem intervenção (7,5 h liberadas).",
+      "ms": 3
     },
     {
       "node": "improve",
       "status": "ok",
-      "summary": "1 recomendações geradas para o próximo ciclo.",
+      "summary": "Recomendações para o próximo ciclo: 1.",
       "ms": 1
     }
   ],
+  "stateOfWork": {
+    "narrative": {
+      "source": "model",
+      "findings": [
+        "Order Expedite: R$ 333.720/ano no cenário base.",
+        "Quote to Cash: R$ 315.180/ano no cenário base.",
+        "Contas a Pagar — triagem de faturas: R$ 278.100/ano no cenário base."
+      ],
+      "headline": "Custo endereçável bruto entre R$ 839.491 e R$ 1.259.237 por ano (base R$ 1.049.364) (custo-hora padrão, sem dado do cliente)."
+    },
+    "processes": [
+      {
+        "key": "order_expedite",
+        "name": "Order Expedite",
+        "pack": null,
+        "indicators": [
+          {
+            "id": "process_hours_month",
+            "name": "Horas de trabalho por mês",
+            "unit": "h/mês",
+            "value": 1000,
+            "formula": "Σ minutos por etapa × volume mensal ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "volumePerMonth"
+            ]
+          },
+          {
+            "id": "automatable_share",
+            "name": "Parcela automatizável do tempo",
+            "unit": "%",
+            "value": 0.6,
+            "formula": "minutos em etapas código/agente ÷ minutos totais",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket"
+            ]
+          },
+          {
+            "id": "rework_loops",
+            "name": "Loops de retrabalho",
+            "unit": "n",
+            "value": 0,
+            "formula": "nº de etapas que voltam a uma etapa anterior",
+            "sourceFields": [
+              "steps.loopsBackTo"
+            ]
+          },
+          {
+            "id": "delete_hours_month",
+            "name": "Horas em etapas que não deveriam existir",
+            "unit": "h/mês",
+            "value": 0,
+            "formula": "Σ minutos em etapas do bucket eliminar × volume ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket",
+              "volumePerMonth"
+            ]
+          }
+        ],
+        "costFormula": "minutos endereçáveis por item × faixa de tempo × volume mensal × 12 ÷ 60 × custo-hora",
+        "volumeSource": "snapshot dos conectores (demo) em 2026-12-19",
+        "volumePerMonth": 2000,
+        "bottleneckCostBrl": {
+          "base": 333720,
+          "optimistic": 400464,
+          "conservative": 266976
+        },
+        "unquantifiedLoops": [],
+        "addressableHoursMonth": 600,
+        "addressableMinutesPerItem": 18
+      },
+      {
+        "key": "quote_to_cash",
+        "name": "Quote to Cash",
+        "pack": null,
+        "indicators": [
+          {
+            "id": "process_hours_month",
+            "name": "Horas de trabalho por mês",
+            "unit": "h/mês",
+            "value": 35666.666666666664,
+            "formula": "Σ minutos por etapa × volume mensal ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "volumePerMonth"
+            ]
+          },
+          {
+            "id": "automatable_share",
+            "name": "Parcela automatizável do tempo",
+            "unit": "%",
+            "value": 0.013084112149532711,
+            "formula": "minutos em etapas código/agente ÷ minutos totais",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket"
+            ]
+          },
+          {
+            "id": "rework_loops",
+            "name": "Loops de retrabalho",
+            "unit": "n",
+            "value": 7,
+            "formula": "nº de etapas que voltam a uma etapa anterior",
+            "sourceFields": [
+              "steps.loopsBackTo"
+            ]
+          },
+          {
+            "id": "delete_hours_month",
+            "name": "Horas em etapas que não deveriam existir",
+            "unit": "h/mês",
+            "value": 100,
+            "formula": "Σ minutos em etapas do bucket eliminar × volume ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket",
+              "volumePerMonth"
+            ]
+          }
+        ],
+        "costFormula": "minutos endereçáveis por item × faixa de tempo × volume mensal × 12 ÷ 60 × custo-hora",
+        "volumeSource": "snapshot dos conectores (demo) em 2026-12-19",
+        "volumePerMonth": 400,
+        "bottleneckCostBrl": {
+          "base": 315180,
+          "optimistic": 378216,
+          "conservative": 252144
+        },
+        "unquantifiedLoops": [
+          {
+            "id": "4",
+            "name": "Pricing exception check",
+            "bucket": "agent",
+            "minutes": 10,
+            "loopsBackTo": "1"
+          },
+          {
+            "id": "6",
+            "name": "Legal clause check",
+            "bucket": "agent",
+            "minutes": 240,
+            "loopsBackTo": "5"
+          },
+          {
+            "id": "10",
+            "name": "Negotiate terms",
+            "bucket": "human",
+            "minutes": 2880,
+            "loopsBackTo": "5"
+          },
+          {
+            "id": "11",
+            "name": "Revise quote",
+            "bucket": "plain_code",
+            "minutes": 20,
+            "loopsBackTo": "1"
+          },
+          {
+            "id": "12",
+            "name": "Re-approve discount",
+            "bucket": "human",
+            "minutes": 60,
+            "loopsBackTo": "5"
+          },
+          {
+            "id": "14",
+            "name": "Sign",
+            "bucket": "human",
+            "minutes": 1440,
+            "loopsBackTo": "10"
+          },
+          {
+            "id": "18",
+            "name": "Reconcile payment",
+            "bucket": "plain_code",
+            "minutes": 15,
+            "loopsBackTo": "17"
+          }
+        ],
+        "addressableHoursMonth": 566.6666666666666,
+        "addressableMinutesPerItem": 85
+      },
+      {
+        "key": "ap_invoice_triage",
+        "name": "Contas a Pagar — triagem de faturas",
+        "pack": "contabil",
+        "indicators": [
+          {
+            "id": "process_hours_month",
+            "name": "Horas de trabalho por mês",
+            "unit": "h/mês",
+            "value": 950,
+            "formula": "Σ minutos por etapa × volume mensal ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "volumePerMonth"
+            ]
+          },
+          {
+            "id": "automatable_share",
+            "name": "Parcela automatizável do tempo",
+            "unit": "%",
+            "value": 0.39473684210526316,
+            "formula": "minutos em etapas código/agente ÷ minutos totais",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket"
+            ]
+          },
+          {
+            "id": "rework_loops",
+            "name": "Loops de retrabalho",
+            "unit": "n",
+            "value": 1,
+            "formula": "nº de etapas que voltam a uma etapa anterior",
+            "sourceFields": [
+              "steps.loopsBackTo"
+            ]
+          },
+          {
+            "id": "delete_hours_month",
+            "name": "Horas em etapas que não deveriam existir",
+            "unit": "h/mês",
+            "value": 125,
+            "formula": "Σ minutos em etapas do bucket eliminar × volume ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket",
+              "volumePerMonth"
+            ]
+          },
+          {
+            "id": "ap_touchless_rate",
+            "name": "Faturas sem toque humano",
+            "unit": "%",
+            "value": 0.6521739130434783,
+            "formula": "faturas decididas sem revisão humana ÷ faturas do período",
+            "sampleSize": 46,
+            "sourceFields": [
+              "ap_invoices.*"
+            ]
+          },
+          {
+            "id": "ap_no_po_rate",
+            "name": "Faturas sem pedido de compra",
+            "unit": "%",
+            "value": 0.13043478260869565,
+            "formula": "faturas sem nº de pedido ÷ faturas do período",
+            "sampleSize": 46,
+            "sourceFields": [
+              "ap_invoices.po_number"
+            ]
+          },
+          {
+            "id": "ap_mismatch_rate",
+            "name": "Divergência de valor acima de 2%",
+            "unit": "%",
+            "value": 0.15,
+            "formula": "faturas com |valor − pedido| ÷ pedido > 2% ÷ faturas com pedido",
+            "sampleSize": 46,
+            "sourceFields": [
+              "ap_invoices.invoice_amount_brl",
+              "ap_invoices.po_amount_brl"
+            ]
+          },
+          {
+            "id": "ap_duplicate_rate",
+            "name": "Faturas duplicadas barradas",
+            "unit": "%",
+            "value": 0.08695652173913043,
+            "formula": "mesmo fornecedor e valor em até 30 dias ÷ faturas do período",
+            "sampleSize": 46,
+            "sourceFields": [
+              "ap_invoices.vendor_id",
+              "ap_invoices.invoice_amount_brl",
+              "ap_invoices.issue_date"
+            ]
+          }
+        ],
+        "costFormula": "minutos endereçáveis por item × faixa de tempo × volume mensal × 12 ÷ 60 × custo-hora",
+        "volumeSource": "snapshot dos conectores (demo) em 2026-12-19",
+        "volumePerMonth": 1500,
+        "bottleneckCostBrl": {
+          "base": 278100,
+          "optimistic": 333720,
+          "conservative": 222480
+        },
+        "unquantifiedLoops": [
+          {
+            "id": "7",
+            "name": "Resolver divergência com fornecedor",
+            "bucket": "human",
+            "minutes": 15,
+            "loopsBackTo": "3"
+          }
+        ],
+        "addressableHoursMonth": 500,
+        "addressableMinutesPerItem": 20
+      },
+      {
+        "key": "support_triage",
+        "name": "Support Triage",
+        "pack": null,
+        "indicators": [
+          {
+            "id": "process_hours_month",
+            "name": "Horas de trabalho por mês",
+            "unit": "h/mês",
+            "value": 400,
+            "formula": "Σ minutos por etapa × volume mensal ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "volumePerMonth"
+            ]
+          },
+          {
+            "id": "automatable_share",
+            "name": "Parcela automatizável do tempo",
+            "unit": "%",
+            "value": 0.55,
+            "formula": "minutos em etapas código/agente ÷ minutos totais",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket"
+            ]
+          },
+          {
+            "id": "rework_loops",
+            "name": "Loops de retrabalho",
+            "unit": "n",
+            "value": 0,
+            "formula": "nº de etapas que voltam a uma etapa anterior",
+            "sourceFields": [
+              "steps.loopsBackTo"
+            ]
+          },
+          {
+            "id": "delete_hours_month",
+            "name": "Horas em etapas que não deveriam existir",
+            "unit": "h/mês",
+            "value": 0,
+            "formula": "Σ minutos em etapas do bucket eliminar × volume ÷ 60",
+            "sourceFields": [
+              "steps.minutes",
+              "steps.bucket",
+              "volumePerMonth"
+            ]
+          }
+        ],
+        "costFormula": "minutos endereçáveis por item × faixa de tempo × volume mensal × 12 ÷ 60 × custo-hora",
+        "volumeSource": "snapshot dos conectores (demo) em 2026-12-19",
+        "volumePerMonth": 1200,
+        "bottleneckCostBrl": {
+          "base": 122364,
+          "optimistic": 146836.8,
+          "conservative": 97891.2
+        },
+        "unquantifiedLoops": [],
+        "addressableHoursMonth": 220,
+        "addressableMinutesPerItem": 11
+      }
+    ],
+    "hourlyCost": {
+      "source": "salário de admissão mediano de contador em 2025 (Novo CAGED, R$ 4.120) × 1,8 de encargos ÷ 160 h. Encargos e horas são premissas. Confirme com a folha",
+      "valueBrl": 46.35,
+      "isDefault": true
+    },
+    "assumptions": [
+      "Custo-hora de R$ 46 (fonte: salário de admissão mediano de contador em 2025 (Novo CAGED, R$ 4.120) × 1,8 de encargos ÷ 160 h. Encargos e horas são premissas. Confirme com a folha); o mesmo nos três cenários.",
+      "Volumes e tempos por etapa: snapshot dos conectores (demo) em 2026-12-19.",
+      "A faixa de −20% (conservador) a +20% (otimista) nos tempos é premissa, não medida: o snapshot traz tempos típicos sem dispersão.",
+      "Custo endereçável bruto = tempo em etapas código/agente e em etapas a eliminar, no caminho principal. Etapas humanas ficam fora. Não é economia: a economia é esse custo × a taxa de captura.",
+      "Etapas de retrabalho ou exceção (que voltam a uma etapa anterior) ficam fora do R$ até medir a taxa de retorno: 8 no total.",
+      "Indicadores do pack contabil calculados sobre 46 registros do cliente."
+    ],
+    "generatedAt": "2026-12-19T21:26:17.555Z",
+    "totalBottleneckCostBrl": {
+      "base": 1049364,
+      "optimistic": 1259236.8,
+      "conservative": 839491.2
+    }
+  },
   "learnings": [
     {
-      "id": "7efeaf26-d67b-4b6f-b455-98943d6b57a9",
+      "id": "3905ca8e-dfa7-4dd5-9325-e266e32a37a2",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "kind": "insight",
-      "content": "Backlog após o ciclo: 3 oportunidades ainda não endereçadas.",
-      "createdAt": "2026-11-05T20:14:07.331Z"
+      "content": "Oportunidades que restam depois do ciclo: 5.",
+      "createdAt": "2026-12-19T21:26:17.600Z"
     },
     {
-      "id": "90809c5f-46f3-444b-8e0d-51c224856eaa",
+      "id": "f5be28b6-a613-4227-aa4f-96e4e931a3a3",
       "orgId": "demo-org",
-      "runId": "ee780e5d-0f21-4d5b-b1b0-116e8a566441",
+      "runId": "269f49e7-76d0-4f3b-8127-34482d68202d",
       "kind": "insight",
-      "content": "Ciclo automatizou 10 itens (~1.8h).",
-      "createdAt": "2026-11-05T20:14:07.332Z"
+      "content": "O ciclo automatizou 30 itens (7,5 h liberadas).",
+      "createdAt": "2026-12-19T21:26:17.600Z"
     }
   ]
 }

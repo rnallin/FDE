@@ -103,7 +103,6 @@ async function main() {
       pains:
         "propostas lentas, triagem de suporte manual, pedidos urgentes perdidos",
       goals: "reduzir tempo de cotação, automatizar triagem, priorizar pedidos",
-      answers: { hourlyCostBrl: 85 },
       createdBy: existing.id,
     });
     console.log("created briefing");

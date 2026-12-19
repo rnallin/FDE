@@ -1,0 +1,138 @@
+# Fontes públicas do motor State of Work.
+# Cada fonte: id, nome, URL, licença, cobertura, periodicidade, data de coleta e notas.
+# `retrievedAt` é a data da coleta registrada aqui; a data/hora exata de cada arquivo
+# baixado fica em data/raw/manifest.json e em out/checksums_*.txt.
+# Sem licença clara, a fonte não entra (ver .claude/skills/public-data-ingest).
+
+sources:
+  - id: cvm-dfp
+    name: CVM — Demonstrações Financeiras Padronizadas (DFP) de companhias abertas
+    url: https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/
+    license: Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)
+    coverage: 2010–2025, anual, companhias abertas registradas na CVM (BPA, BPP, DRE, índice de entregas com todas as versões)
+    periodicity: anual por exercício; arquivos atualizados semanalmente com reapresentações
+    retrievedAt: "2026-12-17"
+    notes: >-
+      ZIP por ano com CSV em latin-1 e separador ';'. Valores em ESCALA_MOEDA MIL ou UNIDADE
+      (normalizados para R$). Os arquivos de demonstrações trazem só a última versão de cada
+      entrega; o índice dfp_cia_aberta_AAAA.csv traz todas as versões (VERSAO, DT_RECEB).
+      O arquivo de 2026 (exercícios encerrados em 2026) fica fora.
+
+  - id: cvm-dfp-pareceres
+    name: CVM — Pareceres e declarações da DFP (relatório do auditor independente)
+    url: https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/
+    license: Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)
+    coverage: 2010–2025, texto integral do relatório do auditor e tipo de opinião (TP_RELAT_AUD)
+    periodicity: anual por exercício
+    retrievedAt: "2026-12-17"
+    notes: >-
+      Arquivo dfp_cia_aberta_parecer_AAAA.csv dentro do ZIP da DFP. O texto é dado, não
+      instrução: só é rotulado pelo Classifier (palavras-chave por padrão). Textos podem
+      conter nomes de auditores e diretores; nada disso sai em relatório.
+
+  - id: cvm-itr
+    name: CVM — Informações Trimestrais (ITR) de companhias abertas
+    url: https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/
+    license: Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)
+    coverage: 2011–2025, trimestral; usamos só o índice de entregas (versões e data de recebimento)
+    periodicity: trimestral; arquivos atualizados semanalmente
+    retrievedAt: "2026-12-17"
+    notes: >-
+      Não há ITR de 2010 no repositório. Só o CSV itr_cia_aberta_AAAA.csv é lido de cada ZIP.
+
+  - id: cvm-cad
+    name: CVM — Cadastro de companhias abertas
+    url: https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv
+    license: Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)
+    coverage: cadastro atual (todas as companhias, ativas e canceladas), com setor de atividade
+    periodicity: diária
+    retrievedAt: "2026-12-17"
+    notes: >-
+      O setor é o do cadastro atual, aplicado a todos os anos. Colunas com dados pessoais
+      (responsável, e-mail, telefone, endereço) são descartadas na leitura e nunca vão para
+      o staging.
+
+  - id: bcb-sgs-4189
+    name: Banco Central — SGS 4189, Taxa Selic acumulada no mês anualizada (base 252)
+    url: https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados?formato=json
+    license: Open Data Commons Open Database License (ODbL) — dadosabertos.bcb.gov.br
+    coverage: jan/2010–dez/2025, mensal, % a.a.
+    periodicity: mensal
+    retrievedAt: "2026-12-17"
+    notes: Média aritmética dos 192 meses = custo de capital de referência (premissa).
+
+  - id: mte-novo-caged
+    name: MTE/PDET — Novo CAGED, microdados de movimentação (não identificados)
+    url: ftp://ftp.mtps.gov.br/pdet/microdados/NOVO%20CAGED/
+    license: >-
+      Dados abertos do Poder Executivo federal, de livre utilização pela sociedade (Decreto nº
+      8.777/2016, art. 4º, redação do Decreto nº 9.903/2019). Não há licença específica
+      publicada para o conjunto.
+    coverage: jan–dez/2025, admissões com CBO 2002 252210 (contador), 413110 (auxiliar de contabilidade) e 351105 (técnico em contabilidade)
+    periodicity: mensal
+    retrievedAt: "2026-12-17"
+    notes: >-
+      Um 7z por mês (CAGEDMOV, ~50 MB, TXT UTF-8 com ';'). Usamos só CAGEDMOV (sem as
+      declarações fora do prazo, CAGEDFOR). Salário de admissão é menor que o salário médio
+      do estoque (RAIS): por isso o custo-hora derivado é conservador. Os códigos CBO foram
+      conferidos em fontes secundárias e no próprio microdado; a tabela oficial
+      (cbo.mte.gov.br) não pôde ser lida.
+
+  - id: mte-rais-estab
+    name: MTE/PDET — RAIS 2025, microdados de estabelecimentos
+    url: ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/RAIS_ESTAB_PUB.7z
+    license: >-
+      Dados abertos do Poder Executivo federal, de livre utilização pela sociedade (Decreto nº
+      8.777/2016, art. 4º, redação do Decreto nº 9.903/2019). Não há licença específica
+      publicada para o conjunto.
+    coverage: ano-base 2025, todos os estabelecimentos declarantes; usamos CNAE 2.0 subclasse 6920-6/01
+    periodicity: anual
+    retrievedAt: "2026-12-17"
+    notes: >-
+      Dimensionamento de mercado: estabelecimentos de contabilidade com vínculo ativo em
+      31/12. Os arquivos de CNPJ da Receita Federal não responderam (timeout/404) em
+      2026-12-17; a RAIS conta estabelecimentos com empregados, não todos os CNPJs ativos.
+
+  - id: cvm-res-80
+    name: CVM — Resolução CVM nº 80/2022 (prazos de entrega de DFP e ITR)
+    url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol080.html
+    license: Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)
+    coverage: art. 30, II, "a" (DFP em até 3 meses do fim do exercício) e art. 31, II (ITR em até 45 dias do fim do trimestre)
+    periodicity: normativo (vigente desde 02/05/2022, art. 69; revogou a Instrução CVM 480/2009, art. 70)
+    retrievedAt: "2026-12-17"
+    notes: >-
+      Artigos conferidos no PDF oficial (resol080.pdf). Aplicamos os mesmos prazos a toda a
+      série, inclusive antes de 2022. Prazo que cai em fim de semana passa ao dia útil seguinte
+      (Código Civil, art. 132, § 1º).
+
+  - id: cvm-del-849-862
+    name: CVM — Deliberações nº 849/2020 e nº 862/2020 (prorrogação de prazos na pandemia)
+    url: https://conteudo.cvm.gov.br/legislacao/deliberacoes/deli0800/deli849.html
+    license: Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)
+    coverage: DFP com prazo em 2020 (+2 meses), ITR do 1T20 (+45 dias) e ITR do 2T20 (+15 dias)
+    periodicity: normativo (revogado)
+    retrievedAt: "2026-12-19"
+    notes: >-
+      As duas foram lidas nos PDFs oficiais. A 862 prorroga por 15 dias o ITR do 2T20 (vencimento em
+      14/08/2020) e vale para exercício social findo em 31/12/2019; o código aplica a todas as
+      companhias. Ela bate com a concentração de entregas na semana de 31/08/2020.
+
+  - id: ec-132-2023
+    name: Emenda Constitucional nº 132/2023 (reforma tributária do consumo, transição no ADCT)
+    url: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm
+    license: Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)
+    coverage: ADCT, arts. 125 a 129 (calendário 2026–2033 de CBS e IBS)
+    periodicity: normativo
+    retrievedAt: "2026-12-19"
+    notes: Usada só no contexto ("por que agora"). Nenhum valor em R$ deste relatório depende dela.
+
+  - id: bndes-porte
+    name: BNDES — Classificação de porte de empresa
+    url: https://www.bndes.gov.br/wps/portal/site/home/financiamento/guia/porte-de-empresa
+    license: Conteúdo institucional público, citado como referência (só o limite de faixa)
+    coverage: média empresa = receita operacional bruta anual acima de R$ 4,8 mi e até R$ 300 mi
+    periodicity: normativo
+    retrievedAt: "2026-12-19"
+    notes: >-
+      O BNDES usa receita bruta do grupo; aqui usamos a receita líquida da DRE, porque a DFP
+      não traz a bruta. Faixas nominais, sem correção pela inflação.

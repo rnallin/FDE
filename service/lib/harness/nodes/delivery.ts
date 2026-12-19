@@ -11,12 +11,19 @@ import {
 } from "@/lib/db/schema";
 import { automations, type Automation } from "@/lib/automations";
 import { runEval, persistEvalResult } from "@/lib/evals/harness";
+import { num, pct } from "@/lib/format";
+import { processCostBasis } from "@/lib/audit/process";
 import { summarizeRoi } from "@/lib/roi/metrics";
 import { audit } from "@/lib/governance/audit";
 import { upsertNode } from "../graphBuilder";
+import { loadDatasetRows } from "../datasets";
 import type { GraphNode, RunState, HarnessContext } from "../types";
 
+/** Minimum eval pass rate for a deploy (AGENTS.md rule 7). */
+const PASS_THRESHOLD = 0.9;
+
 const DEPARTMENT_BY_AUTOMATION: Record<string, string> = {
+  ap_invoice_triage: "Finanças",
   ticket_triage: "Suporte",
   order_expedite: "Operações",
 };
@@ -31,25 +38,14 @@ async function selectedOpportunity(ctx: HarnessContext, state: RunState) {
   return opp ?? null;
 }
 
-async function labeledRows(
+function labeledRows(
   ctx: HarnessContext,
   state: RunState,
+  automation: Automation,
 ): Promise<Record<string, unknown>[]> {
-  const ds = state.snapshot?.datasets.find(
-    (d) => d.columns.includes("category") && d.columns.includes("priority"),
-  );
-  if (!ds) return [];
-  for (const connector of ctx.connectors) {
-    const tools = await connector.listTools();
-    const tool = tools.find(
-      (t) => t.kind === "read" && t.name === `list_${ds.key}`,
-    );
-    if (tool) {
-      const rows = await connector.callTool(tool.name, {});
-      if (Array.isArray(rows)) return rows as Record<string, unknown>[];
-    }
-  }
-  return ds.sample;
+  const matches = automation.labels?.matches;
+  if (!matches) return Promise.resolve([]);
+  return loadDatasetRows(ctx, state.snapshot, matches);
 }
 
 export const design: GraphNode = {
@@ -60,7 +56,7 @@ export const design: GraphNode = {
     if (!opp?.automationKey) return { fail: "no automation selected", state };
     const automation = automations[opp.automationKey];
     if (!automation) return { fail: `unknown automation ${opp.automationKey}`, state };
-    if (!automation.hasLabels) {
+    if (!automation.hasLabels || !automation.labels) {
       return {
         next: "improve",
         state: {
@@ -81,7 +77,8 @@ export const design: GraphNode = {
       .update(opportunities)
       .set({ status: "in_eval" })
       .where(eq(opportunities.id, opp.id));
-    const rows = await labeledRows(ctx, state);
+    const rows = await labeledRows(ctx, state, automation);
+    const cases = automation.labels.toCases(rows);
     const [set] = await ctx.db
       .insert(evalSets)
       .values({
@@ -90,17 +87,12 @@ export const design: GraphNode = {
         name: `${opp.automationKey} eval`,
       })
       .returning({ id: evalSets.id });
-    for (const r of rows) {
+    for (const c of cases) {
       await ctx.db.insert(evalCases).values({
         evalSetId: set.id,
         orgId: ctx.actor.orgId,
-        input: {
-          ticket_id: r.ticket_id,
-          channel: r.channel,
-          subject: r.subject,
-          body: r.body,
-        },
-        expected: { category: r.category, priority: r.priority },
+        input: c.input,
+        expected: c.expected,
       });
     }
     return {
@@ -110,9 +102,9 @@ export const design: GraphNode = {
         evalSetId: set.id,
         stepSummaries: {
           ...state.stepSummaries,
-          design: `Eval set montado com ${rows.length} casos rotulados.`,
+          design: `Avaliação montada com ${cases.length} casos rotulados.`,
         },
-        log: [...state.log, `design: eval set com ${rows.length} casos`],
+        log: [...state.log, `design: eval set com ${cases.length} casos`],
       },
     };
   },
@@ -143,13 +135,13 @@ export const evalNode: GraphNode = {
       k: 3,
       outcome,
     });
-    const passed = outcome.passRate >= 0.9;
-    const rationale = `Eval ${opp.automationKey}: pass_rate=${outcome.passRate.toFixed(2)}, pass@3=${outcome.passAtK.toFixed(2)} ${passed ? "≥" : "<"} threshold 0.9 → ${passed ? "seguir para aprovação de deploy" : "bloquear deploy e revisar falhas"}.`;
+    const passed = outcome.passRate >= PASS_THRESHOLD;
+    const rationale = `${pct(outcome.passRate)} de acerto em ${cases.length} casos (mínimo: ${pct(PASS_THRESHOLD)}). ${passed ? "Segue para a aprovação da implantação." : "Implantação bloqueada até revisar as falhas."}`;
     await audit(ctx.db, ctx.actor, "eval.completed", resultId, {
       rationale,
       passRate: outcome.passRate,
       passAtK: outcome.passAtK,
-      threshold: 0.9,
+      threshold: PASS_THRESHOLD,
       passed,
     });
     const nextState = {
@@ -169,7 +161,7 @@ export const evalNode: GraphNode = {
           ...nextState,
           recommendations: [
             ...(state.recommendations ?? []),
-            `pass_rate ${outcome.passRate.toFixed(2)} below 0.9 — revisar falhas antes do deploy`,
+            `acerto de ${pct(outcome.passRate)}, abaixo do mínimo: revisar as falhas antes de implantar`,
           ],
         },
       };
@@ -235,17 +227,19 @@ export const observe: GraphNode = {
     const opp = await selectedOpportunity(ctx, state);
     if (!opp?.automationKey) return { fail: "no automation deployed", state };
     const automation = automations[opp.automationKey];
-    const rows = await labeledRows(ctx, state);
+    const rows = await labeledRows(ctx, state, automation);
+    const inputs = automation.labels
+      ? automation.labels.toCases(rows).map((c) => c.input)
+      : rows;
     const proc = state.snapshot?.processes.find(
       (p) => p.key === opp.processKey,
     );
-    const baselineMinutes = (proc?.steps ?? [])
-      .filter((s) => s.bucket === "agent" || s.bucket === "plain_code")
-      .reduce((sum, s) => sum + s.minutes, 0);
+    // same basis as the diagnosis: loop steps do not happen on every item
+    const baselineMinutes = proc ? processCostBasis(proc).automatableMinutes : 0;
     let automated = 0;
-    for (const r of rows) {
-      const out = automation.run(r) as { route?: string };
-      if (out.route !== "manual_review") automated++;
+    for (const input of inputs) {
+      const out = automation.run(input);
+      if (automation.handledWithoutHuman?.(out) ?? true) automated++;
     }
     const department = DEPARTMENT_BY_AUTOMATION[opp.automationKey] ?? "Geral";
     await ctx.db.insert(usageEvents).values({
@@ -255,6 +249,7 @@ export const observe: GraphNode = {
       kind: "automation",
       model: opp.automationKey,
       items: automated,
+      itemsReceived: inputs.length,
       minutesSaved: String(automated * baselineMinutes),
     });
     const [run] = await ctx.db
@@ -267,7 +262,7 @@ export const observe: GraphNode = {
       ctx.actor,
       { from: run?.createdAt ?? ctx.now(), to: ctx.now() },
     );
-    const summary = `${automated}/${rows.length} itens automatizados (~${(roi?.hoursSaved ?? 0).toFixed(1)}h economizadas).`;
+    const summary = `No histórico da empresa, ${automated} de ${inputs.length} itens resolvidos sem intervenção (${num(roi?.hoursSaved ?? 0)} h liberadas).`;
     return {
       next: "improve",
       state: {
@@ -306,10 +301,10 @@ export const improve: GraphNode = {
         ?.items;
       if (failures?.length) {
         const fields = [...new Set(failures.map((f) => f.field))];
-        recs.push(`revisar falhas de eval nos campos: ${fields.join(", ")}`);
+        recs.push(`revisar as falhas da avaliação nos campos: ${fields.join(", ")}`);
         await addLearning(
           "eval_failure",
-          `Eval ${state.evalResultId} falhou nos campos: ${fields.join(", ")} (pass_rate=${res ? res.passRate : "?"})`,
+          `A avaliação falhou nos campos: ${fields.join(", ")} (acerto de ${res ? pct(Number(res.passRate)) : "?"}).`,
         );
       }
     }
@@ -317,19 +312,19 @@ export const improve: GraphNode = {
       (id) => id !== state.selectedOpportunityId,
     );
     if (remaining.length) {
-      recs.push(`${remaining.length} oportunidades restantes no backlog`);
+      recs.push(`tratar as oportunidades que restam: ${remaining.length}`);
       await addLearning(
         "insight",
-        `Backlog após o ciclo: ${remaining.length} oportunidades ainda não endereçadas.`,
+        `Oportunidades que restam depois do ciclo: ${remaining.length}.`,
       );
     }
     if (state.roi && state.roi.itemsProcessed > 0) {
       await addLearning(
         "insight",
-        `Ciclo automatizou ${state.roi.itemsProcessed} itens (~${state.roi.hoursSaved.toFixed(1)}h).`,
+        `O ciclo automatizou ${state.roi.itemsProcessed} itens (${num(state.roi.hoursSaved)} h liberadas).`,
       );
     }
-    const summary = `${recs.length} recomendações geradas para o próximo ciclo.`;
+    const summary = `Recomendações para o próximo ciclo: ${recs.length}.`;
     return {
       next: "done",
       state: {

@@ -1,10 +1,12 @@
 import { z } from "zod";
-import { handle } from "@/lib/api";
+import { handle, readJson } from "@/lib/api";
 import { askFde } from "@/lib/services/runs";
 
-const bodySchema = z.object({ question: z.string().min(1) });
+const bodySchema = z.object({ question: z.string().min(1).max(2000) });
 
 export async function POST(req: Request) {
-  const body = bodySchema.parse(await req.json());
-  return handle(req, (actor) => askFde(actor, body.question));
+  return handle(req, async (actor) => {
+    const { question } = bodySchema.parse(await readJson(req));
+    return askFde(actor, question);
+  });
 }

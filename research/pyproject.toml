@@ -1,0 +1,57 @@
+[project]
+name = "state-of-work"
+version = "0.1.0"
+description = "Motor de evidências State of Work do Forward: benchmarks e custos em R$ a partir de dados públicos."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0",
+    "httpx>=0.27",
+    "py7zr>=0.22",
+    "pyarrow>=17",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+sow = "state_of_work.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/state_of_work"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data", "out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = [
+    "RUF001",  # PT-BR strings use typographic characters on purpose
+    "RUF002",
+    "RUF003",
+    "S101",    # assert is fine in tests
+    "S608",    # SQL is built from internal identifiers only; values are bound
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+# report prose: one sentence per line reads better than split strings
+"src/state_of_work/report/markdown.py" = ["E501"]
+# SVG templates and regex tables are harder to read when wrapped
+"src/state_of_work/report/charts.py" = ["E501"]
+"src/state_of_work/analysis/classify.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

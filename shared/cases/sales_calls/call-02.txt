@@ -1,0 +1,10 @@
+AE-2: Oi, tudo bem? Deixa eu te mostrar a nossa plataforma. Ela tem conciliação automática, dashboards, integração com mais de cinquenta bancos, aprovação de pagamentos pelo celular, relatórios fiscais, e o nosso time de suporte responde em até duas horas, o que é muito acima do mercado, e temos clientes como grandes redes de varejo que reduziram o tempo de fechamento de forma muito expressiva.
+Cliente: Interessante.
+AE-2: Quantas notas vocês recebem por mês?
+Cliente: Umas mil e quinhentas.
+AE-2: Vocês usam planilha?
+Cliente: Usamos, sim.
+AE-2: Posso compartilhar a tela?
+Cliente: Pode.
+AE-2: Então, como eu falei, a plataforma resolve tudo isso e o preço é bem competitivo. Vou te mandar um material.
+Cliente: Tá bom, vamos avaliar internamente e te retorno.

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { briefings, orgLearnings } from "@/lib/db/schema";
 import { mergeSnapshots } from "@/lib/connectors/registry";
 import { AUDIT_SYSTEM } from "@/lib/agent/prompts";
@@ -20,7 +20,9 @@ export const discover: GraphNode = {
     const [briefing] = await ctx.db
       .select()
       .from(briefings)
-      .where(eq(briefings.id, state.briefingId))
+      .where(
+        and(eq(briefings.id, state.briefingId), eq(briefings.orgId, ctx.actor.orgId)),
+      )
       .limit(1);
 
     const learningRows = await ctx.db

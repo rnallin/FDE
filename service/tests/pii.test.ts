@@ -62,6 +62,7 @@ describe("model layer PII", () => {
   it("provider-bound prompt never contains raw email/cpf (mock path)", async () => {
     delete process.env.ANTHROPIC_API_KEY;
     delete process.env.OPENAI_API_KEY;
+    delete process.env.AI_GATEWAY_API_KEY;
     clearSentPrompts();
     const model = getModel();
     const { object } = await model.generateObject({

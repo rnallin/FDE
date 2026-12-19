@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable,
   text,
@@ -6,6 +7,8 @@ import {
   jsonb,
   integer,
   numeric,
+  date,
+  index,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
@@ -114,6 +117,12 @@ export const apiKeys = pgTable("api_keys", {
   keyHash: text("key_hash").notNull(),
   prefix: text("prefix").notNull(),
   role: text("role").notNull().default("operator"),
+  // keys created before scopes existed keep full access; new keys default to read
+  scopes: jsonb("scopes")
+    .$type<Array<"read" | "run:audit" | "score:calls">>()
+    .notNull()
+    .default(["read", "run:audit", "score:calls"]),
+  expiresAt: timestamp("expires_at"),
   createdBy: text("created_by").notNull(),
   lastUsedAt: timestamp("last_used_at"),
   revokedAt: timestamp("revoked_at"),
@@ -386,11 +395,20 @@ export const usageEvents = pgTable("usage_events", {
   inputTokens: integer("input_tokens"),
   outputTokens: integer("output_tokens"),
   costUsd: numeric("cost_usd"),
+  /** Paid with the platform's key, so it counts against the platform ceiling. */
+  platformBilled: boolean("platform_billed").notNull().default(false),
   latencyMs: integer("latency_ms"),
+  /** Automation events: items closed without a person, out of `itemsReceived`. */
   items: integer("items"),
+  itemsReceived: integer("items_received"),
   minutesSaved: numeric("minutes_saved"),
   createdAt: createdAt(),
-});
+},
+// budget checks sum the month's spend before every paid model call
+(t) => [
+  index("usage_events_org_created").on(t.orgId, t.createdAt),
+  index("usage_events_platform_created").on(t.createdAt).where(sql`${t.platformBilled}`),
+]);
 
 export const auditLog = pgTable("audit_log", {
   id: id(),
@@ -404,3 +422,137 @@ export const auditLog = pgTable("audit_log", {
   details: jsonb("details"),
   createdAt: createdAt(),
 });
+
+// ---- State of Work (Forward 2.0) ----
+
+// Public market benchmarks imported from research/out/*.json. Market data, not
+// tenant data: no org_id. Every row keeps its source (AGENTS.md rule 5/10).
+export const benchmarks = pgTable(
+  "benchmarks",
+  {
+    id: id(),
+    vertical: text("vertical").notNull(),
+    indicatorId: text("indicator_id").notNull(),
+    sector: text("sector").notNull().default("all"),
+    sizeBand: text("size_band").notNull().default("all"),
+    year: integer("year").notNull(),
+    p25: numeric("p25"),
+    p50: numeric("p50"),
+    p75: numeric("p75"),
+    n: integer("n"),
+    unit: text("unit"),
+    // the research report that produced the row, e.g. state_of_work_contabilidade_2026
+    reportId: text("report_id").notNull(),
+    sources: jsonb("sources").notNull(),
+    importedAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("benchmarks_key").on(
+      t.vertical,
+      t.indicatorId,
+      t.sector,
+      t.sizeBand,
+      t.year,
+    ),
+  ],
+);
+
+// The client's State of Work: one version per diagnose run.
+export const reports = pgTable(
+  "reports",
+  {
+    id: id(),
+    orgId: orgId(),
+    runId: text("run_id").references(() => runs.id),
+    kind: text("kind", { enum: ["state_of_work", "sales_calls"] }).notNull(),
+    version: integer("version").notNull(),
+    title: text("title").notNull(),
+    // numbers computed in code; narrative drafted by the model
+    content: jsonb("content").notNull(),
+    createdAt: createdAt(),
+  },
+  // concurrent runs cannot write the same version
+  (t) => [uniqueIndex("reports_version").on(t.orgId, t.kind, t.version)],
+);
+
+// Sales-call transcripts for the sales audit pack. Text is customer data:
+// PII-redacted before any model call; scored with the decide task.
+export const transcripts = pgTable("transcripts", {
+  id: id(),
+  orgId: orgId(),
+  rep: text("rep").notNull(),
+  title: text("title"),
+  format: text("format", { enum: ["vtt", "txt"] }).notNull(),
+  content: text("content").notNull(),
+  metrics: jsonb("metrics"),
+  scores: jsonb("scores"),
+  createdAt: createdAt(),
+});
+
+// ---- Background monitoring ----
+
+// One row per org. KPI checks are daily and code-only (no model cost); full
+// re-audits call the model, so their cadence is the customer's choice.
+export const monitors = pgTable("monitors", {
+  orgId: text("org_id")
+    .primaryKey()
+    .references(() => organization.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(true),
+  reauditEvery: text("reaudit_every", {
+    enum: ["never", "weekly", "monthly", "quarterly"],
+  })
+    .notNull()
+    .default("never"),
+  nextCheckAt: timestamp("next_check_at").notNull().defaultNow(),
+  nextReauditAt: timestamp("next_reaudit_at"),
+  slackWebhookEncrypted: text("slack_webhook_encrypted"),
+  createdBy: text("created_by"),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const kpiSnapshots = pgTable(
+  "kpi_snapshots",
+  {
+    id: id(),
+    orgId: orgId(),
+    kpi: text("kpi").notNull(),
+    value: numeric("value").notNull(),
+    sampleSize: integer("sample_size").notNull(),
+    // the State of Work version the value was compared with
+    baseline: numeric("baseline"),
+    baselineVersion: integer("baseline_version"),
+    status: text("status", {
+      enum: ["ok", "better", "worse", "insufficient_data", "no_baseline"],
+    }).notNull(),
+    capturedOn: date("captured_on").notNull(),
+    createdAt: createdAt(),
+  },
+  // one value per KPI per day: a retried check overwrites instead of duplicating
+  (t) => [uniqueIndex("kpi_snapshots_day").on(t.orgId, t.kpi, t.capturedOn)],
+);
+
+export const alerts = pgTable(
+  "alerts",
+  {
+    id: id(),
+    orgId: orgId(),
+    kind: text("kind", {
+      enum: ["kpi_drift", "agent_quality", "budget", "run_failed", "monitor_error"],
+    }).notNull(),
+    severity: text("severity", { enum: ["warning", "critical"] }).notNull(),
+    title: text("title").notNull(),
+    message: text("message").notNull(),
+    // same problem, same key: it alerts once, not every day
+    dedupeKey: text("dedupe_key").notNull(),
+    status: text("status", { enum: ["open", "acknowledged"] })
+      .notNull()
+      .default("open"),
+    acknowledgedBy: text("acknowledged_by"),
+    acknowledgedAt: timestamp("acknowledged_at"),
+    /** A sender took it; it counts as free again if the send never finishes. */
+    claimedAt: timestamp("claimed_at"),
+    notifiedAt: timestamp("notified_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("alerts_dedupe").on(t.orgId, t.dedupeKey)],
+);

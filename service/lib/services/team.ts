@@ -2,9 +2,16 @@ import crypto from "node:crypto";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { apiKeys, member, user, invitation } from "@/lib/db/schema";
-import { assertCan, type Actor, type Role } from "@/lib/governance/rbac";
+import { z } from "zod";
+import {
+  API_SCOPES,
+  assertCan,
+  type Actor,
+  type ApiScope,
+  type Role,
+} from "@/lib/governance/rbac";
 import { audit } from "@/lib/governance/audit";
-import { sha256 } from "@/lib/session";
+import { sha256 } from "@/lib/governance/crypto";
 
 export async function listMembers(actor: Actor) {
   const { db } = await getDb();
@@ -94,6 +101,8 @@ export async function listApiKeys(actor: Actor) {
       name: apiKeys.name,
       prefix: apiKeys.prefix,
       role: apiKeys.role,
+      scopes: apiKeys.scopes,
+      expiresAt: apiKeys.expiresAt,
       lastUsedAt: apiKeys.lastUsedAt,
       revokedAt: apiKeys.revokedAt,
       createdAt: apiKeys.createdAt,
@@ -103,11 +112,22 @@ export async function listApiKeys(actor: Actor) {
     .orderBy(desc(apiKeys.createdAt));
 }
 
+const DAY_MS = 86_400_000;
+export const API_KEY_MAX_DAYS = 365;
+
 export async function createApiKey(
   actor: Actor,
-  args: { name: string; role?: Role },
+  args: { name: string; role?: Role; scopes?: ApiScope[]; expiresInDays?: number },
 ) {
   assertCan(actor, "connectors:manage");
+  // least privilege: read-only unless the creator asks for more
+  const scopes = z.array(z.enum(API_SCOPES)).min(1).parse(args.scopes ?? ["read"]);
+  const days = z
+    .number()
+    .int()
+    .min(1)
+    .max(API_KEY_MAX_DAYS)
+    .parse(args.expiresInDays ?? 90);
   const { db } = await getDb();
   const { token, hash, prefix } = generateApiKey();
   const [row] = await db
@@ -118,11 +138,17 @@ export async function createApiKey(
       keyHash: hash,
       prefix,
       role: args.role ?? "operator",
+      scopes: [...new Set(scopes)],
+      expiresAt: new Date(Date.now() + days * DAY_MS),
       createdBy: actor.id,
     })
     .returning();
-  await audit(db, actor, "api_key.created", row.id, { name: args.name });
-  return { id: row.id, token, prefix };
+  await audit(db, actor, "api_key.created", row.id, {
+    name: args.name,
+    scopes: row.scopes,
+    expiresAt: row.expiresAt,
+  });
+  return { id: row.id, token, prefix, scopes: row.scopes, expiresAt: row.expiresAt };
 }
 
 export async function revokeApiKey(actor: Actor, id: string) {

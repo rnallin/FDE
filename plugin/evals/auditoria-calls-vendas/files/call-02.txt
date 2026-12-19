@@ -1,0 +1,4 @@
+AE-2: Oi, tudo bem? Vocês têm quantas filiais?
+Cliente: Três.
+AE-2: Legal. Nosso produto faz conciliação automática, integra com tudo, tem dashboard, e é muito rápido de implantar, a gente faz em duas semanas e o time adora.
+Cliente: Entendi. Quanto custa?

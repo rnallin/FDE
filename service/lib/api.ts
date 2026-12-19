@@ -1,7 +1,6 @@
-import { ZodError } from "zod";
 import { getApiActor } from "./session";
-import { ForbiddenError } from "./governance/rbac";
-import type { Actor } from "./governance/rbac";
+import { assertScope, type Actor, type ApiScope } from "./governance/rbac";
+import { publicError } from "./errors";
 
 export function json(data: unknown, status = 200): Response {
   return Response.json(data, { status });
@@ -16,22 +15,25 @@ export async function apiActor(req: Request): Promise<Actor | Response> {
   return actor ?? err(401, "missing or invalid API key");
 }
 
+/** Body as JSON; an empty or broken one becomes {} and fails validation (400). */
+export async function readJson(req: Request): Promise<unknown> {
+  return req.json().catch(() => ({}));
+}
+
 export function mapError(e: unknown): Response {
-  if (e instanceof ForbiddenError) return err(403, e.message);
-  if (e instanceof ZodError) return err(400, e.message);
-  if (e instanceof Error && /not found|não encontrad/.test(e.message)) {
-    return err(404, e.message);
-  }
-  return err(500, e instanceof Error ? e.message : "internal error");
+  const { status, message } = publicError(e);
+  return err(status, message);
 }
 
 export async function handle(
   req: Request,
   fn: (actor: Actor) => Promise<unknown>,
+  scope: ApiScope = "read",
 ): Promise<Response> {
   const actor = await apiActor(req);
   if (actor instanceof Response) return actor;
   try {
+    assertScope(actor, scope);
     return json(await fn(actor));
   } catch (e) {
     return mapError(e);

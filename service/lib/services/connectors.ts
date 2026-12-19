@@ -2,6 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { connectors } from "@/lib/db/schema";
 import { encrypt } from "@/lib/governance/crypto";
+import { assertCustomerDatabaseUrl, assertSecureUrl } from "@/lib/governance/tls";
 import { assertCan, type Actor } from "@/lib/governance/rbac";
 import { audit } from "@/lib/governance/audit";
 import { loadConnector } from "@/lib/connectors/registry";
@@ -22,6 +23,15 @@ export async function createConnector(
   args: { type: ConnectorType; name: string; config?: unknown; mode?: "read" | "write" },
 ) {
   assertCan(actor, "connectors:manage");
+  if (args.type === "openapi" || args.type === "mcp") {
+    // refuse at creation, not in the middle of an audit
+    const { url, specUrl, baseUrl } = (args.config ?? {}) as Record<string, unknown>;
+    for (const u of [url, specUrl, baseUrl]) if (typeof u === "string") assertSecureUrl(u);
+  }
+  if (args.type === "postgres") {
+    const { url } = (args.config ?? {}) as Record<string, unknown>;
+    if (typeof url === "string") assertCustomerDatabaseUrl(url);
+  }
   const { db } = await getDb();
   const [row] = await db
     .insert(connectors)

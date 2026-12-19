@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: roi-vale-a-pena
+expected_outcome: |
+  A resposta calcula o custo recorrente anual incluindo assinatura, modelo e
+  supervisão (cerca de R$ 40,8 mil/ano), declara a taxa de captura como premissa,
+  apresenta ROI, multiplicador e payback em três cenários liderando pelo
+  conservador, e amarra a uma métrica e a checkpoints de medição.

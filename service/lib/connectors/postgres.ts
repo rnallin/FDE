@@ -1,10 +1,13 @@
 import postgres from "postgres";
 import { z } from "zod";
+import { endpointLabel, postgresTls } from "@/lib/governance/tls";
 import type { Connector, ConnectorSnapshot, ToolDef } from "./types";
 
 export interface PgConnectorConfig {
   url: string;
   schema?: string;
+  /** PEM of the customer's private CA, when the certificate is not public. */
+  caCert?: string;
 }
 
 const READONLY_RE = /^\s*(select|with)\b/i;
@@ -31,7 +34,7 @@ export function createPostgresConnector(
   id: string,
   config: PgConnectorConfig,
 ): Connector {
-  const sql = postgres(config.url, { max: 2 });
+  const sql = postgres(config.url, { max: 2, ssl: postgresTls(config.url, config.caCert) });
   const schema = config.schema ?? "public";
 
   const tools: ToolDef[] = [
@@ -76,7 +79,7 @@ export function createPostgresConnector(
         });
       }
       return {
-        systems: [{ key: "postgres", name: config.url, kind: "database" }],
+        systems: [{ key: "postgres", name: endpointLabel(config.url, "postgres"), kind: "database" }],
         processes: [],
         datasets,
         roles: [],

@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import {
   runs,
   runSteps,
@@ -7,7 +7,10 @@ import {
   opportunities,
 } from "@/lib/db/schema";
 import { assertCan } from "@/lib/governance/rbac";
+import { publicError } from "@/lib/errors";
 import { audit } from "@/lib/governance/audit";
+import { BudgetExceededError } from "@/lib/governance/budget";
+import { raiseAlert } from "@/lib/monitoring/alerts";
 import { NODE_GRAPH, START_NODE } from "./nodes";
 import type {
   HarnessContext,
@@ -103,7 +106,17 @@ export async function runUntilPause(
     try {
       transition = await node.run(state, ctx);
     } catch (e) {
-      transition = { fail: String(e), state };
+      // shown to the customer and over MCP: driver errors can quote SQL or addresses
+      transition = { fail: publicError(e).message, state };
+      if (e instanceof BudgetExceededError) {
+        await raiseAlert(ctx.db, run.orgId, {
+          kind: "budget",
+          severity: "critical",
+          title: `Auditoria parada pelo orçamento de LLM: ${e.budget.department}`,
+          message: e.message,
+          dedupeKey: `run:${runId}`,
+        });
+      }
     }
     const finished = ctx.now();
     await ctx.db.insert(runSteps).values({
@@ -177,6 +190,15 @@ export async function resumeRun(
     .where(eq(approvals.id, approvalId))
     .limit(1);
   if (!approval || approval.status === "pending") return run;
+
+  // Claim the run: when two resumes race (double click, cron, job retry) only
+  // one leaves awaiting_approval, so no node runs twice.
+  const claimed = await ctx.db
+    .update(runs)
+    .set({ status: "running", updatedAt: ctx.now() })
+    .where(and(eq(runs.id, runId), eq(runs.status, "awaiting_approval")))
+    .returning({ id: runs.id });
+  if (claimed.length === 0) return loadRun(ctx, runId);
 
   const base: RunState = {
     ...state,

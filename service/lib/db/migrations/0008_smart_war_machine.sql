@@ -1,0 +1,2 @@
+ALTER TABLE "usage_events" ADD COLUMN "platform_billed" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE INDEX "usage_events_platform_created" ON "usage_events" USING btree ("created_at") WHERE "usage_events"."platform_billed";

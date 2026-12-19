@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+import { sha256 } from "@/lib/governance/crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { and, eq, isNull } from "drizzle-orm";
@@ -64,7 +64,7 @@ export async function getApiActor(req: Request): Promise<Actor | null> {
   const authz = req.headers.get("authorization") ?? "";
   const token = authz.startsWith("Bearer ") ? authz.slice(7) : "";
   if (!token.startsWith("fwd_")) return null;
-  const hash = crypto.createHash("sha256").update(token).digest("hex");
+  const hash = sha256(token);
   const { db } = await getDb();
   const [key] = await db
     .select()
@@ -72,6 +72,7 @@ export async function getApiActor(req: Request): Promise<Actor | null> {
     .where(and(eq(apiKeys.keyHash, hash), isNull(apiKeys.revokedAt)))
     .limit(1);
   if (!key) return null;
+  if (key.expiresAt && key.expiresAt.getTime() <= Date.now()) return null;
   await db
     .update(apiKeys)
     .set({ lastUsedAt: new Date() })
@@ -81,9 +82,6 @@ export async function getApiActor(req: Request): Promise<Actor | null> {
     type: "api_key",
     orgId: key.orgId,
     role: (key.role as Role) ?? "operator",
+    scopes: key.scopes,
   };
-}
-
-export function sha256(token: string): string {
-  return crypto.createHash("sha256").update(token).digest("hex");
 }

@@ -1,6 +1,6 @@
 import "dotenv/config";
 import fs from "node:fs";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { createDb } from "../lib/db/client";
 import {
   organization,
@@ -12,6 +12,7 @@ import {
   usageEvents,
   runSteps,
   orgLearnings,
+  reports,
 } from "../lib/db/schema";
 import { startRun, runUntilPause, resumeRun } from "../lib/harness/runner";
 import { decide } from "../lib/governance/approvals";
@@ -43,7 +44,6 @@ async function main() {
       industry: "Distribuição",
       headcount: 120,
       pains: "propostas lentas, triagem manual, pedidos urgentes perdidos",
-      answers: { hourlyCostBrl: 85 },
     })
     .returning({ id: briefings.id });
   const ctx = (): HarnessContext => ({
@@ -102,6 +102,13 @@ async function main() {
             : null,
       }),
     ),
+    stateOfWork:
+      (
+        await db
+          .select({ content: reports.content })
+          .from(reports)
+          .where(and(eq(reports.orgId, ORG), eq(reports.kind, "state_of_work")))
+      )[0]?.content ?? null,
     learnings: await db
       .select()
       .from(orgLearnings)

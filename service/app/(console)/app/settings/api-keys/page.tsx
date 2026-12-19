@@ -10,7 +10,10 @@ export default async function ApiKeysPage() {
   const actor = await getActor();
   const keys = await listApiKeys(actor);
   const canManage = can(actor.role, "connectors:manage");
-  const origin = (await headers()).get("origin") ?? "";
+  // browsers send no Origin header on page loads, so fall back to the host
+  const host = (await headers()).get("host");
+  const origin =
+    process.env.BETTER_AUTH_URL || (host ? `http${host.startsWith("localhost") ? "" : "s"}://${host}` : "");
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">API keys</h1>

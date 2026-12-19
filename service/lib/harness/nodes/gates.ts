@@ -2,8 +2,13 @@ import { eq, inArray } from "drizzle-orm";
 import { opportunities } from "@/lib/db/schema";
 import { requestApproval } from "@/lib/governance/approvals";
 import { audit } from "@/lib/governance/audit";
+import { brl, pct } from "@/lib/format";
 import { automations } from "@/lib/automations";
 import type { GraphNode } from "../types";
+
+/** Gross addressable cost, base scenario: never call it savings (AGENTS.md rule 5). */
+const grossCost = (v: string | null | undefined) =>
+  v == null ? "custo bruto não calculado" : `custo endereçável bruto de ~${brl(Number(v))}/mês`;
 
 export const approvePlan: GraphNode = {
   id: "approve_plan",
@@ -40,19 +45,19 @@ export const approvePlan: GraphNode = {
       .from(opportunities)
       .where(eq(opportunities.id, opportunityId))
       .limit(1);
-    const rationale = `Oportunidade "${opp?.title}" selecionada: ~R$${opp?.monthlyValueBrl ?? "?"}/mês, esforço ${opp?.effort ?? "?"}, risco ${opp?.risk ?? "?"}, automação ${opp?.automationKey ?? "nenhuma"}${automations[opp?.automationKey ?? ""]?.hasLabels ? " (com dados rotulados para eval)" : ""}.`;
+    const rationale = `Oportunidade "${opp?.title}" selecionada: ${grossCost(opp?.monthlyValueBrl)}, esforço ${opp?.effort ?? "?"}, risco ${opp?.risk ?? "?"}, automação ${opp?.automationKey ?? "nenhuma"}${automations[opp?.automationKey ?? ""]?.hasLabels ? " (com dados rotulados para eval)" : ""}.`;
     await audit(ctx.db, ctx.actor, "plan.proposed", opportunityId, {
       rationale,
     });
     const approval = await requestApproval(ctx.db, ctx.actor, {
       subjectType: "plan",
       subjectId: opportunityId,
-      summary: `Aprovar plano de automação: ${opp?.title ?? opportunityId} (~R$${opp?.monthlyValueBrl ?? "?"}/mês)`,
+      summary: `Aprovar plano de automação: ${opp?.title ?? opportunityId} (${grossCost(opp?.monthlyValueBrl)})`,
       payload: { opportunityId, rationale },
       runId: state.runId,
       now: ctx.now(),
     });
-    const summary = `Plano proposto: ${opp?.title ?? opportunityId} (~R$${opp?.monthlyValueBrl ?? "?"}/mês) — aguardando humano.`;
+    const summary = `Plano proposto: ${opp?.title ?? opportunityId} (${grossCost(opp?.monthlyValueBrl)}). Aguarda uma pessoa aprovar.`;
     return {
       pause: true,
       approvalId: approval.id,
@@ -75,7 +80,7 @@ export const approveDeploy: GraphNode = {
     const approval = await requestApproval(ctx.db, ctx.actor, {
       subjectType: "action",
       subjectId: state.selectedOpportunityId ?? "",
-      summary: `Aprovar deploy do agente (eval pass_rate=${(state.evalPassRate ?? 0).toFixed(2)})`,
+      summary: `Aprovar a implantação do agente (${pct(state.evalPassRate ?? 0)} de acerto na avaliação)`,
       payload: {
         opportunityId: state.selectedOpportunityId,
         evalResultId: state.evalResultId,
@@ -83,7 +88,7 @@ export const approveDeploy: GraphNode = {
       runId: state.runId,
       now: ctx.now(),
     });
-    const summary = `Deploy pendente de aprovação (eval pass_rate=${(state.evalPassRate ?? 0).toFixed(2)}).`;
+    const summary = `Implantação à espera de aprovação (${pct(state.evalPassRate ?? 0)} de acerto na avaliação).`;
     return {
       pause: true,
       approvalId: approval.id,

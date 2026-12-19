@@ -8,7 +8,8 @@ import * as teamSvc from "@/lib/services/team";
 import * as briefSvc from "@/lib/services/briefing";
 import * as polSvc from "@/lib/services/policies";
 import * as settingsSvc from "@/lib/services/settings";
-import type { Role } from "@/lib/governance/rbac";
+import * as monitorSvc from "@/lib/services/monitoring";
+import type { ApiScope, Role } from "@/lib/governance/rbac";
 
 export async function startAuditAction() {
   const actor = await getActor();
@@ -19,9 +20,10 @@ export async function startAuditAction() {
 
 export async function decideApprovalAction(id: string, decision: "approve" | "reject") {
   const actor = await getActor();
-  await runsSvc.decideApproval(actor, id, decision);
+  const row = await runsSvc.decideApproval(actor, id, decision);
   revalidatePath("/app/approvals");
   revalidatePath("/app/runs");
+  return { status: row.status };
 }
 
 export async function setAgentStatusAction(id: string, status: "active" | "paused") {
@@ -76,9 +78,12 @@ export async function removeMemberAction(memberId: string) {
   revalidatePath("/app/settings/team");
 }
 
-export async function createApiKeyAction(name: string) {
+export async function createApiKeyAction(
+  name: string,
+  opts: { scopes?: ApiScope[]; expiresInDays?: number } = {},
+) {
   const actor = await getActor();
-  const row = await teamSvc.createApiKey(actor, { name });
+  const row = await teamSvc.createApiKey(actor, { name, ...opts });
   revalidatePath("/app/settings/api-keys");
   return row;
 }
@@ -150,6 +155,24 @@ export async function deleteBudgetAction(id: string) {
   const actor = await getActor();
   await settingsSvc.deleteBudget(actor, id);
   revalidatePath("/app/roi");
+}
+
+export async function saveMonitorAction(
+  input: monitorSvc.MonitorInput,
+): Promise<{ error?: string }> {
+  const actor = await getActor();
+  // Next hides thrown messages in production, so validation errors are returned
+  const parsed = monitorSvc.monitorInput.safeParse(input);
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  await monitorSvc.saveMonitor(actor, parsed.data);
+  revalidatePath("/app/monitoring");
+  return {};
+}
+
+export async function acknowledgeAlertAction(id: string) {
+  const actor = await getActor();
+  await monitorSvc.acknowledgeAlert(actor, id);
+  revalidatePath("/app/monitoring");
 }
 
 export async function updateModelSettingsAction(input: {

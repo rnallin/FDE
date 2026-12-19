@@ -26,7 +26,7 @@ export default function OnboardingPage() {
     setLoading(true);
     const fd = new FormData(e.currentTarget);
     const answers: Record<string, unknown> = {
-      hourlyCostBrl: Number(fd.get("hourlyCostBrl")) || 85,
+      hourlyCostBrl: Number(fd.get("hourlyCostBrl")) || undefined,
     };
     for (const { key } of HUMAN_API_QUESTIONS) {
       answers[key] = String(fd.get(key) ?? "");
@@ -84,7 +84,10 @@ export default function OnboardingPage() {
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="hourlyCostBrl">Custo/hora (R$)</Label>
-                  <Input id="hourlyCostBrl" name="hourlyCostBrl" type="number" defaultValue={85} />
+                  <Input id="hourlyCostBrl" name="hourlyCostBrl" type="number" min="1" step="0.01" />
+                  <p className="text-xs text-muted-foreground">
+                    Com encargos. Em branco, usamos R$ 46,35, calculado com o Novo CAGED de 2025.
+                  </p>
                 </div>
               </div>
               <div className="space-y-1">

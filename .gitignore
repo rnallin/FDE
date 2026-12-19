@@ -40,3 +40,9 @@ pnpm-lock.yaml
 # Worktrees
 .worktrees/
 worktrees/
+
+# Plugin eval runs (claude plugin eval)
+plugin/evals/results/
+
+# State of Work: downloaded public data (untrusted, large)
+research/data/

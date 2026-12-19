@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { DEFAULT_HOURLY_BRL } from "@/lib/roi/hourly";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { usageEvents } from "@/lib/db/schema";
 import { summarizeRoi } from "@/lib/roi/metrics";
 import { testDb, actor, type Db } from "./helpers";
@@ -57,11 +58,36 @@ describe("roi metrics", () => {
     });
     expect(roi.itemsProcessed).toBe(10);
     expect(roi.hoursSaved).toBeCloseTo(110 / 60);
-    expect(roi.valueBrl).toBeCloseTo((110 / 60) * 85);
+    expect(roi.valueBrl).toBeCloseTo((110 / 60) * DEFAULT_HOURLY_BRL);
     expect(roi.llmCostUsd).toBeCloseTo(100);
     const suporte = roi.byDepartment.find((d) => d.department === "Suporte");
     expect(suporte).toBeDefined();
     // 100 > 2 * avg(10) => anomaly
     expect(roi.anomalies.some((a) => a.includes("Suporte"))).toBe(true);
+  });
+
+  it("counts each automation's history once and shares over what was received", async () => {
+    const orgId = "org-b";
+    const at = (h: number) => new Date(now.getTime() - h * 3600 * 1000);
+    const replay = { orgId, department: "Contábil", kind: "automation" as const, model: "ap_invoice_triage" };
+    const summary = () => summarizeRoi(db, { ...owner, orgId }, { from, to: now });
+    expect((await summary()).automatedPct).toBeNull(); // nothing tested yet is not 0% nor 100%
+    await db.insert(usageEvents).values([
+      { ...replay, items: 20, itemsReceived: 46, minutesSaved: "200", createdAt: at(5) },
+      { ...replay, items: 30, itemsReceived: 46, minutesSaved: "300", createdAt: at(2) }, // same history again
+    ]);
+    const roi = await summary();
+    expect(roi.itemsProcessed).toBe(30);
+    expect(roi.hoursSaved).toBeCloseTo(5);
+    expect(roi.automatedPct).toBeCloseTo((30 / 46) * 100);
+  });
+
+  it("the exchange rate always carries its source", async () => {
+    const rate = async () => (await summarizeRoi(db, owner, { from, to: now })).usdBrl;
+    vi.stubEnv("USD_BRL", "");
+    expect((await rate()).source).toMatch(/Banco Central/);
+    vi.stubEnv("USD_BRL", "6.1");
+    expect(await rate()).toEqual({ value: 6.1, source: "configuração USD_BRL" });
+    vi.unstubAllEnvs();
   });
 });

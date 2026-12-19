@@ -14,11 +14,13 @@ describe("demo connector", () => {
     const loops = q2c!.steps.filter((s) => s.loopsBackTo);
     expect(loops.length).toBe(7); // loops_back_to count in quote_process.csv
     expect(snap.processes.map((p) => p.key).sort()).toEqual([
+      "ap_invoice_triage",
       "order_expedite",
       "quote_to_cash",
       "support_triage",
     ]);
     expect(snap.datasets.map((d) => d.key)).toContain("tickets");
+    expect(snap.datasets.map((d) => d.key)).toContain("ap_invoices");
     expect(snap.systems.length).toBeGreaterThan(5);
   });
 

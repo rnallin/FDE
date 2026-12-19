@@ -1,0 +1,1783 @@
+{
+  "id": "state-of-work-contabilidade-2026",
+  "title": "State of Work: Contabilidade & BPO 2026",
+  "vertical": "contabilidade-bpo",
+  "generatedAt": "2026-12-19T21:22:14+00:00",
+  "coverage": {
+    "from": 2010,
+    "to": 2025,
+    "companies": 821,
+    "filings": 30011
+  },
+  "sources": [
+    {
+      "id": "cvm-dfp",
+      "name": "CVM — Demonstrações Financeiras Padronizadas (DFP) de companhias abertas",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/",
+      "license": "Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)",
+      "coverage": "2010–2025, anual, companhias abertas registradas na CVM (BPA, BPP, DRE, índice de entregas com todas as versões)",
+      "retrievedAt": "2026-12-17T20:44:25+00:00"
+    },
+    {
+      "id": "cvm-dfp-pareceres",
+      "name": "CVM — Pareceres e declarações da DFP (relatório do auditor independente)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/",
+      "license": "Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)",
+      "coverage": "2010–2025, texto integral do relatório do auditor e tipo de opinião (TP_RELAT_AUD)",
+      "retrievedAt": "2026-12-17T20:44:25+00:00"
+    },
+    {
+      "id": "cvm-itr",
+      "name": "CVM — Informações Trimestrais (ITR) de companhias abertas",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/",
+      "license": "Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)",
+      "coverage": "2011–2025, trimestral; usamos só o índice de entregas (versões e data de recebimento)",
+      "retrievedAt": "2026-12-17T20:44:33+00:00"
+    },
+    {
+      "id": "cvm-cad",
+      "name": "CVM — Cadastro de companhias abertas",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv",
+      "license": "Open Data Commons Open Database License (ODbL) — portal dados.cvm.gov.br (odc-odbl)",
+      "coverage": "cadastro atual (todas as companhias, ativas e canceladas), com setor de atividade",
+      "retrievedAt": "2026-12-17T20:44:19+00:00"
+    },
+    {
+      "id": "bcb-sgs-4189",
+      "name": "Banco Central — SGS 4189, Taxa Selic acumulada no mês anualizada (base 252)",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados?formato=json",
+      "license": "Open Data Commons Open Database License (ODbL) — dadosabertos.bcb.gov.br",
+      "coverage": "jan/2010–dez/2025, mensal, % a.a.",
+      "retrievedAt": "2026-12-17T20:44:19+00:00"
+    },
+    {
+      "id": "mte-novo-caged",
+      "name": "MTE/PDET — Novo CAGED, microdados de movimentação (não identificados)",
+      "url": "ftp://ftp.mtps.gov.br/pdet/microdados/NOVO%20CAGED/",
+      "license": "Dados abertos do Poder Executivo federal, de livre utilização pela sociedade (Decreto nº 8.777/2016, art. 4º, redação do Decreto nº 9.903/2019). Não há licença específica publicada para o conjunto.",
+      "coverage": "jan–dez/2025, admissões com CBO 2002 252210 (contador), 413110 (auxiliar de contabilidade) e 351105 (técnico em contabilidade)",
+      "retrievedAt": "2026-12-17T20:52:40+00:00"
+    },
+    {
+      "id": "mte-rais-estab",
+      "name": "MTE/PDET — RAIS 2025, microdados de estabelecimentos",
+      "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/RAIS_ESTAB_PUB.7z",
+      "license": "Dados abertos do Poder Executivo federal, de livre utilização pela sociedade (Decreto nº 8.777/2016, art. 4º, redação do Decreto nº 9.903/2019). Não há licença específica publicada para o conjunto.",
+      "coverage": "ano-base 2025, todos os estabelecimentos declarantes; usamos CNAE 2.0 subclasse 6920-6/01",
+      "retrievedAt": "2026-12-17T20:46:04+00:00"
+    },
+    {
+      "id": "cvm-res-80",
+      "name": "CVM — Resolução CVM nº 80/2022 (prazos de entrega de DFP e ITR)",
+      "url": "https://conteudo.cvm.gov.br/legislacao/resolucoes/resol080.html",
+      "license": "Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)",
+      "coverage": "art. 30, II, \"a\" (DFP em até 3 meses do fim do exercício) e art. 31, II (ITR em até 45 dias do fim do trimestre)",
+      "retrievedAt": "2026-12-17"
+    },
+    {
+      "id": "cvm-del-849-862",
+      "name": "CVM — Deliberações nº 849/2020 e nº 862/2020 (prorrogação de prazos na pandemia)",
+      "url": "https://conteudo.cvm.gov.br/legislacao/deliberacoes/deli0800/deli849.html",
+      "license": "Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)",
+      "coverage": "DFP com prazo em 2020 (+2 meses), ITR do 1T20 (+45 dias) e ITR do 2T20 (+15 dias)",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "ec-132-2023",
+      "name": "Emenda Constitucional nº 132/2023 (reforma tributária do consumo, transição no ADCT)",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "license": "Texto normativo oficial (não protegido por direito autoral, Lei nº 9.610/1998, art. 8º, IV)",
+      "coverage": "ADCT, arts. 125 a 129 (calendário 2026–2033 de CBS e IBS)",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "id": "bndes-porte",
+      "name": "BNDES — Classificação de porte de empresa",
+      "url": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/guia/porte-de-empresa",
+      "license": "Conteúdo institucional público, citado como referência (só o limite de faixa)",
+      "coverage": "média empresa = receita operacional bruta anual acima de R$ 4,8 mi e até R$ 300 mi",
+      "retrievedAt": "2026-12-19"
+    }
+  ],
+  "problems": [
+    {
+      "rank": 1,
+      "id": "custo_administrativo",
+      "title": "Custo administrativo acima dos pares",
+      "summary": "As despesas gerais e administrativas das companhias abertas de porte médio somaram, na mediana, 18,5% da receita em 2025 (P25 8,3%, P75 38,9%; n = 80), contra 7,0% no conjunto das companhias. O excesso sobre os pares custa, em média, R$ 10,3 mi por empresa por ano (faixa de R$ 3,0 mi a R$ 18,0 mi); o agente captura só a parte de back-office financeiro e contábil. A mediana é R$ 1,7 mi, porque o custo se concentra em poucas empresas. No cenário base, o agente cobre o custo da plataforma em 53% das 80 empresas; na empresa mediana, o múltiplo é de 2,0×, contra 12,0× na média. O benefício são horas liberadas, que só viram caixa se a empresa as realocar ou reduzir. É resultado de modelo, com premissas do Forward ainda sem piloto.",
+      "indicators": [
+        {
+          "id": "ga_receita_pct",
+          "name": "Despesas gerais e administrativas sobre a receita líquida",
+          "unit": "%",
+          "formula": "Despesas gerais e administrativas (DRE 3.04.02, sinal invertido) ÷ receita líquida (DRE 3.01) × 100",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 4.97,
+              "p50": 7.38,
+              "p75": 14.03,
+              "n": 403
+            },
+            {
+              "year": 2011,
+              "p25": 5.14,
+              "p50": 7.9,
+              "p75": 14.37,
+              "n": 405
+            },
+            {
+              "year": 2012,
+              "p25": 5.27,
+              "p50": 8.44,
+              "p75": 15.42,
+              "n": 392
+            },
+            {
+              "year": 2013,
+              "p25": 5.46,
+              "p50": 8.36,
+              "p75": 15.55,
+              "n": 401
+            },
+            {
+              "year": 2014,
+              "p25": 4.94,
+              "p50": 8.23,
+              "p75": 14.87,
+              "n": 393
+            },
+            {
+              "year": 2015,
+              "p25": 4.97,
+              "p50": 7.7,
+              "p75": 14.46,
+              "n": 393
+            },
+            {
+              "year": 2016,
+              "p25": 5.03,
+              "p50": 7.97,
+              "p75": 15.21,
+              "n": 390
+            },
+            {
+              "year": 2017,
+              "p25": 5.06,
+              "p50": 8.37,
+              "p75": 16.27,
+              "n": 395
+            },
+            {
+              "year": 2018,
+              "p25": 4.79,
+              "p50": 8.31,
+              "p75": 16,
+              "n": 407
+            },
+            {
+              "year": 2019,
+              "p25": 4.65,
+              "p50": 8.26,
+              "p75": 15.35,
+              "n": 456
+            },
+            {
+              "year": 2020,
+              "p25": 4.72,
+              "p50": 8.75,
+              "p75": 16.7,
+              "n": 514
+            },
+            {
+              "year": 2021,
+              "p25": 4.09,
+              "p50": 7.42,
+              "p75": 16.13,
+              "n": 543
+            },
+            {
+              "year": 2022,
+              "p25": 4.21,
+              "p50": 7.39,
+              "p75": 15.98,
+              "n": 569
+            },
+            {
+              "year": 2023,
+              "p25": 4.41,
+              "p50": 7.59,
+              "p75": 14.22,
+              "n": 575
+            },
+            {
+              "year": 2024,
+              "p25": 4.2,
+              "p50": 7.4,
+              "p75": 14.8,
+              "n": 569
+            },
+            {
+              "year": 2025,
+              "p25": 4.36,
+              "p50": 6.97,
+              "p75": 13.44,
+              "n": 537
+            }
+          ]
+        }
+      ],
+      "costBrl": {
+        "conservative": 2960000,
+        "base": 10307000,
+        "optimistic": 18029000
+      },
+      "costMethod": "Para cada companhia de porte médio do último exercício: pontos percentuais de G&A/receita acima do alvo do grupo de pares (setor × porte com n ≥ 10; senão, porte) ÷ 100 × receita anual. G&A/receita limitado ao P90 dos pares. Valor = média por companhia de porte médio, incluindo as que não têm excesso. A taxa de captura aplica só a parte de back-office financeiro e contábil desse excesso.",
+      "typicalCompany": {
+        "costBrl": {
+          "conservative": 0,
+          "base": 1732000,
+          "optimistic": 8419000
+        },
+        "multiple": {
+          "conservative": 0,
+          "base": 2.01,
+          "optimistic": 18.61
+        },
+        "payingShare": {
+          "conservative": 0.2125,
+          "base": 0.525,
+          "optimistic": 0.8
+        },
+        "n": 80
+      },
+      "assumptions": [
+        {
+          "id": "alvo_benchmark",
+          "text": "Alvo por cenário: conservador = P75 do grupo de pares (sair do pior quartil), base = P50, otimista = P25 (melhor quartil). O valor é o quantil do cenário base",
+          "value": 0.5,
+          "unit": "quantil",
+          "source": "cvm-dfp (percentis calculados no DuckDB)"
+        },
+        {
+          "id": "empresa_referencia_receita",
+          "text": "Receita líquida média das companhias de porte médio (R$ 4,8 mi a 300 mi) em 2025, n = 80, R$",
+          "value": 148566000,
+          "unit": "R$",
+          "source": "cvm-dfp"
+        },
+        {
+          "id": "ga_parcela_backoffice_conservador",
+          "text": "Parcela do excesso de G&A que é trabalho de back-office financeiro e contábil — cenário conservador",
+          "value": 0.1,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "ga_parcela_backoffice_base",
+          "text": "Parcela do excesso de G&A que é trabalho de back-office financeiro e contábil — cenário base",
+          "value": 0.15,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "ga_parcela_backoffice_otimista",
+          "text": "Parcela do excesso de G&A que é trabalho de back-office financeiro e contábil — cenário otimista",
+          "value": 0.2,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "ga_parcela_automatizavel_conservador",
+          "text": "Parcela desse trabalho que o agente elimina no ano 1 — cenário conservador",
+          "value": 0.25,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "ga_parcela_automatizavel_base",
+          "text": "Parcela desse trabalho que o agente elimina no ano 1 — cenário base",
+          "value": 0.35,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "ga_parcela_automatizavel_otimista",
+          "text": "Parcela desse trabalho que o agente elimina no ano 1 — cenário otimista",
+          "value": 0.5,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_implantacao",
+          "text": "Implantação e integração da plataforma (uma vez), R$",
+          "value": 15000,
+          "unit": "R$",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_assinatura",
+          "text": "Assinatura da plataforma Forward, R$/mês",
+          "value": 2000,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_modelo",
+          "text": "Custo de modelo (tokens), R$/mês",
+          "value": 150,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_horas",
+          "text": "Supervisão humana (aprovações e revisão), h/mês",
+          "value": 8,
+          "unit": "h/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_custo_hora",
+          "text": "Custo-hora de quem supervisiona = salário de admissão mediano do contador × 1,8 (encargos) ÷ 160 h, R$/h",
+          "value": 46.35,
+          "unit": "R$/h",
+          "source": "mte-novo-caged; encargos de 80% e 160 h/mês (premissa)"
+        }
+      ],
+      "agentSolution": {
+        "bucket": "agent",
+        "description": "Agente de back-office contábil que recebe e classifica documentos, propõe lançamentos e conciliações, prepara o fechamento e só escala exceções. Regras fixas viram código; a classificação de documentos e exceções fica com o agente; aprovação de lançamentos relevantes e pagamentos fica com humanos.",
+        "skills": [
+          "accounting-close-audit",
+          "bottleneck-costing",
+          "roi-multiplier"
+        ]
+      },
+      "roi": {
+        "conservative": {
+          "multiple": 1.64,
+          "paybackMonths": 4.1,
+          "paybackRampMonths": 9
+        },
+        "base": {
+          "multiple": 11.96,
+          "paybackMonths": 0.4,
+          "paybackRampMonths": 2
+        },
+        "optimistic": {
+          "multiple": 39.84,
+          "paybackMonths": 0.1,
+          "paybackRampMonths": 1
+        }
+      },
+      "peerGroups": {
+        "sectorAndSize": 30,
+        "sector": 0,
+        "size": 50,
+        "year": 0
+      },
+      "concentration": {
+        "top5CostShare": 0.4371,
+        "multipleWithoutTop5": {
+          "conservative": 0.8,
+          "base": 7.18,
+          "optimistic": 28.74
+        }
+      },
+      "evidence": "supported"
+    },
+    {
+      "rank": 2,
+      "id": "capital_de_giro",
+      "title": "Capital de giro parado em contas a receber",
+      "summary": "Nas companhias abertas de porte médio, o PMR mediano em 2025 foi de 60 dias (P25 40, P75 94; n = 81). Financiar o excesso sobre os pares custa, em média, R$ 1,1 mi por empresa por ano (faixa de R$ 299 mil a R$ 1,5 mi). A mediana é R$ 173 mil, porque o custo se concentra em poucas empresas. No cenário base, o agente cobre o custo da plataforma em 56% das 81 empresas; na empresa mediana, o múltiplo é de 1,3×, contra 8,2× na média. É resultado de modelo, com premissas do Forward ainda sem piloto.",
+      "indicators": [
+        {
+          "id": "pmr_dias",
+          "name": "Prazo médio de recebimento (PMR)",
+          "unit": "dias",
+          "formula": "Clientes (BPA 1.01.03.01; se ausente ou zerada, 1.01.03 Contas a Receber) ÷ receita líquida (DRE 3.01) × 365, saldos de fim de exercício",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 33.67,
+              "p50": 58.05,
+              "p75": 81.41,
+              "n": 405
+            },
+            {
+              "year": 2011,
+              "p25": 36.29,
+              "p50": 58.83,
+              "p75": 91.28,
+              "n": 411
+            },
+            {
+              "year": 2012,
+              "p25": 35.51,
+              "p50": 57.64,
+              "p75": 86.11,
+              "n": 399
+            },
+            {
+              "year": 2013,
+              "p25": 34.86,
+              "p50": 56.08,
+              "p75": 85.05,
+              "n": 407
+            },
+            {
+              "year": 2014,
+              "p25": 33.1,
+              "p50": 54.71,
+              "p75": 78.67,
+              "n": 406
+            },
+            {
+              "year": 2015,
+              "p25": 30.24,
+              "p50": 58.7,
+              "p75": 80.3,
+              "n": 404
+            },
+            {
+              "year": 2016,
+              "p25": 29.29,
+              "p50": 53.17,
+              "p75": 79.15,
+              "n": 398
+            },
+            {
+              "year": 2017,
+              "p25": 31.6,
+              "p50": 57.86,
+              "p75": 83.95,
+              "n": 403
+            },
+            {
+              "year": 2018,
+              "p25": 30.56,
+              "p50": 54.45,
+              "p75": 83,
+              "n": 416
+            },
+            {
+              "year": 2019,
+              "p25": 30.14,
+              "p50": 54.8,
+              "p75": 82.8,
+              "n": 464
+            },
+            {
+              "year": 2020,
+              "p25": 33.66,
+              "p50": 61.85,
+              "p75": 95.16,
+              "n": 527
+            },
+            {
+              "year": 2021,
+              "p25": 30.47,
+              "p50": 56.37,
+              "p75": 83.02,
+              "n": 553
+            },
+            {
+              "year": 2022,
+              "p25": 31.04,
+              "p50": 53.81,
+              "p75": 82.45,
+              "n": 576
+            },
+            {
+              "year": 2023,
+              "p25": 30.79,
+              "p50": 53.33,
+              "p75": 78.99,
+              "n": 587
+            },
+            {
+              "year": 2024,
+              "p25": 28.52,
+              "p50": 51.16,
+              "p75": 79.98,
+              "n": 576
+            },
+            {
+              "year": 2025,
+              "p25": 28.79,
+              "p50": 49.39,
+              "p75": 76.95,
+              "n": 546
+            }
+          ]
+        },
+        {
+          "id": "pmp_dias",
+          "name": "Prazo médio de pagamento (PMP)",
+          "unit": "dias",
+          "formula": "Fornecedores (BPP 2.01.02; conta zerada fica fora) ÷ custo dos bens e serviços vendidos (DRE 3.02) × 365",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 22.82,
+              "p50": 41.25,
+              "p75": 64.77,
+              "n": 391
+            },
+            {
+              "year": 2011,
+              "p25": 23.66,
+              "p50": 42.32,
+              "p75": 69.78,
+              "n": 397
+            },
+            {
+              "year": 2012,
+              "p25": 24.46,
+              "p50": 45.5,
+              "p75": 69.79,
+              "n": 387
+            },
+            {
+              "year": 2013,
+              "p25": 23.68,
+              "p50": 41.74,
+              "p75": 70.6,
+              "n": 397
+            },
+            {
+              "year": 2014,
+              "p25": 22.83,
+              "p50": 45.33,
+              "p75": 76.78,
+              "n": 396
+            },
+            {
+              "year": 2015,
+              "p25": 25.37,
+              "p50": 44.91,
+              "p75": 74.14,
+              "n": 395
+            },
+            {
+              "year": 2016,
+              "p25": 29.26,
+              "p50": 42.38,
+              "p75": 69.34,
+              "n": 391
+            },
+            {
+              "year": 2017,
+              "p25": 27.72,
+              "p50": 48.75,
+              "p75": 75.56,
+              "n": 396
+            },
+            {
+              "year": 2018,
+              "p25": 28.19,
+              "p50": 44.43,
+              "p75": 75.99,
+              "n": 406
+            },
+            {
+              "year": 2019,
+              "p25": 25.02,
+              "p50": 46.09,
+              "p75": 73.26,
+              "n": 455
+            },
+            {
+              "year": 2020,
+              "p25": 31.04,
+              "p50": 55.56,
+              "p75": 93.34,
+              "n": 516
+            },
+            {
+              "year": 2021,
+              "p25": 31.67,
+              "p50": 52.32,
+              "p75": 88.36,
+              "n": 536
+            },
+            {
+              "year": 2022,
+              "p25": 31.36,
+              "p50": 48.38,
+              "p75": 80.95,
+              "n": 560
+            },
+            {
+              "year": 2023,
+              "p25": 31.03,
+              "p50": 50.28,
+              "p75": 79.68,
+              "n": 575
+            },
+            {
+              "year": 2024,
+              "p25": 29.02,
+              "p50": 49.88,
+              "p75": 81.63,
+              "n": 563
+            },
+            {
+              "year": 2025,
+              "p25": 30.82,
+              "p50": 49.37,
+              "p75": 77.5,
+              "n": 534
+            }
+          ]
+        },
+        {
+          "id": "pme_dias",
+          "name": "Prazo médio de estocagem (PME)",
+          "unit": "dias",
+          "formula": "Estoques (BPA 1.01.04) ÷ custo dos bens e serviços vendidos (DRE 3.02) × 365",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 1.58,
+              "p50": 24.87,
+              "p75": 83.09,
+              "n": 398
+            },
+            {
+              "year": 2011,
+              "p25": 1.87,
+              "p50": 23.69,
+              "p75": 86.12,
+              "n": 404
+            },
+            {
+              "year": 2012,
+              "p25": 1.54,
+              "p50": 26.27,
+              "p75": 87.96,
+              "n": 391
+            },
+            {
+              "year": 2013,
+              "p25": 1.04,
+              "p50": 19.5,
+              "p75": 85.54,
+              "n": 400
+            },
+            {
+              "year": 2014,
+              "p25": 0.74,
+              "p50": 16.28,
+              "p75": 84.45,
+              "n": 399
+            },
+            {
+              "year": 2015,
+              "p25": 0.35,
+              "p50": 14.69,
+              "p75": 82.65,
+              "n": 398
+            },
+            {
+              "year": 2016,
+              "p25": 0.3,
+              "p50": 13.11,
+              "p75": 81.85,
+              "n": 394
+            },
+            {
+              "year": 2017,
+              "p25": 0.02,
+              "p50": 12.64,
+              "p75": 83.23,
+              "n": 398
+            },
+            {
+              "year": 2018,
+              "p25": 0,
+              "p50": 12.38,
+              "p75": 81.85,
+              "n": 410
+            },
+            {
+              "year": 2019,
+              "p25": 0,
+              "p50": 13.95,
+              "p75": 82.23,
+              "n": 459
+            },
+            {
+              "year": 2020,
+              "p25": 0,
+              "p50": 15.54,
+              "p75": 91.42,
+              "n": 522
+            },
+            {
+              "year": 2021,
+              "p25": 0,
+              "p50": 13.63,
+              "p75": 91.77,
+              "n": 544
+            },
+            {
+              "year": 2022,
+              "p25": 0,
+              "p50": 13.29,
+              "p75": 90.6,
+              "n": 568
+            },
+            {
+              "year": 2023,
+              "p25": 0,
+              "p50": 13.24,
+              "p75": 79.63,
+              "n": 582
+            },
+            {
+              "year": 2024,
+              "p25": 0,
+              "p50": 11.58,
+              "p75": 87.95,
+              "n": 572
+            },
+            {
+              "year": 2025,
+              "p25": 0,
+              "p50": 11.28,
+              "p75": 85.67,
+              "n": 542
+            }
+          ]
+        },
+        {
+          "id": "ciclo_caixa_dias",
+          "name": "Ciclo de caixa",
+          "unit": "dias",
+          "formula": "PMR + PME − PMP",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 3.45,
+              "p50": 41.76,
+              "p75": 106.78,
+              "n": 391
+            },
+            {
+              "year": 2011,
+              "p25": 1.1,
+              "p50": 38.75,
+              "p75": 115.87,
+              "n": 397
+            },
+            {
+              "year": 2012,
+              "p25": 4.98,
+              "p50": 36.24,
+              "p75": 115.02,
+              "n": 387
+            },
+            {
+              "year": 2013,
+              "p25": -0.47,
+              "p50": 31.46,
+              "p75": 110.29,
+              "n": 397
+            },
+            {
+              "year": 2014,
+              "p25": -3.8,
+              "p50": 28.83,
+              "p75": 100.39,
+              "n": 396
+            },
+            {
+              "year": 2015,
+              "p25": -2.7,
+              "p50": 27.98,
+              "p75": 108.25,
+              "n": 395
+            },
+            {
+              "year": 2016,
+              "p25": -1.42,
+              "p50": 28.3,
+              "p75": 94.65,
+              "n": 391
+            },
+            {
+              "year": 2017,
+              "p25": -4.37,
+              "p50": 23.59,
+              "p75": 89.01,
+              "n": 396
+            },
+            {
+              "year": 2018,
+              "p25": -4.7,
+              "p50": 26.29,
+              "p75": 71.37,
+              "n": 406
+            },
+            {
+              "year": 2019,
+              "p25": -1.16,
+              "p50": 28.44,
+              "p75": 83.58,
+              "n": 455
+            },
+            {
+              "year": 2020,
+              "p25": -4.24,
+              "p50": 28.71,
+              "p75": 95.57,
+              "n": 516
+            },
+            {
+              "year": 2021,
+              "p25": -7.28,
+              "p50": 30.53,
+              "p75": 97.28,
+              "n": 536
+            },
+            {
+              "year": 2022,
+              "p25": -5.76,
+              "p50": 26.23,
+              "p75": 88.9,
+              "n": 560
+            },
+            {
+              "year": 2023,
+              "p25": -9.27,
+              "p50": 23.44,
+              "p75": 84.94,
+              "n": 575
+            },
+            {
+              "year": 2024,
+              "p25": -9.27,
+              "p50": 22.36,
+              "p75": 92.55,
+              "n": 563
+            },
+            {
+              "year": 2025,
+              "p25": -6.75,
+              "p50": 18.48,
+              "p75": 84.15,
+              "n": 534
+            }
+          ]
+        }
+      ],
+      "costBrl": {
+        "conservative": 299000,
+        "base": 1054000,
+        "optimistic": 1543000
+      },
+      "costMethod": "Para cada companhia de porte médio do último exercício: dias de PMR acima do alvo do seu grupo de pares (setor × porte, ou setor, com n ≥ 10) × receita anual ÷ 365 × custo de capital (Selic média). PMR limitado ao P90 dos pares. Valor = média por companhia de porte médio, incluindo as que não têm excesso. É custo financeiro anual; o caixa liberado uma única vez não é somado.",
+      "typicalCompany": {
+        "costBrl": {
+          "conservative": 0,
+          "base": 173000,
+          "optimistic": 611000
+        },
+        "multiple": {
+          "conservative": 0,
+          "base": 1.34,
+          "optimistic": 6.76
+        },
+        "payingShare": {
+          "conservative": 0.2222,
+          "base": 0.5556,
+          "optimistic": 0.7654
+        },
+        "n": 81
+      },
+      "assumptions": [
+        {
+          "id": "alvo_benchmark",
+          "text": "Alvo por cenário: conservador = P75 do grupo de pares (sair do pior quartil), base = P50, otimista = P25 (melhor quartil). O valor é o quantil do cenário base",
+          "value": 0.5,
+          "unit": "quantil",
+          "source": "cvm-dfp (percentis calculados no DuckDB)"
+        },
+        {
+          "id": "custo_capital_pct",
+          "text": "Custo de capital anual = Selic média 2010–2025 (SGS 4189, média de 192 meses), % a.a.",
+          "value": 9.81,
+          "unit": "%",
+          "source": "bcb-sgs-4189"
+        },
+        {
+          "id": "empresa_referencia_receita",
+          "text": "Receita líquida média das companhias de porte médio (R$ 4,8 mi a 300 mi) em 2025, n = 81, R$",
+          "value": 148459000,
+          "unit": "R$",
+          "source": "cvm-dfp"
+        },
+        {
+          "id": "captura_capital_giro_conservador",
+          "text": "Fração do excesso de PMR eliminada no ano 1 por cobrança, faturamento e conciliação automatizados — cenário conservador",
+          "value": 0.2,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "captura_capital_giro_base",
+          "text": "Fração do excesso de PMR eliminada no ano 1 por cobrança, faturamento e conciliação automatizados — cenário base",
+          "value": 0.35,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "captura_capital_giro_otimista",
+          "text": "Fração do excesso de PMR eliminada no ano 1 por cobrança, faturamento e conciliação automatizados — cenário otimista",
+          "value": 0.5,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_implantacao",
+          "text": "Implantação e integração da plataforma (uma vez), R$",
+          "value": 15000,
+          "unit": "R$",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_assinatura",
+          "text": "Assinatura da plataforma Forward, R$/mês",
+          "value": 2000,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_modelo",
+          "text": "Custo de modelo (tokens), R$/mês",
+          "value": 150,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_horas",
+          "text": "Supervisão humana (aprovações e revisão), h/mês",
+          "value": 8,
+          "unit": "h/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_custo_hora",
+          "text": "Custo-hora de quem supervisiona = salário de admissão mediano do contador × 1,8 (encargos) ÷ 160 h, R$/h",
+          "value": 46.35,
+          "unit": "R$/h",
+          "source": "mte-novo-caged; encargos de 80% e 160 h/mês (premissa)"
+        }
+      ],
+      "agentSolution": {
+        "bucket": "agent",
+        "description": "Agente de contas a receber que concilia recebimentos com títulos, prioriza a cobrança pelo risco de atraso, prepara lembretes e propostas de acordo e aponta faturas emitidas com atraso ou erro. A régua de cobrança é código; acordos, descontos e baixas passam por aprovação humana.",
+        "skills": [
+          "accounting-close-audit",
+          "bottleneck-costing",
+          "roi-multiplier"
+        ]
+      },
+      "roi": {
+        "conservative": {
+          "multiple": 1.32,
+          "paybackMonths": 6.1,
+          "paybackRampMonths": 12
+        },
+        "base": {
+          "multiple": 8.15,
+          "paybackMonths": 0.5,
+          "paybackRampMonths": 3
+        },
+        "optimistic": {
+          "multiple": 17.05,
+          "paybackMonths": 0.2,
+          "paybackRampMonths": 2
+        }
+      },
+      "peerGroups": {
+        "sectorAndSize": 31,
+        "sector": 43,
+        "size": 0,
+        "year": 7
+      },
+      "concentration": {
+        "top5CostShare": 0.556,
+        "multipleWithoutTop5": {
+          "conservative": 0.78,
+          "base": 3.86,
+          "optimistic": 10.23
+        }
+      },
+      "evidence": "supported"
+    },
+    {
+      "rank": 3,
+      "id": "creditos_tributarios",
+      "title": "Créditos tributários acumulados",
+      "summary": "O saldo de tributos a recuperar passou de 8,8 para 9,9 dias de receita na mediana das companhias (2010–2025); o P75 foi de 15,6 para 17,1 dias. Para uma companhia aberta de porte médio, o excesso sobre os pares custa, em média, R$ 300 mil por ano em juros (faixa de R$ 152 mil a R$ 431 mil). A mediana é R$ 71 mil, porque o custo se concentra em poucas empresas. No cenário base, o agente cobre o custo da plataforma em 39% das 69 empresas; na empresa mediana, o múltiplo é de 0,3×, contra 1,3× na média. É resultado de modelo, com premissas do Forward ainda sem piloto.",
+      "indicators": [
+        {
+          "id": "tributos_recuperar_dias",
+          "name": "Tributos a recuperar (circulante) em dias de receita",
+          "unit": "dias",
+          "formula": "Tributos a recuperar (BPA 1.01.06; conta zerada fica fora) ÷ receita líquida (DRE 3.01) × 365",
+          "series": [
+            {
+              "year": 2010,
+              "p25": 4.04,
+              "p50": 8.79,
+              "p75": 15.56,
+              "n": 351
+            },
+            {
+              "year": 2011,
+              "p25": 4.3,
+              "p50": 9.48,
+              "p75": 15.5,
+              "n": 360
+            },
+            {
+              "year": 2012,
+              "p25": 4.84,
+              "p50": 9.06,
+              "p75": 17.23,
+              "n": 353
+            },
+            {
+              "year": 2013,
+              "p25": 4.61,
+              "p50": 8.15,
+              "p75": 16.85,
+              "n": 359
+            },
+            {
+              "year": 2014,
+              "p25": 4.21,
+              "p50": 8.31,
+              "p75": 16.66,
+              "n": 359
+            },
+            {
+              "year": 2015,
+              "p25": 4.36,
+              "p50": 8.29,
+              "p75": 15.98,
+              "n": 362
+            },
+            {
+              "year": 2016,
+              "p25": 4.17,
+              "p50": 8.8,
+              "p75": 16.07,
+              "n": 355
+            },
+            {
+              "year": 2017,
+              "p25": 4.13,
+              "p50": 8.6,
+              "p75": 17.14,
+              "n": 359
+            },
+            {
+              "year": 2018,
+              "p25": 3.91,
+              "p50": 8.42,
+              "p75": 17,
+              "n": 369
+            },
+            {
+              "year": 2019,
+              "p25": 3.91,
+              "p50": 9.93,
+              "p75": 18.47,
+              "n": 425
+            },
+            {
+              "year": 2020,
+              "p25": 4.03,
+              "p50": 10.36,
+              "p75": 20.27,
+              "n": 484
+            },
+            {
+              "year": 2021,
+              "p25": 4.5,
+              "p50": 10.13,
+              "p75": 18.67,
+              "n": 503
+            },
+            {
+              "year": 2022,
+              "p25": 4.35,
+              "p50": 9.48,
+              "p75": 18.66,
+              "n": 527
+            },
+            {
+              "year": 2023,
+              "p25": 4.4,
+              "p50": 9.63,
+              "p75": 18.53,
+              "n": 537
+            },
+            {
+              "year": 2024,
+              "p25": 4.38,
+              "p50": 9.89,
+              "p75": 17.76,
+              "n": 527
+            },
+            {
+              "year": 2025,
+              "p25": 5.24,
+              "p50": 9.88,
+              "p75": 17.08,
+              "n": 503
+            }
+          ]
+        }
+      ],
+      "costBrl": {
+        "conservative": 152000,
+        "base": 300000,
+        "optimistic": 431000
+      },
+      "costMethod": "Para cada companhia de porte médio do último exercício: dias de receita em tributos a recuperar (circulante) acima do alvo do grupo de pares (setor × porte, ou setor, com n ≥ 10) × receita anual ÷ 365 × custo de capital (Selic média). Indicador limitado ao P90 dos pares. Valor = média por companhia de porte médio que informa a conta, incluindo as que não têm excesso. É custo financeiro anual; o crédito monetizado uma única vez não é somado.",
+      "typicalCompany": {
+        "costBrl": {
+          "conservative": 0,
+          "base": 71000,
+          "optimistic": 237000
+        },
+        "multiple": {
+          "conservative": 0,
+          "base": 0.31,
+          "optimistic": 1.57
+        },
+        "payingShare": {
+          "conservative": 0.1014,
+          "base": 0.3913,
+          "optimistic": 0.5797
+        },
+        "n": 69
+      },
+      "assumptions": [
+        {
+          "id": "alvo_benchmark",
+          "text": "Alvo por cenário: conservador = P75 do grupo de pares (sair do pior quartil), base = P50, otimista = P25 (melhor quartil). O valor é o quantil do cenário base",
+          "value": 0.5,
+          "unit": "quantil",
+          "source": "cvm-dfp (percentis calculados no DuckDB)"
+        },
+        {
+          "id": "custo_capital_pct",
+          "text": "Custo de capital anual = Selic média 2010–2025 (SGS 4189, média de 192 meses), % a.a.",
+          "value": 9.81,
+          "unit": "%",
+          "source": "bcb-sgs-4189"
+        },
+        {
+          "id": "empresa_referencia_receita",
+          "text": "Receita líquida média das companhias de porte médio (R$ 4,8 mi a 300 mi) em 2025, n = 69, R$",
+          "value": 157550000,
+          "unit": "R$",
+          "source": "cvm-dfp"
+        },
+        {
+          "id": "captura_creditos_conservador",
+          "text": "Fração do excesso de créditos monetizada no ano 1 (compensação, ressarcimento, transferência) por apuração e revisão de créditos automatizadas — cenário conservador",
+          "value": 0.1,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "captura_creditos_base",
+          "text": "Fração do excesso de créditos monetizada no ano 1 (compensação, ressarcimento, transferência) por apuração e revisão de créditos automatizadas — cenário base",
+          "value": 0.2,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "captura_creditos_otimista",
+          "text": "Fração do excesso de créditos monetizada no ano 1 (compensação, ressarcimento, transferência) por apuração e revisão de créditos automatizadas — cenário otimista",
+          "value": 0.3,
+          "unit": "fração",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_implantacao",
+          "text": "Implantação e integração da plataforma (uma vez), R$",
+          "value": 15000,
+          "unit": "R$",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_assinatura",
+          "text": "Assinatura da plataforma Forward, R$/mês",
+          "value": 2000,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_modelo",
+          "text": "Custo de modelo (tokens), R$/mês",
+          "value": 150,
+          "unit": "R$/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_horas",
+          "text": "Supervisão humana (aprovações e revisão), h/mês",
+          "value": 8,
+          "unit": "h/mês",
+          "source": "premissa Forward (~), a validar no piloto"
+        },
+        {
+          "id": "plataforma_supervisao_custo_hora",
+          "text": "Custo-hora de quem supervisiona = salário de admissão mediano do contador × 1,8 (encargos) ÷ 160 h, R$/h",
+          "value": 46.35,
+          "unit": "R$/h",
+          "source": "mte-novo-caged; encargos de 80% e 160 h/mês (premissa)"
+        }
+      ],
+      "agentSolution": {
+        "bucket": "agent",
+        "description": "Agente fiscal que cruza notas, apurações e saldos para achar créditos não aproveitados, monta o dossiê de compensação ou ressarcimento e acompanha os pedidos. Na transição CBS/IBS (2026–2033), mantém os dois regimes de crédito conciliados. Pedidos à Receita e às Fazendas são assinados e enviados por humanos.",
+        "skills": [
+          "accounting-close-audit",
+          "bottleneck-costing",
+          "roi-multiplier"
+        ]
+      },
+      "roi": {
+        "conservative": {
+          "multiple": 0.34,
+          "paybackMonths": null,
+          "paybackRampMonths": null
+        },
+        "base": {
+          "multiple": 1.33,
+          "paybackMonths": 6.1,
+          "paybackRampMonths": 12
+        },
+        "optimistic": {
+          "multiple": 2.86,
+          "paybackMonths": 1.8,
+          "paybackRampMonths": 6
+        }
+      },
+      "peerGroups": {
+        "sectorAndSize": 28,
+        "sector": 32,
+        "size": 0,
+        "year": 9
+      },
+      "concentration": {
+        "top5CostShare": 0.3206,
+        "multipleWithoutTop5": {
+          "conservative": 0.2,
+          "base": 0.97,
+          "optimistic": 2.3
+        }
+      },
+      "evidence": "indication"
+    }
+  ],
+  "marketSizing": {
+    "description": "Estabelecimentos de contabilidade (CNAE 2.0 6920-6/01) com ao menos um vínculo ativo em 31/12/2025, segundo a RAIS 2025. Eles somavam 316.304 vínculos ativos; 8.555 tinham 10 ou mais. Ao todo, 99.515 estabelecimentos com esse CNAE declararam a RAIS.",
+    "value": 52488,
+    "unit": "estabelecimentos",
+    "source": "mte-rais-estab"
+  },
+  "methodology": "1. **Universo.** Companhias abertas não financeiras com plano de contas comercial, exercício de 12 meses e receita líquida a partir de R$ 4,8 mi, de 2010 a 2025. Usamos a demonstração consolidada quando existe; senão, a individual. São 821 companhias e 30.011 documentos (DFP e ITR).\n2. **Porte.** \"Médio\" é a faixa de R$ 4,8 mi a R$ 300 mi, o limite do BNDES para média empresa, aplicado à receita líquida nominal. É o recorte mais próximo do cliente típico do Forward.\n3. **Indicadores.** Percentis P25, P50 e P75 por ano, setor e porte, calculados no DuckDB com interpolação linear e publicados só com n ≥ 10. As fórmulas citam a conta da CVM.\n4. **Pares.** Cada companhia é comparada com o seu setor e porte no mesmo ano, se houver ao menos 10. Faltando pares, vale o setor (dias) ou o porte (G&A) e, por último, o ano inteiro.\n5. **Gap.** É a distância até o alvo do cenário: P75 dos pares (conservador), P50 (base) ou P25 (otimista). O indicador é limitado ao P90 dos pares, para que casos extremos não dominem.\n6. **R$.** Dias em excesso × receita ÷ 365 × Selic média de 2010 a 2025 (9,81% a.a.); ou pontos percentuais de G&A em excesso × receita. O valor publicado é a **média por companhia aberta de porte médio em 2025**, contando as que não têm excesso. A mediana vem ao lado, porque a distribuição é muito concentrada.\n7. **Benefício e ROI.** Benefício = custo × taxa de captura do cenário. Múltiplo = benefício ÷ custo da plataforma no ano 1 (12 mensalidades mais implantação). O payback sem rampa é implantação ÷ benefício mensal líquido, com benefício pleno desde o primeiro mês (é o `paybackMonths` do JSON). O payback com rampa supõe que o benefício cresce em linha reta até o mês 6. O custo da plataforma entra inteiro em cada problema.\n8. **Ranking.** Só entra no top 3 o problema cujo múltiplo no cenário base é ao menos 1. A ordem é a do benefício anual no cenário base.\n9. **Qualidade do reporte.** Reapresentação é documento com versão maior que 1 no índice da CVM. Atraso compara a primeira entrega com o prazo legal (3 meses para a DFP, 45 dias para o ITR), já com o dia útil seguinte e as prorrogações de 2020. O custo usa a média de 2022 a 2024, porque documentos de 2025 ainda podem ser reapresentados.\n10. **Textos dos auditores.** Código extrai as seções (ressalva, adversa, abstenção, incerteza de continuidade, ênfase) e o classificador `keywords-v1` rotula os temas. O classificador só rotula: quem conta é o DuckDB.",
+  "limitations": [
+    "Companhias abertas não são empresas médias de capital fechado. Elas têm auditoria, governança e acesso a crédito melhores. Os números servem de referência, não de diagnóstico de um cliente.",
+    "A amostra de porte médio é pequena (81 companhias em 2025) e inclui holdings, empresas em início de operação e em crise, com G&A alto em relação à receita. Muitos grupos de pares caem para o setor ou o porte inteiro.",
+    "Os custos são muito concentrados. A média por empresa (n = 80) fica bem acima da mediana, e os múltiplos médios não descrevem a empresa típica.",
+    "Não some os benefícios dos três problemas. O G&A já inclui as equipes de cobrança e de tributos, e a conciliação aparece em mais de um agente: parte das horas é a mesma.",
+    "As faixas de porte são nominais. Com a inflação, o grupo de porte médio muda de composição ao longo dos anos; por isso a tendência é lida no conjunto das companhias.",
+    "O setor é o do cadastro atual da CVM, aplicado a todos os anos.",
+    "Saldos são de fim de exercício. Empresas sazonais ou que antecipam recebíveis em dezembro parecem melhores do que são.",
+    "G&A segue a classificação de cada empresa na DRE. Quem lança despesas administrativas em outra linha aparece com G&A menor. Parte do G&A alto é escala ou modelo de negócio, não ineficiência.",
+    "O plano de contas da CVM é fixo, e muitas companhias deixam linhas zeradas porque lançam o valor em outra. Tratamos tributos a recuperar, fornecedores e G&A zerados como não informados. Com clientes zerados, usamos o total de contas a receber, que pode incluir outros créditos.",
+    "Tributos a recuperar incluem antecipações de imposto de renda e créditos que a lei não deixa monetizar logo. Só o ativo circulante entra na conta.",
+    "As taxas de captura e o custo da plataforma são premissas do Forward, ainda sem piloto que as comprove. São o que mais move o resultado.",
+    "O payback sem rampa supõe benefício pleno desde o primeiro mês e é só um piso. A rampa de adoção também é premissa nossa.",
+    "O custo de capital é a Selic média da série, sem spread. Não medimos a taxa que cada empresa paga; se for maior, o custo financeiro também é. Em 2025, a Selic média foi de 14,3% a.a.",
+    "Reapresentações recentes ainda vão crescer (2025 está incompleto). Versão maior que 1 não separa correção espontânea de exigência da CVM.",
+    "As seções do parecer são extraídas por expressões regulares. Nos pareceres que a CVM marca como modificados, a extração achou a seção em 320 de 376 casos. Parte das ênfases fica no tema “outros”.",
+    "O custo-hora usa salário de admissão do Novo CAGED (só movimentações declaradas no prazo), menor que o de quem já está empregado. Isso barateia a supervisão humana e favorece um pouco o múltiplo: ela pesa R$ 371 dos R$ 2.521 mensais da plataforma.",
+    "A RAIS conta estabelecimentos que declararam, não todos os CNPJs de contabilidade ativos. A base de CNPJ da Receita Federal não respondeu na coleta.",
+    "O MTE não publica licença específica para os microdados. A base de uso é o art. 4º do Decreto nº 8.777/2016."
+  ],
+  "sectors": [
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 3.4978,
+      "p50": 5.7577,
+      "p75": 12.8547,
+      "n": 13
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Alimentos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 2.9402,
+      "p50": 4.3313,
+      "p75": 6.8011,
+      "n": 19
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Comércio (Atacado e Varejo)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 4.0451,
+      "p50": 8.6642,
+      "p75": 12.7013,
+      "n": 49
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Comunicação e Informática",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 10.8752,
+      "p50": 20.9466,
+      "p75": 41.0527,
+      "n": 15
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 6.216,
+      "p50": 8.4945,
+      "p75": 13.73,
+      "n": 53
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Educação",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 24.608,
+      "p50": 26.9716,
+      "p75": 38.5491,
+      "n": 11
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Energia Elétrica",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 2.9823,
+      "p50": 4.1816,
+      "p75": 6.0045,
+      "n": 95
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Holdings sem setor principal",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 9.6041,
+      "p50": 13.3566,
+      "p75": 26.1784,
+      "n": 11
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 5.1587,
+      "p50": 9.0847,
+      "p75": 18.7587,
+      "n": 24
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Metalurgia e Siderurgia",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 3.7269,
+      "p50": 6.4704,
+      "p75": 9.1852,
+      "n": 19
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Petróleo e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 4.4231,
+      "p50": 6.8093,
+      "p75": 9.2132,
+      "n": 12
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 9.0484,
+      "p50": 13.3247,
+      "p75": 18.1998,
+      "n": 32
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Serviços Médicos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 8.5395,
+      "p50": 11.7193,
+      "p75": 19.5559,
+      "n": 17
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Serviços Transporte e Logística",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 3.4499,
+      "p50": 5.289,
+      "p75": 8.3898,
+      "n": 96
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Telecomunicações",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 12.6235,
+      "p50": 18.2911,
+      "p75": 27.9293,
+      "n": 18
+    },
+    {
+      "indicatorId": "ga_receita_pct",
+      "sector": "Têxtil e Vestuário",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 6.0853,
+      "p50": 8.6372,
+      "p75": 12.0198,
+      "n": 17
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 14.0899,
+      "p50": 31.7899,
+      "p75": 58.0506,
+      "n": 13
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Alimentos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 19.9852,
+      "p50": 37.3883,
+      "p75": 50.8939,
+      "n": 19
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Comércio (Atacado e Varejo)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 32.9379,
+      "p50": 62.2484,
+      "p75": 85.7426,
+      "n": 50
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Comunicação e Informática",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 51.8507,
+      "p50": 66.7946,
+      "p75": 83.8767,
+      "n": 16
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 67.963,
+      "p50": 116.6558,
+      "p75": 219.2339,
+      "n": 54
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Educação",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 32.6225,
+      "p50": 67.4304,
+      "p75": 69.7773,
+      "n": 11
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Energia Elétrica",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 40.1428,
+      "p50": 49.1325,
+      "p75": 64.0247,
+      "n": 100
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Holdings sem setor principal",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 27.1747,
+      "p50": 47.2492,
+      "p75": 65.4792,
+      "n": 11
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 32.7698,
+      "p50": 64.5724,
+      "p75": 94.8852,
+      "n": 24
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Metalurgia e Siderurgia",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 25.1348,
+      "p50": 46.8358,
+      "p75": 61.7002,
+      "n": 19
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Petróleo e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 20.7206,
+      "p50": 32.3659,
+      "p75": 45.726,
+      "n": 12
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 38.9509,
+      "p50": 59.2598,
+      "p75": 67.8848,
+      "n": 32
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Serviços Médicos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 62.3482,
+      "p50": 80.3324,
+      "p75": 120.3191,
+      "n": 17
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Serviços Transporte e Logística",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 16.4765,
+      "p50": 22.5682,
+      "p75": 35.106,
+      "n": 97
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Telecomunicações",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 47.7841,
+      "p50": 52.6909,
+      "p75": 61.5561,
+      "n": 18
+    },
+    {
+      "indicatorId": "pmr_dias",
+      "sector": "Têxtil e Vestuário",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 80.1643,
+      "p50": 93.8345,
+      "p75": 99.9673,
+      "n": 17
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 9.142,
+      "p50": 16.531,
+      "p75": 24.524,
+      "n": 11
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Alimentos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 4.5123,
+      "p50": 9.939,
+      "p75": 13.19,
+      "n": 19
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Comércio (Atacado e Varejo)",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 6.2243,
+      "p50": 13.068,
+      "p75": 20.622,
+      "n": 48
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Comunicação e Informática",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 3.9887,
+      "p50": 13.3916,
+      "p75": 19.7221,
+      "n": 15
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Construção Civil, Mat. Constr. e Decoração",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 2.1485,
+      "p50": 6.7706,
+      "p75": 11.2993,
+      "n": 38
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Energia Elétrica",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 6.4175,
+      "p50": 11.8046,
+      "p75": 19.2179,
+      "n": 95
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 5.9614,
+      "p50": 8.7863,
+      "p75": 17.5531,
+      "n": 23
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Metalurgia e Siderurgia",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 10.2828,
+      "p50": 12.9852,
+      "p75": 20.9515,
+      "n": 17
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Petróleo e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 10.1066,
+      "p50": 16.9711,
+      "p75": 23.5929,
+      "n": 11
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 4.371,
+      "p50": 8.2236,
+      "p75": 12.8212,
+      "n": 32
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Serviços Médicos",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 7.6344,
+      "p50": 10.9244,
+      "p75": 14.411,
+      "n": 15
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Serviços Transporte e Logística",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 1.9123,
+      "p50": 6.5928,
+      "p75": 10.6013,
+      "n": 94
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Telecomunicações",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 9.1317,
+      "p50": 13.7232,
+      "p75": 17.9537,
+      "n": 18
+    },
+    {
+      "indicatorId": "tributos_recuperar_dias",
+      "sector": "Têxtil e Vestuário",
+      "sizeBand": "all",
+      "year": 2025,
+      "p25": 5.429,
+      "p50": 11.0591,
+      "p75": 19.6836,
+      "n": 17
+    }
+  ]
+}

@@ -1,5 +1,18 @@
 # Forward Deployed Engineer — Project-Based Learning Kit
 
+> **Forward 2.0 (em construção):** este repositório também abriga o **Forward**, uma plataforma de agentes FDE auditores. Onde está cada parte:
+>
+> - **Regras do projeto:** [`AGENTS.md`](AGENTS.md).
+> - **Produto:** [`service/`](service/README.md).
+> - **Pesquisa com dados públicos:** [`research/`](research/README.md).
+> - **Segurança e criptografia:** [`docs/security/crypto-inventory.md`](docs/security/crypto-inventory.md).
+> - **Plugin Claude:** [`plugin/`](plugin/). Para instalar, no terminal:
+>
+>   ```
+>   claude plugin marketplace add rnallin/FDE
+>   claude plugin install forward@forward
+>   ```
+
 A hands-on, polyglot learning kit for anyone who wants to think and build like a Forward Deployed Engineer (FDE). It pairs a written playbook with two small, runnable experiments so you can learn by doing rather than by reading alone.
 
 > **What is an FDE?** Forward Deployed Engineers embed directly with customers, own outcomes end-to-end, and ship production solutions that solve real business problems — often with AI, automation, and a lot of judgment about where humans must stay in the loop.

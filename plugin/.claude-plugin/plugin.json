@@ -1,0 +1,10 @@
+{
+  "name": "forward",
+  "version": "0.1.0",
+  "description": "Forward — agentes FDE auditores: State of Work, gargalos custeados em R$, solução em 4 buckets e ROI. Contábil/BPO e vendas (SPIN/MEDDPICC).",
+  "author": { "name": "Forward" },
+  "homepage": "https://github.com/rnallin/FDE",
+  "repository": "https://github.com/rnallin/FDE",
+  "license": "UNLICENSED",
+  "keywords": ["fde", "auditoria", "roi", "contabilidade", "bpo", "vendas", "meddpicc", "spin"]
+}

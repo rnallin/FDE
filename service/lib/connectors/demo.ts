@@ -58,12 +58,31 @@ const ORDER_EXPEDITE: ProcessSnapshot = {
   ],
 };
 
+// Accounts payable (first vertical: accounting & BPO). Labeled data in
+// db/seed-data/ap_invoices.csv (copy of shared/cases/ap_invoices.csv).
+const AP_INVOICE_TRIAGE: ProcessSnapshot = {
+  key: "ap_invoice_triage",
+  name: "Contas a Pagar — triagem de faturas",
+  volumePerMonth: 1500,
+  steps: [
+    { id: "1", name: "Receber fatura", system: "Email", owner: "System", minutes: 0, bucket: "plain_code" },
+    { id: "2", name: "Conferir pedido de compra", system: "ERP", owner: "Analista de contas a pagar", minutes: 6, bucket: "plain_code" },
+    { id: "3", name: "Comparar valor com o pedido", system: "ERP", owner: "Analista de contas a pagar", minutes: 4, bucket: "plain_code" },
+    { id: "4", name: "Checar duplicidade", system: "ERP", owner: "Analista de contas a pagar", minutes: 3, bucket: "plain_code" },
+    { id: "5", name: "Validar fornecedor no cadastro", system: "ERP", owner: "Analista de contas a pagar", minutes: 2, bucket: "plain_code" },
+    { id: "6", name: "Imprimir e colher visto do gerente", system: "Papel", owner: "Gerente financeiro", minutes: 5, bucket: "delete" },
+    { id: "7", name: "Resolver divergência com fornecedor", system: "Email", owner: "Analista de contas a pagar", minutes: 15, loopsBackTo: "3", bucket: "human" },
+    { id: "8", name: "Aprovar pagamento", system: "ERP", owner: "Gerente financeiro", minutes: 3, bucket: "human" },
+  ],
+};
+
 export function demoSnapshot(
   seedDir: string = SEED_DIR,
 ): ConnectorSnapshot {
   const quote = readCsvRows(`${seedDir}/quote_process.csv`);
   const tickets = readCsvRows(`${seedDir}/tickets.csv`);
   const orders = readCsvRows(`${seedDir}/orders.csv`);
+  const invoices = readCsvRows(`${seedDir}/ap_invoices.csv`);
 
   const systems = new Map<string, { key: string; name: string; kind: string }>();
   for (const r of quote) {
@@ -71,14 +90,15 @@ export function demoSnapshot(
       systems.set(r.system, { key: keyOf(r.system), name: r.system, kind: "saas" });
     }
   }
-  for (const name of ["Helpdesk", "TMS"]) {
+  for (const name of ["Helpdesk", "TMS", "ERP", "Email", "Papel"]) {
     if (!systems.has(name)) {
       systems.set(name, { key: keyOf(name), name, kind: "saas" });
     }
   }
 
   const roles = new Map<string, { key: string; name: string }>();
-  for (const p of [quoteToCash(quote), SUPPORT_TRIAGE, ORDER_EXPEDITE]) {
+  const processes = [quoteToCash(quote), SUPPORT_TRIAGE, ORDER_EXPEDITE, AP_INVOICE_TRIAGE];
+  for (const p of processes) {
     for (const s of p.steps) {
       if (!roles.has(s.owner)) roles.set(s.owner, { key: keyOf(s.owner), name: s.owner });
     }
@@ -86,8 +106,16 @@ export function demoSnapshot(
 
   return {
     systems: [...systems.values()],
-    processes: [quoteToCash(quote), SUPPORT_TRIAGE, ORDER_EXPEDITE],
+    processes,
     datasets: [
+      {
+        key: "ap_invoices",
+        name: "Faturas de contas a pagar (rotuladas)",
+        system: "ERP",
+        columns: Object.keys(invoices[0] ?? {}),
+        rowCount: invoices.length,
+        sample: invoices.slice(0, 5),
+      },
       {
         key: "tickets",
         name: "Support tickets (labeled)",
@@ -137,6 +165,12 @@ export function createDemoConnector(
       inputSchema: z.object({ ticket_id: z.string() }),
     },
     {
+      name: "list_ap_invoices",
+      description: "List accounts-payable invoices",
+      kind: "read",
+      inputSchema: z.object({}),
+    },
+    {
       name: "list_orders",
       description: "List orders",
       kind: "read",
@@ -172,6 +206,9 @@ export function createDemoConnector(
         );
         if (!t) throw new Error(`ticket ${ticket_id} not found`);
         return Promise.resolve(t);
+      }
+      if (name === "list_ap_invoices") {
+        return Promise.resolve(readCsvRows(`${seedDir}/ap_invoices.csv`));
       }
       if (name === "list_orders") {
         return Promise.resolve(readCsvRows(`${seedDir}/orders.csv`));

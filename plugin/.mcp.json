@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "forward": {
+      "type": "http",
+      "url": "${FORWARD_URL:-http://localhost:3000}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FORWARD_API_KEY}"
+      }
+    }
+  }
+}

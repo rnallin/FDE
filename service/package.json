@@ -13,12 +13,21 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx db/seed.ts",
-    "demo:snapshot": "tsx scripts/demo-snapshot.ts"
+    "demo:snapshot": "tsx scripts/demo-snapshot.ts",
+    "benchmarks:import": "tsx scripts/import-benchmarks.ts",
+    "research:sync": "tsx scripts/sync-research.ts",
+    "crypto:check": "tsx scripts/crypto-check.ts",
+    "crypto:rotate": "tsx scripts/rotate-encryption.ts"
+  },
+  "engines": {
+    "node": "26.x"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.90",
     "@ai-sdk/openai": "4.0.104",
     "@electric-sql/pglite": "0.5.13",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@radix-ui/react-slot": "^1.5.0",
     "@xyflow/react": "^12.12.0",
@@ -27,17 +36,21 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "0.45.4",
+    "inngest": "4.28.1",
     "lucide-react": "^1.63.0",
-    "next": "15.5.28",
+    "next": "15.5.31",
     "papaparse": "5.7.0",
     "postgres": "3.4.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@inngest/test": "1.0.0",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.6",
@@ -47,11 +60,16 @@
     "dotenv": "18.0.9",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.31",
     "postcss": "8.5.32",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.0.5"
+  },
+  "overrides": {
+    "inngest": {
+      "zod": "$zod"
+    }
   }
 }

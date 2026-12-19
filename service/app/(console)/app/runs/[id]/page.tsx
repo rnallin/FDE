@@ -11,6 +11,7 @@ import { CheckCircle2, Circle, PauseCircle, XCircle } from "lucide-react";
 const ORDER: NodeId[] = [
   "discover",
   "map",
+  "diagnose",
   "prioritize",
   "approve_plan",
   "design",
@@ -25,6 +26,7 @@ const ORDER: NodeId[] = [
 const LABEL: Record<NodeId, string> = {
   discover: "Discover",
   map: "Map",
+  diagnose: "Diagnose",
   prioritize: "Prioritize",
   approve_plan: "Aprovar plano",
   design: "Design",

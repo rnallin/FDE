@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "reports_version" ON "reports" USING btree ("org_id","kind","version");

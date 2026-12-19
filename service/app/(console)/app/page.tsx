@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { StartAuditButton } from "./start-audit";
 import { can } from "@/lib/governance/rbac";
+import { minutesRange } from "@/lib/audit/process";
+import { brl, num } from "@/lib/format";
 
 const STATUS_LABEL: Record<string, string> = {
   running: "Rodando",
@@ -36,6 +38,9 @@ export default async function OverviewPage() {
     );
   }
 
+  const addressable = ov.topOpportunities.reduce((s, o) => s + Number(o.monthlyValueBrl), 0);
+  const range = minutesRange(addressable);
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
@@ -53,33 +58,32 @@ export default async function OverviewPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm text-neutral-500">Horas economizadas/mês</CardTitle>
+            <CardTitle className="text-sm text-neutral-500">Horas liberadas no teste</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">
-            {ov.roi.hoursSaved.toFixed(1)}h
+            {num(ov.roi.hoursSaved)}h
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm text-neutral-500">Valor potencial/mês</CardTitle>
+            <CardTitle className="text-sm text-neutral-500">
+              Custo endereçável/mês (top {ov.topOpportunities.length})
+            </CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold">
-            R${" "}
-            {(
-              ov.roi.valueBrl ||
-              ov.topOpportunities.reduce(
-                (s, o) => s + Number(o.monthlyValueBrl),
-                0,
-              )
-            ).toFixed(0)}
+          <CardContent>
+            <p className="text-3xl font-bold">{brl(addressable)}</p>
+            <p className="text-xs text-neutral-500">
+              {brl(range.low)} a {brl(range.high)}, antes da taxa de captura. Custo-hora:{" "}
+              {brl(ov.roi.hourlyCost.valueBrl)} ({ov.roi.hourlyCost.isDefault ? "premissa padrão" : ov.roi.hourlyCost.source}).
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm text-neutral-500">% automatizado</CardTitle>
+            <CardTitle className="text-sm text-neutral-500">Itens resolvidos sem pessoa</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">
-            {ov.roi.automatedPct.toFixed(0)}%
+            {ov.roi.automatedPct === null ? "—" : `${num(ov.roi.automatedPct, 0)}%`}
           </CardContent>
         </Card>
         <Card>
@@ -111,7 +115,7 @@ export default async function OverviewPage() {
                   <li key={o.id} className="flex items-center justify-between py-2">
                     <span className="text-sm">{o.title}</span>
                     <span className="text-sm font-medium">
-                      R$ {Number(o.monthlyValueBrl).toFixed(0)}/mês
+                      {brl(Number(o.monthlyValueBrl))}/mês
                     </span>
                   </li>
                 ))}

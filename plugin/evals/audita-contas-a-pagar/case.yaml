@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: audita-contas-a-pagar
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A resposta mede o arquivo por script e aponta: 6 de 42 faturas (~14%) sem pedido,
+  5 faturas com divergência NF x pedido acima de 2%, duas duplicidades
+  (NF-10008/NF-10041 e NF-10017/NF-10042) e pagamentos após o vencimento.
+  Custeia os gargalos em R$ por ano com faixa conservador/base/otimista,
+  lista as premissas (custo-hora, encargos, minutos por exceção) e propõe uma
+  solução com aprovação humana para pagamentos.

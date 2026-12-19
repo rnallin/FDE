@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { assertSecureUrl, endpointLabel } from "@/lib/governance/tls";
 import type { Connector, ConnectorSnapshot, ToolDef } from "./types";
 
 export interface McpConnectorConfig {
@@ -30,8 +31,8 @@ export async function createMcpConnector(
   config: McpConnectorConfig,
 ): Promise<Connector> {
   const client = new Client({ name: "forward", version: "0.1.0" });
-  const transport = new StreamableHTTPClientTransport(new URL(config.url), {
-    requestInit: { headers: config.headers },
+  const transport = new StreamableHTTPClientTransport(assertSecureUrl(config.url), {
+    requestInit: { headers: config.headers, redirect: "error" },
   });
   await client.connect(transport);
   const listed = await client.listTools();
@@ -47,7 +48,7 @@ export async function createMcpConnector(
     mode: "read",
     async snapshot(): Promise<ConnectorSnapshot> {
       return {
-        systems: [{ key: id, name: config.url, kind: "mcp" }],
+        systems: [{ key: id, name: endpointLabel(config.url, "mcp"), kind: "mcp" }],
         processes: [],
         datasets: [],
         roles: [],

@@ -1,0 +1,14 @@
+{
+  "name": "forward",
+  "owner": {
+    "name": "Forward"
+  },
+  "description": "Forward — plataforma de agentes FDE auditores (Contabilidade & BPO, vendas).",
+  "plugins": [
+    {
+      "name": "forward",
+      "source": "./plugin",
+      "description": "Agentes FDE auditores do Forward: State of Work, gargalos custeados em R$, solução em 4 buckets e ROI."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: auditoria-calls-vendas
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A resposta avalia as duas calls com SPIN e MEDDPICC: AE-1 faz perguntas de
+  situação, problema e uma de implicação; AE-2 fala ~90% do tempo e faz pitch
+  antes de descobrir a dor. Aponta lacunas MEDDPICC (sem comprador econômico,
+  sem métrica, sem próximo passo com data) e dá temas de coaching com evidência,
+  ressalvando que duas calls são uma amostra pequena.

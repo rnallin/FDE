@@ -4,6 +4,10 @@ import { budgets, orgSettings } from "@/lib/db/schema";
 import { assertCan, type Actor } from "@/lib/governance/rbac";
 import { audit } from "@/lib/governance/audit";
 import { encrypt } from "@/lib/governance/crypto";
+import { budgetStatuses, ORG_WIDE } from "@/lib/governance/budget";
+import { isPricedModel } from "@/lib/agent/model";
+import { orgModel } from "@/lib/harness/context";
+import { z } from "zod";
 
 async function db(): Promise<Db> {
   return (await getDb()).db;
@@ -14,11 +18,29 @@ export async function listBudgets(actor: Actor) {
   return d.select().from(budgets).where(eq(budgets.orgId, actor.orgId));
 }
 
+// Postgres numeric accepts NaN, and a NaN limit would never block anything.
+const budgetInput = z.object({
+  department: z.string().trim().min(1).max(80),
+  monthlyLimitUsd: z.number().finite().min(0).max(1_000_000),
+  alertPct: z.number().int().min(1).max(100).optional(),
+});
+
+/** Month-to-date LLM spend against the org-wide limit in force, if any. */
+export async function monthlyLlmSpend(actor: Actor) {
+  assertCan(actor, "read");
+  const d = await db();
+  // an unreadable org key must not break the page; its calls are blocked anyway
+  const model = await orgModel(d, actor.orgId).catch(() => null);
+  const all = await budgetStatuses(d, actor.orgId, { platformBilled: model?.platformBilled });
+  return all.find((b) => b.department === ORG_WIDE) ?? null;
+}
+
 export async function upsertBudget(
   actor: Actor,
-  input: { department: string; monthlyLimitUsd: number; alertPct?: number },
+  raw: { department: string; monthlyLimitUsd: number; alertPct?: number },
 ) {
   assertCan(actor, "members:manage");
+  const input = budgetInput.parse(raw);
   const d = await db();
   const [row] = await d
     .insert(budgets)
@@ -93,6 +115,16 @@ export async function updateModelSettings(
   assertCan(actor, "members:manage");
   const d = await db();
   const encrypted = input.modelKey ? encrypt(input.modelKey) : null;
+  if (!encrypted) {
+    const [current] = await d
+      .select({ key: orgSettings.modelKeyEncrypted })
+      .from(orgSettings)
+      .where(eq(orgSettings.orgId, actor.orgId));
+    const unknown = [input.modelReason, input.modelClassify].find((m) => m && !isPricedModel(m));
+    if (!current?.key && unknown) {
+      throw new Error(`O modelo "${unknown}" exige a chave de modelo da sua empresa.`);
+    }
+  }
   const [row] = await d
     .insert(orgSettings)
     .values({

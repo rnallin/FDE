@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { endpointLabel, secureFetch } from "@/lib/governance/tls";
 import type { Connector, ConnectorSnapshot, ToolDef } from "./types";
 
 export interface OpenApiConnectorConfig {
@@ -53,7 +54,7 @@ export async function createOpenApiConnector(
   const spec =
     config.spec ??
     (config.specUrl
-      ? ((await (await fetch(config.specUrl)).json()) as Record<string, unknown>)
+      ? ((await (await secureFetch(config.specUrl)).json()) as Record<string, unknown>)
       : {});
   const baseUrl =
     config.baseUrl ??
@@ -76,7 +77,7 @@ export async function createOpenApiConnector(
         systems: [
           {
             key: id,
-            name: info?.title ?? baseUrl ?? "openapi",
+            name: info?.title ?? endpointLabel(baseUrl, "openapi"),
             kind: "api",
           },
         ],
@@ -100,7 +101,7 @@ export async function createOpenApiConnector(
         }
       }
       const url = `${baseUrl}${path}${query.size ? `?${query}` : ""}`;
-      const res = await fetch(url, {
+      const res = await secureFetch(url, {
         method: op.method,
         headers: { "content-type": "application/json", ...config.headers },
         body: op.method === "GET" ? undefined : JSON.stringify(params),

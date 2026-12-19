@@ -35,23 +35,56 @@ const KIND_COLOR: Record<string, string> = {
   agent: "#059669",
 };
 
+const KIND_LABEL: Record<string, string> = {
+  system: "sistema",
+  process: "processo",
+  step: "etapa",
+  role: "papel",
+  data_asset: "dado",
+  permission: "permissão",
+  opportunity: "oportunidade",
+  agent: "agente",
+};
+
+const STEP_X = 170;
+const stepOrder = (key: string) => Number(key.split(":")[1]) || 0;
+
 export function GraphView({
   nodes,
   edges,
+  initialProcess = "all",
 }: {
   nodes: DbNode[];
   edges: DbEdge[];
+  /** Process key to open on; "all" shows the whole operation. */
+  initialProcess?: string;
 }) {
   const processes = nodes.filter((n) => n.kind === "process");
-  const [procFilter, setProcFilter] = useState<string>("all");
+  const [procFilter, setProcFilter] = useState<string>(initialProcess);
+  const kinds = Object.keys(KIND_COLOR).filter((k) => nodes.some((n) => n.kind === k));
 
   const { rfNodes, rfEdges } = useMemo(() => {
+    // One process: the process, its steps and whatever they touch directly.
+    const core = new Set(
+      nodes
+        .filter(
+          (n) =>
+            (n.kind === "process" && n.key === procFilter) ||
+            (n.kind === "step" && n.key.startsWith(`${procFilter}:`)),
+        )
+        .map((n) => n.id),
+    );
+    const near = new Set(core);
+    for (const e of edges) {
+      if (core.has(e.fromId)) near.add(e.toId);
+      if (core.has(e.toId)) near.add(e.fromId);
+    }
     const filtered =
       procFilter === "all"
         ? nodes
         : nodes.filter(
             (n) =>
-              n.kind !== "step" || n.key.startsWith(`${procFilter}:`),
+              core.has(n.id) || (near.has(n.id) && n.kind !== "step" && n.kind !== "process"),
           );
     const ids = new Set(filtered.map((n) => n.id));
 
@@ -59,20 +92,19 @@ export function GraphView({
     // left-to-right below, systems/roles/data at the bottom.
     const pos = new Map<string, { x: number; y: number }>();
     const procs = filtered.filter((n) => n.kind === "process");
-    procs.forEach((p, i) => pos.set(p.id, { x: i * 400, y: 0 }));
     const stepsByProc = new Map<string, DbNode[]>();
     for (const n of filtered.filter((x) => x.kind === "step")) {
       const proc = n.key.split(":")[0];
       stepsByProc.set(proc, [...(stepsByProc.get(proc) ?? []), n]);
     }
+    let x = 0;
     for (const p of procs) {
-      const steps = (stepsByProc.get(p.key) ?? []).sort((a, b) =>
-        a.key.localeCompare(b.key),
+      const steps = (stepsByProc.get(p.key) ?? []).sort(
+        (a, b) => stepOrder(a.key) - stepOrder(b.key),
       );
-      const base = pos.get(p.id)!;
-      steps.forEach((s, i) =>
-        pos.set(s.id, { x: base.x + i * 170, y: 120 + (i % 2) * 60 }),
-      );
+      pos.set(p.id, { x, y: 0 });
+      steps.forEach((s, i) => pos.set(s.id, { x: x + i * STEP_X, y: 120 + (i % 2) * 60 }));
+      x += Math.max(steps.length, 2) * STEP_X + 80; // next process never overlaps this one
     }
     const rest = filtered.filter(
       (n) => !pos.has(n.id) && n.kind !== "step" && n.kind !== "process",
@@ -112,8 +144,9 @@ export function GraphView({
 
   return (
     <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <select
+          aria-label="Processo"
           className="rounded-md border px-2 py-1 text-sm"
           value={procFilter}
           onChange={(e) => setProcFilter(e.target.value)}
@@ -125,20 +158,28 @@ export function GraphView({
             </option>
           ))}
         </select>
-        <div className="flex gap-2 text-xs text-neutral-500">
-          {Object.entries(KIND_COLOR).map(([k, c]) => (
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-neutral-600">
+          {kinds.map((k) => (
             <span key={k} className="flex items-center gap-1">
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ background: c }}
+                style={{ background: KIND_COLOR[k] }}
               />
-              {k}
+              {KIND_LABEL[k]}
             </span>
           ))}
         </div>
       </div>
       <div className="flex-1 rounded-xl border bg-white">
-        <ReactFlow nodes={rfNodes} edges={rfEdges} fitView proOptions={{ hideAttribution: true }}>
+        {/* key: a new filter lays out different nodes, so fit the view again */}
+        <ReactFlow
+          key={procFilter}
+          nodes={rfNodes}
+          edges={rfEdges}
+          fitView
+          minZoom={0.1}
+          proOptions={{ hideAttribution: true }}
+        >
           <Background />
           <Controls />
         </ReactFlow>

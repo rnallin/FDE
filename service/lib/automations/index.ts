@@ -1,5 +1,17 @@
 import { classify, type Ticket, type Classification } from "./ticketTriage";
+import {
+  triageInvoice,
+  parseApInvoices,
+  withHistory,
+  type ApTriageInput,
+  type ApTriageResult,
+} from "./apTriage";
 import { detectInjection } from "@/lib/governance/injection";
+
+export interface EvalCaseSpec {
+  input: unknown;
+  expected: unknown;
+}
 
 export interface Automation {
   name: string;
@@ -7,6 +19,13 @@ export interface Automation {
   evalMatch(expected: unknown, actual: unknown): boolean;
   // true when the org's datasets carry ground-truth labels for this automation
   hasLabels?: boolean;
+  // false when the output still needs a person (counts toward KPIs in observe)
+  handledWithoutHuman?(output: unknown): boolean;
+  // how to find the labeled dataset and turn its rows into eval cases
+  labels?: {
+    matches(columns: string[]): boolean;
+    toCases(rows: Record<string, unknown>[]): EvalCaseSpec[];
+  };
 }
 
 interface OrderInput {
@@ -52,9 +71,49 @@ export function expediteOrder(order: OrderInput): {
 }
 
 export const automations: Record<string, Automation> = {
+  ap_invoice_triage: {
+    name: "Triagem de faturas (contas a pagar)",
+    hasLabels: true,
+    labels: {
+      matches: (cols) =>
+        cols.includes("invoice_id") && cols.includes("expected_decision"),
+      toCases: (rows) => {
+        const byId = new Map(rows.map((r) => [String(r.invoice_id), r]));
+        const { invoices } = parseApInvoices(rows);
+        return withHistory(invoices).map((input) => {
+          const r = byId.get(String(input.invoice.invoice_id))!;
+          return {
+            input,
+            expected: { decision: r.expected_decision, rule_fired: r.expected_rule },
+          };
+        });
+      },
+    },
+    run: (input) => triageInvoice(input as ApTriageInput),
+    handledWithoutHuman: (out) =>
+      (out as ApTriageResult).decision !== "human_review",
+    evalMatch: (expected, actual) => {
+      const e = expected as { decision: string; rule_fired: string };
+      const a = actual as ApTriageResult;
+      return e.decision === a.decision && e.rule_fired === a.rule_fired;
+    },
+  },
   ticket_triage: {
     name: "Ticket triage",
     hasLabels: true,
+    labels: {
+      matches: (cols) => cols.includes("category") && cols.includes("priority"),
+      toCases: (rows) =>
+        rows.map((r) => ({
+          input: {
+            ticket_id: r.ticket_id,
+            channel: r.channel,
+            subject: r.subject,
+            body: r.body,
+          },
+          expected: { category: r.category, priority: r.priority },
+        })),
+    },
     run: (input) => {
       const t = input as Ticket;
       const inj = detectInjection(`${t.subject ?? ""}\n${t.body ?? ""}`);
@@ -72,6 +131,8 @@ export const automations: Record<string, Automation> = {
       }
       return classify(t);
     },
+    handledWithoutHuman: (out) =>
+      (out as Classification).route !== "manual_review",
     evalMatch: (expected, actual) => {
       const e = expected as { category: string; priority: string };
       const a = actual as Classification;

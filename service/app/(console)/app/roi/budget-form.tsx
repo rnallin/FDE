@@ -54,7 +54,7 @@ export function BudgetForm({
         <div className="flex flex-wrap items-center gap-2 border-t pt-3">
           <Input
             className="w-44"
-            placeholder="Departamento"
+            placeholder="Geral ou departamento"
             value={dept}
             onChange={(e) => setDept(e.target.value)}
           />
@@ -74,14 +74,23 @@ export function BudgetForm({
             size="sm"
             disabled={!dept || !limit}
             onClick={async () => {
-              await upsertBudgetAction({
-                department: dept,
-                monthlyLimitUsd: Number(limit),
-                alertPct: Number(pct) || 80,
-              });
-              toast.success("Orçamento salvo");
-              setDept("");
-              setLimit("");
+              const monthlyLimitUsd = Number(limit.replace(",", "."));
+              if (!Number.isFinite(monthlyLimitUsd) || monthlyLimitUsd < 0) {
+                toast.error("Informe o limite em dólares, por exemplo 50");
+                return;
+              }
+              try {
+                await upsertBudgetAction({
+                  department: dept,
+                  monthlyLimitUsd,
+                  alertPct: Number(pct) || 80,
+                });
+                toast.success("Orçamento salvo");
+                setDept("");
+                setLimit("");
+              } catch {
+                toast.error("Não foi possível salvar o orçamento.");
+              }
             }}
           >
             Salvar orçamento

@@ -90,7 +90,10 @@ export function ModelForm({
             value={hourly}
             disabled={!editable}
             onChange={(e) => setHourly(e.target.value)}
-            placeholder="85"
+            type="number"
+            min="1"
+            step="0.01"
+            placeholder="Em branco: 46,35 (Novo CAGED 2025)"
           />
         </div>
         {editable && (

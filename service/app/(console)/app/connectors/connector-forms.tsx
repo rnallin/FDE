@@ -88,7 +88,10 @@ export function ConnectorForms() {
           config = { name, files: [{ name: file.name, content }] };
         }
       } else if (type === "postgres") {
-        config = { url: String(fd.get("url")) };
+        config = {
+          url: String(fd.get("url")),
+          caCert: String(fd.get("caCert") || "").trim() || undefined,
+        };
       } else if (type === "openapi") {
         config = {
           specUrl: String(fd.get("specUrl")),
@@ -145,6 +148,23 @@ export function ConnectorForms() {
         <div className="space-y-1">
           <Label htmlFor="url">Connection URL</Label>
           <Input id="url" name="url" placeholder="postgres://user:pass@host/db" required />
+          <p className="text-xs text-muted-foreground">
+            A conexão usa TLS 1.3 e confere o certificado do servidor.
+          </p>
+          <Label htmlFor="caCert" className="pt-2">
+            Certificado da CA (opcional)
+          </Label>
+          <textarea
+            id="caCert"
+            name="caCert"
+            rows={3}
+            className="w-full rounded-md border px-3 py-2 font-mono text-xs"
+            placeholder="-----BEGIN CERTIFICATE-----"
+          />
+          <p className="text-xs text-muted-foreground">
+            Preencha se o banco usa uma autoridade certificadora própria, como no Supabase e no
+            Amazon RDS.
+          </p>
         </div>
       )}
       {type === "openapi" && (
